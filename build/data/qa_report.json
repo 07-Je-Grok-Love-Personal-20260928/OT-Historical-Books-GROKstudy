@@ -572,7 +572,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 4,
+  "chips": 5,
   "chip_err": []
  },
  "index@390": {
@@ -581,7 +581,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 4,
+  "chips": 5,
   "chip_err": []
  },
  "index@430": {
@@ -590,7 +590,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 4,
+  "chips": 5,
   "chip_err": []
  },
  "index@768": {
@@ -599,7 +599,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 4,
+  "chips": 5,
   "chip_err": []
  },
  "index@1024": {
@@ -608,7 +608,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 4,
+  "chips": 5,
   "chip_err": []
  },
  "index@1440": {
@@ -617,7 +617,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 4,
+  "chips": 5,
   "chip_err": []
  },
  "index@1920": {
@@ -626,7 +626,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 4,
+  "chips": 5,
   "chip_err": []
  },
  "joshua@360": {
@@ -635,7 +635,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 105,
+  "chips": 106,
   "chip_err": []
  },
  "joshua@390": {
@@ -644,7 +644,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 105,
+  "chips": 106,
   "chip_err": []
  },
  "joshua@430": {
@@ -653,7 +653,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 105,
+  "chips": 106,
   "chip_err": []
  },
  "joshua@768": {
@@ -662,7 +662,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 105,
+  "chips": 106,
   "chip_err": []
  },
  "joshua@1024": {
@@ -671,7 +671,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 105,
+  "chips": 106,
   "chip_err": []
  },
  "joshua@1440": {
@@ -680,7 +680,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 105,
+  "chips": 106,
   "chip_err": []
  },
  "joshua@1920": {
@@ -689,7 +689,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 105,
+  "chips": 106,
   "chip_err": []
  },
  "judges@360": {
@@ -698,7 +698,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 113,
+  "chips": 116,
   "chip_err": []
  },
  "judges@390": {
@@ -707,7 +707,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 113,
+  "chips": 116,
   "chip_err": []
  },
  "judges@430": {
@@ -716,7 +716,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 113,
+  "chips": 116,
   "chip_err": []
  },
  "judges@768": {
@@ -725,7 +725,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 113,
+  "chips": 116,
   "chip_err": []
  },
  "judges@1024": {
@@ -734,7 +734,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 113,
+  "chips": 116,
   "chip_err": []
  },
  "judges@1440": {
@@ -743,7 +743,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 113,
+  "chips": 116,
   "chip_err": []
  },
  "judges@1920": {
@@ -752,7 +752,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 113,
+  "chips": 116,
   "chip_err": []
  },
  "kings@360": {
@@ -887,7 +887,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 181,
+  "chips": 192,
   "chip_err": []
  },
  "return@390": {
@@ -896,7 +896,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 181,
+  "chips": 192,
   "chip_err": []
  },
  "return@430": {
@@ -905,7 +905,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 181,
+  "chips": 192,
   "chip_err": []
  },
  "return@768": {
@@ -914,7 +914,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 181,
+  "chips": 192,
   "chip_err": []
  },
  "return@1024": {
@@ -923,7 +923,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 181,
+  "chips": 192,
   "chip_err": []
  },
  "return@1440": {
@@ -932,7 +932,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 181,
+  "chips": 192,
   "chip_err": []
  },
  "return@1920": {
@@ -941,7 +941,7 @@
   "over": [],
   "miss": [],
   "errs": [],
-  "chips": 181,
+  "chips": 192,
   "chip_err": []
  },
  "samuel@360": {

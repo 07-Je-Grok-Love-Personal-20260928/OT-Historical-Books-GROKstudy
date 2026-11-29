@@ -107,6 +107,14 @@ def page(slug, title, body, desc="", extra_notes=None):
     pv = PAGES[i - 1] if i > 0 else None; nx = PAGES[i + 1] if i + 1 < len(PAGES) else None
     pager = '<nav class="pager">' + (f'<a href="{pv[0]}.html"><small>← 上一页</small>{pv[1]}</a>' if pv else "<span></span>") + (f'<a href="{nx[0]}.html"><small>下一页 →</small>{nx[1]}</a>' if nx else "") + "</nav>"
     notes = notes_block(extra_notes)
+    import iconmap
+    mm = iconmap.for_page(slug)
+    if mm:
+        close = body.find("</section>")
+        if close >= 0 and "hero" in body[:close]:
+            body = body[:close+len("</section>")] + mm + body[close+len("</section>"):]
+        else:
+            body = mm + body
     body = wrap_blk(body + notes)
     tc = toc(body)
     ths = "".join(f'<button class="dock-th" type="button" data-theme="{k}" aria-label="{H.escape(lab)}" title="{H.escape(lab)}">{lab.split()[0]}</button>' for k,lab in THEMES)

@@ -1,7 +1,7 @@
 {
- "version": "20261129-v4.1",
+ "version": "20261129-v5",
  "source": "bible.fhl.net API version=rcuv (和合本修订版 2010), cached in /workspace/rcuv_raw; T2S applied",
- "total_wrapped": 949,
+ "total_wrapped": 965,
  "pages": [
   {
    "slug": "index",
@@ -9,9 +9,9 @@
    "embedded": 4,
    "missing": [],
    "omitted_in_rcuv": [],
-   "books": 4,
-   "bytes": 586,
-   "wrapped": 4,
+   "books": 5,
+   "bytes": 724,
+   "wrapped": 5,
    "unparsed": []
   },
   {
@@ -77,7 +77,7 @@
    "omitted_in_rcuv": [],
    "books": 16,
    "bytes": 15430,
-   "wrapped": 105,
+   "wrapped": 106,
    "unparsed": []
   },
   {
@@ -88,7 +88,7 @@
    "omitted_in_rcuv": [],
    "books": 13,
    "bytes": 26579,
-   "wrapped": 113,
+   "wrapped": 116,
    "unparsed": []
   },
   {
@@ -132,7 +132,7 @@
    "omitted_in_rcuv": [],
    "books": 23,
    "bytes": 34858,
-   "wrapped": 181,
+   "wrapped": 192,
    "unparsed": []
   },
   {

@@ -479,3 +479,82 @@ d.addEventListener('click',function(e){
   }).catch(function(){b.disabled=false;b.textContent='▶ 播放路线动画'});
 });
 })();
+
+/* ===== v5: memory-map tabs + tile popover (transform/opacity only) ===== */
+(function(){
+  var d=document, RM=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function ensurePane(root, key){
+    var p=root.querySelector('.mmap-pane[data-pane="'+key+'"]');
+    if(p) return p;
+    var t=root.querySelector('template.mmap-pane-src[data-pane="'+key+'"]');
+    if(!t) return null;
+    var div=document.createElement('div');
+    div.className='mmap-pane';
+    div.setAttribute('data-pane', key);
+    div.setAttribute('role','tabpanel');
+    div.appendChild(t.content.cloneNode(true));
+    t.parentNode.insertBefore(div, t);
+    t.remove();
+    return div;
+  }
+  function showPane(root, key){
+    ensurePane(root, key);
+    root.querySelectorAll('.mmap-tab').forEach(function(x){
+      var on=x.getAttribute('data-pane')===key;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on?'true':'false');
+    });
+    root.querySelectorAll('.mmap-pane').forEach(function(p){
+      var show=p.getAttribute('data-pane')===key;
+      if(show){
+        p.removeAttribute('hidden');
+        p.classList.add('on');
+        if(!RM){p.classList.remove('on'); void p.offsetWidth; p.classList.add('on')}
+      }else{
+        p.setAttribute('hidden','');
+        p.classList.remove('on');
+      }
+    });
+    var pop=root.querySelector('.mmap-pop'); if(pop) pop.hidden=true;
+  }
+  function fillPop(root, a){
+    var pop=root.querySelector('.mmap-pop'); if(!pop||!a) return;
+    var ic=pop.querySelector('.mmap-pop-ic');
+    var h=pop.querySelector('h4');
+    var p=pop.querySelector('p');
+    var go=pop.querySelector('.mmap-pop-go');
+    var full=a.getAttribute('data-full')||a.getAttribute('title')||'';
+    var short=a.getAttribute('data-short')||'';
+    if(ic) ic.textContent=a.getAttribute('data-e')||'';
+    if(h) h.textContent=(a.querySelector('b')?a.querySelector('b').textContent+' ':'')+full;
+    if(p) p.textContent=a.getAttribute('data-blurb')||short;
+    if(go) go.setAttribute('href', a.getAttribute('href')||'#');
+    pop.hidden=false;
+  }
+  d.addEventListener('click', function(e){
+    var tab=e.target.closest('.mmap-tab');
+    if(tab){
+      e.preventDefault();
+      var root=tab.closest('.mmap'); if(!root) return;
+      showPane(root, tab.getAttribute('data-pane'));
+      return;
+    }
+    var close=e.target.closest('.mmap-pop-x');
+    if(close){
+      var root=close.closest('.mmap');
+      if(root){var pop=root.querySelector('.mmap-pop'); if(pop) pop.hidden=true;}
+      return;
+    }
+    var go=e.target.closest('.mmap-pop-go');
+    if(go){ var root=go.closest('.mmap'); if(root){var pop=root.querySelector('.mmap-pop'); if(pop) pop.hidden=true;} return; }
+    var t=e.target.closest('a.icm-t, a.mmap-kw');
+    if(!t) return;
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var root=t.closest('.mmap'); if(!root) return;
+    e.preventDefault();
+    fillPop(root, t);
+  });
+  d.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){ d.querySelectorAll('.mmap-pop').forEach(function(p){p.hidden=true}); }
+  });
+})();

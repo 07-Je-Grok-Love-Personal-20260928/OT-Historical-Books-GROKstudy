@@ -46,6 +46,10 @@ with sync_playwright() as p:
                   const q=document.querySelector('.quiz .qq button.o'); if(q)q.click();
                   const f=document.querySelector('.flip'); if(f){f.click();f.click();}
                   const rec=document.querySelector('[data-recite]'); if(rec){rec.click();rec.click();}
+                  document.querySelectorAll('.mmap').forEach(m=>{
+                    m.querySelectorAll('.mmap-tab').forEach(b=>b.click());
+                    const t=m.querySelector('.mmap-tab'); if(t)t.click();
+                  });
                 }""")
             page.wait_for_timeout(150)
             chip_err=[]
@@ -153,5 +157,76 @@ with sync_playwright() as p:
     page.close()
     b.close()
 json.dump(out, open(os.path.join(R,"build","data","qa_report.json"),"w"), ensure_ascii=False, indent=1)
+
+# v5: memory-map overflow + one-screen fit at 390
+mmap_rep=[]
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox","--disable-dev-shm-usage"])
+    page=b.new_page(viewport={"width":390,"height":844})
+    import os
+    pages=[f[:-5] for f in sorted(os.listdir(D)) if f.endswith(".html")]
+    for pg in pages:
+        page.goto(url(pg), wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_timeout(150)
+        page.evaluate("window.hydrateAll&&window.hydrateAll()")
+        page.wait_for_timeout(80)
+        info=page.evaluate("""() => {
+          const vw=document.documentElement.clientWidth;
+          const out=[];
+          document.querySelectorAll('.mmap').forEach(m=>{
+            const id=m.getAttribute('data-mmap')||'?';
+            const modes=[...m.querySelectorAll('.mmap-tab')].map(t=>t.getAttribute('data-pane'));
+            const rec={id, modes:[], over:[], fitH:null, fitOk:null};
+            modes.forEach(key=>{
+              if(!m.querySelector('.mmap-pane[data-pane="'+key+'"]')){
+                const src=m.querySelector('template.mmap-pane-src[data-pane="'+key+'"]');
+                if(src){
+                  const div=document.createElement('div');
+                  div.className='mmap-pane'; div.setAttribute('data-pane',key); div.setAttribute('role','tabpanel');
+                  div.appendChild(src.content.cloneNode(true));
+                  src.parentNode.insertBefore(div, src); src.remove();
+                }
+              }
+              m.querySelectorAll('.mmap-tab').forEach(t=>{
+                const on=t.getAttribute('data-pane')===key;
+                t.classList.toggle('on',on);
+                t.setAttribute('aria-selected', on?'true':'false');
+              });
+              m.querySelectorAll('.mmap-pane').forEach(p=>{
+                const show=p.getAttribute('data-pane')===key;
+                if(show){p.removeAttribute('hidden');p.classList.add('on')}
+                else {p.setAttribute('hidden','');p.classList.remove('on')}
+              });
+              const pane=m.querySelector('.mmap-pane[data-pane="'+key+'"]');
+              const o=[];
+              (pane?pane.querySelectorAll('*'):[]).forEach(el=>{
+                const r=el.getBoundingClientRect();
+                if(r.width && (r.right>vw+2 || r.left<-2)){
+                  const cs=getComputedStyle(el);
+                  if(cs.position!=='fixed' && cs.visibility!=='hidden' && cs.display!=='none')
+                    o.push((el.className||el.tagName).toString().slice(0,40));
+                }
+              });
+              const mr=m.getBoundingClientRect();
+              rec.modes.push({key, over:o.slice(0,6), h:Math.round(mr.height), tw:Math.round(mr.width)});
+              if(key==='fit'){rec.fitH=Math.round(mr.height); rec.fitOk=mr.height<=844+1 && mr.right<=vw+2}
+            });
+            out.push(rec);
+          });
+          return out;
+        }""")
+        for rec in info:
+            mmap_rep.append((pg, rec))
+            if rec.get('over') or any(m['over'] for m in rec['modes']) or rec.get('fitOk') is False:
+                bad += 1
+                print("MMAP-ISSUE", pg, rec['id'], "fitH", rec.get('fitH'), "fitOk", rec.get('fitOk'),
+                      [(m['key'], m['over'][:3], m['h']) for m in rec['modes'] if m['over'] or (m['key']=='fit' and rec.get('fitOk') is False)])
+            else:
+                print("MMAP-OK", pg, rec['id'], "tiles-modes", len(rec['modes']), "fitH", rec.get('fitH'))
+    b.close()
+open(os.path.join(R,"build","data","mmap_qa.json"),"w").write(__import__('json').dumps(
+    [{"page":a,"id":b["id"],"fitH":b.get("fitH"),"fitOk":b.get("fitOk"),
+      "modes":b["modes"]} for a,b in mmap_rep], ensure_ascii=False, indent=1))
+
 print("FAILS", bad)
 sys.exit(1 if bad else 0)

@@ -2,7 +2,7 @@
 import json, re, os, html as H, math
 import bible
 CCI = os.environ.get("CCI_DIR", "/workspace/cci")
-VER = "20261129-v4.1"
+VER = "20261129-v5"
 _h = json.load(open(f"{CCI}/heidelberg.json")); _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json")); CREEDS = json.load(open(f"{CCI}/creeds.json"))
 HCQ = {q["q"]: dict(q, ld=ld["number"], url=ld.get("url")) for ld in _h["lordsdays"] for q in ld["questions"]}
 BCA = {a["number"]: a for a in _b["articles"]}
@@ -158,6 +158,9 @@ def book(d):
     p = d["id"]; c = d.get("color", "var(--gold)"); o = []
     o.append(H2(p, d["icon"], d["name"], c))
     o.append(f'<p class="lead" style="font-size:1.08em">{d["lead"]}</p>')
+    import iconmap as _imap
+    _mm = _imap.for_book(p)
+    if _mm: o.append(_mm)
     o.append(H3(p + "-intro", "👁️", "导读与速览"))
     o.append(H4(p + "-glance", "📌", "一眼速览：基本资料"))
     o.append(grid([f'<div class="card reveal" style="--c:{c}"><h4>📌 基本资料</h4>{kv(d["glance"])}</div>'], 320))
