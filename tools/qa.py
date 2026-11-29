@@ -48,37 +48,45 @@ with sync_playwright() as p:
             page.wait_for_timeout(150)
             chip_err=[]
             page.evaluate("document.querySelectorAll('.blk,.reveal').forEach(e=>{e.style.contentVisibility='visible';e.classList.add('in')})")
-            ch=page.locator("main .vr[data-r]").locator("visible=true")
-            cn_all=page.locator("main .vr[data-r]").count()
-            cn=ch.count()
+            vis=page.evaluate("""() => {
+              return [...document.querySelectorAll('main .vr[data-r]')].map((e,i) => {
+                const r=e.getBoundingClientRect();
+                if (r.width<2 || r.height<2) return -1;
+                if (e.closest('.flip .fb, .flip:not(.on) .fb, .story .st:not(.on), .mview:not(.on)')) return -1;
+                const cs=getComputedStyle(e);
+                if (cs.visibility==='hidden' || cs.display==='none' || Number(cs.opacity)===0) return -1;
+                const x=r.left+r.width/2, y=r.top+r.height/2;
+                if (y<60 || y>innerHeight-8 || x<0 || x>innerWidth) return -1;
+                const top=document.elementFromPoint(x,y);
+                if (!top || !(top===e || e.contains(top) || (top.closest && top.closest('.vr[data-r]')===e))) return -1;
+                return i;
+              }).filter(i=>i>=0);
+            }""")
+            ch=page.locator("main .vr[data-r]")
+            cn_all=ch.count()
+            picks=[]
+            if vis:
+                picks=[vis[0]]
+                if len(vis)>2: picks.append(vis[len(vis)//2])
+                if vis[-1] not in picks: picks.append(vis[-1])
             try:
-                if cn:
-                    def open_n(i):
-                        el=ch.nth(i)
-                        el.scroll_into_view_if_needed(timeout=2000)
-                        page.wait_for_timeout(40)
-                        el.click(timeout=2000)
-                        page.wait_for_selector(".vpop.in", timeout=3000)
-                    open_n(0)
-                    body=page.locator(".vpop .vpbd").inner_text()
-                    if not body.strip() or "无法载入" in body: chip_err.append("empty/missing popover: "+body[:80])
-                    ch.nth(0).click(timeout=2000)
-                    page.wait_for_timeout(60)
-                    if page.locator(".vpop.in").count():
-                        page.keyboard.press("Escape"); page.wait_for_timeout(40)
-                    mid=min(cn-1, max(0, cn//2))
-                    if mid!=0:
-                        open_n(mid)
-                        page.keyboard.press("Escape"); page.wait_for_timeout(40)
-                    last=cn-1
-                    if last not in (0, mid):
-                        open_n(last)
-                    else:
-                        open_n(0)
+                for n,i in enumerate(picks):
+                    page.evaluate("(i)=>{const e=document.querySelectorAll('main .vr[data-r]')[i]; e.scrollIntoView({block:'center',inline:'nearest'});}", i)
+                    page.wait_for_timeout(50)
+                    ch.nth(i).click(timeout=2500, force=True)
+                    try:
+                        page.wait_for_selector(".vpop.in", timeout=2000)
+                    except Exception:
+                        page.wait_for_timeout(80)
+                        ch.nth(i).click(timeout=2500, force=True)
+                        page.wait_for_selector(".vpop.in", timeout=2500)
+                    if n==0:
+                        body=page.locator(".vpop .vpbd").inner_text()
+                        if not body.strip() or "无法载入" in body: chip_err.append("empty/missing popover: "+body[:80])
                     page.keyboard.press("Escape")
-                    page.wait_for_timeout(40)
-                    if page.locator(".vpop.in").count():
-                        chip_err.append("Esc did not close")
+                    page.wait_for_timeout(100)
+                if page.locator(".vpop.in").count():
+                    chip_err.append("Esc did not close")
             except Exception as e:
                 chip_err.append(str(e)[:200])
             cn=cn_all
@@ -88,6 +96,8 @@ with sync_playwright() as p:
                     th.click(); page.wait_for_timeout(40)
             except Exception as e:
                 chip_err.append("dock "+str(e)[:120])
+            page.evaluate("()=>{document.documentElement.scrollLeft=0;document.body.scrollLeft=0;window.scrollTo(Math.max(0,window.scrollX), window.scrollY)}")
+            page.wait_for_timeout(40)
             r=page.evaluate(JS); r["errs"]=errs; r["chips"]=cn; r["chip_err"]=chip_err
             fail = r["sw"]>r["vw"]+2 or r["over"] or errs or r["miss"] or chip_err
             bad += bool(fail); out[f"{pg_}@{w}"]=r

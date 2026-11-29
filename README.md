@@ -1,20 +1,22 @@
-# 📜 旧约历史书深读 · OT-Historical-Books-20261114-v3-GROKstudy
+# 📜 旧约历史书深读 · OT-Historical-Books-20261129-v4-GROKstudy
 
 > **主题**：旧约历史书（约书亚记 → 以斯帖记）· 欧陆改革宗正统视角 · 圣经神学 × 圣约神学
-> **版本**：v3.0（20261114-v3） · **GROKstudy**
+> **版本**：v4.0（20261129-v4） · **GROKstudy**
+> **标记时间**：2026-11-29 17:09:39（Asia/Taipei，UTC+8）
 
-## 🔗 在线访问（v3）
+## 🔗 在线访问（v4）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/OT-Historical-Books-GROKstudy/ |
-| Surge | https://ot-historical-books-20261114-v3-grokstudy.surge.sh |
-| Netlify | https://ot-historical-books-20261114-v3-grokstudy.netlify.app |
+| Surge | https://ot-historical-books-20261129-v4-grokstudy.surge.sh |
+| Netlify | https://ot-historical-books-20261129-v4-grokstudy.netlify.app |
 | 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy |
-| Release v3.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v3.0-20261114 |
+| Release v4.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v4.0-20261129 |
 
 先前版本仍可访问（未覆盖）：
 
+- v3：[Surge](https://ot-historical-books-20261114-v3-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261114-v3-grokstudy.netlify.app) · [Release v3.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v3.0-20261114)
 - v2：[Surge](https://ot-historical-books-20261114-v2-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261114-v2-grokstudy.netlify.app) · [Release v2.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v2.0-20261114)
 - v1：[Surge](https://ot-historical-books-20261023-v1-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261023-v1-grokstudy.netlify.app) · [Release v1.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v1.0-20261023)
 
@@ -23,15 +25,15 @@
 | 页面 | 内容 |
 |---|---|
 | 🏠 首页 | 使用说明、标记图例、十二卷一览、一千年六幕短片、总口诀、故事线 |
-| 📖 整本圣经 | 圣经神学与圣约神学：创造—堕落—救赎—成全 |
+| 📖 整本圣经 | 圣经神学与圣约神学、圣约主线图、预表指向基督 |
 | ⏳ 史地总览 | 定年方法、总年表、时间轴（轻量，无实时地图） |
 | ⛰️ 地理 | 五带动画与剖面、五带地图、陆桥与两条大道、犹大心脏、气候与巴力 |
 | 🌍 帝国列国 | 被掳归回短片、帝国地图、七大势力、宗主更迭 |
-| 🎭 文化考古 | 文化圈地图、宗主条约六段、当灭之物、亲属土地、十三件外证 |
-| ⚔️ 约书亚记 | 征服四幕短片、征服与分地地图 |
+| 🎭 文化考古 | 文化圈地图、宗主条约六段、当时日常生活、十三件外证 |
+| ⚔️ 约书亚记 | 关键章节图、征服四幕短片、征服与分地地图 |
 | 🌾 士师 · 路得 | 循环图、士师总表、地图 |
 | 👑 撒母耳记 | 约柜旅程、扫罗与大卫、犹大心脏放大图 |
-| 🏛️ 列王纪 | 分裂四幕短片、南北君王总表、分裂王国地图 |
+| 🏛️ 列王纪 | 王与先知同步表、南北君王总表、分裂王国地图 |
 | 📜 历代志 | 与撒母耳记—列王纪对照、圣殿与大卫王朝 |
 | 🧱 拉 · 尼 · 斯 | 被掳归回短片、波斯帝国地图 |
 | 📚 信条对照 | 十一主题 × 三项联合信条（逐字） |
@@ -40,29 +42,43 @@
 | 🧠 速记自测 | 口诀、16 张翻卡、32 题、30 天计划 |
 | 🔖 来源 | 来源、核对方法、版本记录 |
 
-**目录**：每页三级目录（1 / 1.1 / 1.1.1），每一级可折叠，状态记在 localStorage；打开后可用右侧手柄左右拖动加宽或收窄（有最小/最大宽度，宽度也会被记住；支持触控与方向键）。手机上目录是可加宽的抽屉。长标题默认单行省略并带 tooltip，加宽后自动换行。滚动时高亮当前节并自动展开其上级。
+**目录**：每页三级目录（1 / 1.1 / 1.1.1），每一级可折叠，状态记在 localStorage；打开后可用右侧手柄左右拖动加宽或收窄。滚动时，当前所在一级的细目移到目录顶部并展开，其余一级收至标题。手机上目录是可加宽的抽屉。
 
-每幅地图提供三种视图：**🎨 概念示意图（完全离线）**、**🗺️ Natural Earth 真实地形图（离线）**、**📡 实时多源瓦片**（需点击后加载，避免滚动卡顿）。瓦片源包括 OpenStreetMap、OSM 德国/法国、HOT、CyclOSM、CARTO Voyager/浅色/深色、Esri 卫星/地形/街道/自然地貌/晕渲/浅灰/国家地理、OpenTopoMap；无需密钥；失败或超时自动切换；全部失败则保留离线矢量底图。Leaflet 自托管。
+**经文弹出**：正文中的圣经出处均为可点击芯片，弹出**中文和合本修订版（RCUV，2010）**经文；再点、点外部或 Esc 关闭。经文预打包为各页本地 JSON，可离线使用。来源与转换说明集中在每页底部可折叠「来源与说明」。
+
+**主题与导航**：右下角单行图标栏提供首页、上/下一页、回到顶部，以及夜色、暗幕、日光、羊皮、深海五套主题。
+
+每幅地图提供三种视图：**🎨 概念示意图（完全离线）**、**🗺️ 离线地形图**、**📡 实时多源瓦片**（需点击后加载）。瓦片源包括 OpenStreetMap、OSM 德国/法国、HOT、CyclOSM、CARTO、Esri 多种图层、OpenTopoMap；无需密钥；失败自动切换；全部失败则保留离线底图。详细方法见页底说明。
 
 ## ✅ 引文核对
 
-- 三项联合信条与三大信经的所有引文都**一字不差**取自 [ccifellowship.org](https://ccifellowship.org)（只省略脚注编号）。
+- 三项联合信条与三大普世信经的所有引文都**一字不差**取自 [ccifellowship.org](https://ccifellowship.org)（只省略脚注编号）。
 - 构建时：每段引文 `assert` 必须是原文子串，否则构建失败。
-- 发布后：`tools/verify_quotes.py` 解析成品 HTML（信条引文、信经片段、信经全文、和合本经文）。
+- 发布后：`tools/verify_quotes.py` 解析成品 HTML（信条引文、信经片段、信经全文、和合本修订版经文）。
 - 在线复核：`tools/verify_live.py` 重新抓取 ccifellowship.org。
 - 威斯敏斯特标准只作转述，不作逐字引用。
+- 经文出处与正文引段使用和合本修订版（RCUV 2010；bible.fhl.net `version=rcuv`），不默默改用旧和合本。
 
 ## 🛠️ 构建
 
 ```bash
 cd build && python3 build.py
 python3 ../tools/verify_quotes.py
-python3 ../tools/qa.py http://127.0.0.1:8769
+python3 ../tools/qa.py http://127.0.0.1:8770
+python3 ../tools/perf_v4.py http://127.0.0.1:8770 http://127.0.0.1:8771
 ```
 
-纯静态 HTML/CSS/JS；Leaflet、GeoJSON、地形 SVG 全部自托管，无阻塞 CDN。
+纯静态 HTML/CSS/JS；Leaflet、GeoJSON、地形 SVG 与 RCUV JSON 全部自托管，无阻塞 CDN。
 
 ## 📝 更新说明
+
+### v4.0 · 20261129-v4
+- **来源与说明**：所有关于来源、核对、转换与地图方法的说明移至各页最底部可折叠「来源与说明」。
+- **经文弹出**：全部经文出处可点按，弹出和合本修订版（2010）；桌面为玻璃浮层，手机为底部抽屉；本地 JSON 预打包（775 处引用，缺失 0，未能解析 0）。正文引段同步改为修订版并核验。
+- **内容与可视化**：关键章节图、圣约主线图、预表指向基督图、王与先知同步表、日常生活文化模块、主题×三项联合信条索引；配色与主题更活泼。
+- **交互**：目录在滚动时把当前部分细目置顶、其余收至一级；右下角单行图标栏含导航与五套主题（夜色 / 暗幕 / 日光 / 羊皮 / 深海）；海德堡问答以问/答徽记标出。
+- **流畅度**：滚动内容不再使用 backdrop-filter；进度条优先用 CSS scroll-timeline；动画仅 transform/opacity，离屏暂停。4 秒滚动测试比较了 v3 与 v4（1440 与 390，含 CPU 4 倍节流）。
+- **QA**：17 页 × 7 宽度（360/390/430/768/1024/1440/1920）通过，含经文芯片开合、目录、拖动、折叠、标签、地图与测验；瓦片阻断时回退离线底图。
 
 ### v3.0 · 20261114-v3
 - **三级目录**：编号 1 / 1.1 / 1.1.1；可折叠并记住状态；可左右拖动加宽（宽度记忆，触控与键盘）；手机为可加宽抽屉；长标题省略或加宽后换行；滚动高亮并自动展开上级。各页标题层级按导读 / 文本 / 地理 / 神学 / 应用重组。
@@ -81,6 +97,7 @@ python3 ../tools/qa.py http://127.0.0.1:8769
 
 | 版本 | 日期（台北时间） | 说明 |
 |---|---|---|
+| v4.0 | 2026-11-29 | 页底来源说明、RCUV 经文弹出、新内容模块、主题坞与目录置顶、4x 节流性能测试。tag `v4.0-20261129` |
 | v3.0 | 2026-11-14 | 三级可拖宽目录、史地分页、点击加载实时地图、更多瓦片与五带图。tag `v3.0-20261114` |
 | v2.0 | 2026-11-14 | 地图三视图与多源瓦片、短片动画、标记系统、滚动性能优化。tag `v2.0-20261114` |
 | v1.0 | 2026-10-23 | 首次发布。tag `v1.0-20261023` |

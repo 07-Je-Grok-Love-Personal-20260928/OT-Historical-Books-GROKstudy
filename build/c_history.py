@@ -3,7 +3,7 @@ from lib import *
 import lib
 def body():
     o = []
-    o.append('''<section class="hero reveal"><div class="kick">PART 2 · HISTORY · GEOGRAPHY · CULTURE · 20261114-v3</div><h1>🗺️ 真实背景：史、地与古近东文化</h1>
+    o.append('''<section class="hero reveal"><div class="kick">PART 2 · HISTORY · GEOGRAPHY · CULTURE · 20261129-v4</div><h1>🗺️ 真实背景：史、地与古近东文化</h1>
 <p class="lead">历史书的舞台是一块狭长的<b class="k">「陆桥」</b>：西有大海，东有沙漠，南接<span class="pl">埃及</span>，北通<span class="pl">美索不达米亚</span>。神把百姓安放在这里——<b class="th">在列国的众目睽睽之下见证祂的名</b>（申4:6-8）。本栏目拆成四页，以免一页塞满地图而滚动卡顿。</p></section>''')
     o.append(hist_nav("history"))
     o.append(H2("ov", "🧭", "本栏目怎么读", "var(--gold)"))

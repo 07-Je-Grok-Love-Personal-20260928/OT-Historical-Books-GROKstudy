@@ -4,833 +4,1071 @@
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 56,
+  "chip_err": []
  },
  "bible@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 56,
+  "chip_err": []
  },
  "bible@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 56,
+  "chip_err": []
  },
  "bible@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 56,
+  "chip_err": []
  },
  "bible@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 56,
+  "chip_err": []
  },
  "bible@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 56,
+  "chip_err": []
  },
  "bible@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 56,
+  "chip_err": []
  },
  "chronicles@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 78,
+  "chip_err": []
  },
  "chronicles@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 78,
+  "chip_err": []
  },
  "chronicles@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 78,
+  "chip_err": []
  },
  "chronicles@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 78,
+  "chip_err": []
  },
  "chronicles@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 78,
+  "chip_err": []
  },
  "chronicles@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 78,
+  "chip_err": []
  },
  "chronicles@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 78,
+  "chip_err": []
  },
  "compare@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 9,
+  "chip_err": []
  },
  "compare@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 9,
+  "chip_err": []
  },
  "compare@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 9,
+  "chip_err": []
  },
  "compare@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 9,
+  "chip_err": []
  },
  "compare@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 9,
+  "chip_err": []
  },
  "compare@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 9,
+  "chip_err": []
  },
  "compare@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 9,
+  "chip_err": []
  },
  "confessions@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 37,
+  "chip_err": []
  },
  "confessions@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 37,
+  "chip_err": []
  },
  "confessions@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 37,
+  "chip_err": []
  },
  "confessions@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 37,
+  "chip_err": []
  },
  "confessions@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 37,
+  "chip_err": []
  },
  "confessions@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 37,
+  "chip_err": []
  },
  "confessions@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 37,
+  "chip_err": []
  },
  "creeds@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 8,
+  "chip_err": []
  },
  "creeds@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 8,
+  "chip_err": []
  },
  "creeds@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 8,
+  "chip_err": []
  },
  "creeds@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 8,
+  "chip_err": []
  },
  "creeds@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 8,
+  "chip_err": []
  },
  "creeds@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 8,
+  "chip_err": []
  },
  "creeds@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 8,
+  "chip_err": []
  },
  "history-culture@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 31,
+  "chip_err": []
  },
  "history-culture@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 31,
+  "chip_err": []
  },
  "history-culture@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 31,
+  "chip_err": []
  },
  "history-culture@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 31,
+  "chip_err": []
  },
  "history-culture@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 31,
+  "chip_err": []
  },
  "history-culture@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 31,
+  "chip_err": []
  },
  "history-culture@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 31,
+  "chip_err": []
  },
  "history-geo@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 23,
+  "chip_err": []
  },
  "history-geo@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 23,
+  "chip_err": []
  },
  "history-geo@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 23,
+  "chip_err": []
  },
  "history-geo@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 23,
+  "chip_err": []
  },
  "history-geo@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 23,
+  "chip_err": []
  },
  "history-geo@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 23,
+  "chip_err": []
  },
  "history-geo@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 23,
+  "chip_err": []
  },
  "history-world@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "history-world@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "history-world@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "history-world@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "history-world@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "history-world@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "history-world@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "history@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 25,
+  "chip_err": []
  },
  "history@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 25,
+  "chip_err": []
  },
  "history@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 25,
+  "chip_err": []
  },
  "history@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 25,
+  "chip_err": []
  },
  "history@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 25,
+  "chip_err": []
  },
  "history@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 25,
+  "chip_err": []
  },
  "history@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 25,
+  "chip_err": []
  },
  "index@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "index@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "index@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "index@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "index@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "index@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "index@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 4,
+  "chip_err": []
  },
  "joshua@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 79,
+  "chip_err": []
  },
  "joshua@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 79,
+  "chip_err": []
  },
  "joshua@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 79,
+  "chip_err": []
  },
  "joshua@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 79,
+  "chip_err": []
  },
  "joshua@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 79,
+  "chip_err": []
  },
  "joshua@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 79,
+  "chip_err": []
  },
  "joshua@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 79,
+  "chip_err": []
  },
  "judges@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 41,
+  "chip_err": []
  },
  "judges@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 41,
+  "chip_err": []
  },
  "judges@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 41,
+  "chip_err": []
  },
  "judges@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 41,
+  "chip_err": []
  },
  "judges@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 41,
+  "chip_err": []
  },
  "judges@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 41,
+  "chip_err": []
  },
  "judges@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 41,
+  "chip_err": []
  },
  "kings@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 100,
+  "chip_err": []
  },
  "kings@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 100,
+  "chip_err": []
  },
  "kings@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 100,
+  "chip_err": []
  },
  "kings@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 100,
+  "chip_err": []
  },
  "kings@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 100,
+  "chip_err": []
  },
  "kings@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 100,
+  "chip_err": []
  },
  "kings@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 100,
+  "chip_err": []
  },
  "memory@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 39,
+  "chip_err": []
  },
  "memory@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 39,
+  "chip_err": []
  },
  "memory@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 39,
+  "chip_err": []
  },
  "memory@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 39,
+  "chip_err": []
  },
  "memory@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 39,
+  "chip_err": []
  },
  "memory@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 39,
+  "chip_err": []
  },
  "memory@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 39,
+  "chip_err": []
  },
  "return@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 49,
+  "chip_err": []
  },
  "return@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 49,
+  "chip_err": []
  },
  "return@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 49,
+  "chip_err": []
  },
  "return@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 49,
+  "chip_err": []
  },
  "return@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 49,
+  "chip_err": []
  },
  "return@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 49,
+  "chip_err": []
  },
  "return@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 49,
+  "chip_err": []
  },
  "samuel@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 109,
+  "chip_err": []
  },
  "samuel@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 109,
+  "chip_err": []
  },
  "samuel@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 109,
+  "chip_err": []
  },
  "samuel@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 109,
+  "chip_err": []
  },
  "samuel@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 109,
+  "chip_err": []
  },
  "samuel@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 109,
+  "chip_err": []
  },
  "samuel@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 109,
+  "chip_err": []
  },
  "sources@360": {
   "sw": 360,
   "vw": 360,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 1,
+  "chip_err": []
  },
  "sources@390": {
   "sw": 390,
   "vw": 390,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 1,
+  "chip_err": []
  },
  "sources@430": {
   "sw": 430,
   "vw": 430,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 1,
+  "chip_err": []
  },
  "sources@768": {
   "sw": 768,
   "vw": 768,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 1,
+  "chip_err": []
  },
  "sources@1024": {
   "sw": 1024,
   "vw": 1024,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 1,
+  "chip_err": []
  },
  "sources@1440": {
   "sw": 1440,
   "vw": 1440,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 1,
+  "chip_err": []
  },
  "sources@1920": {
   "sw": 1920,
   "vw": 1920,
   "over": [],
   "miss": [],
-  "errs": []
+  "errs": [],
+  "chips": 1,
+  "chip_err": []
  },
  "_tile_block": {
   "maps": 3,
