@@ -15,7 +15,7 @@ BOOKS = [("约书亚记", "joshua.html#jos", "⚔️", "#ff6b5b", "1406–1375",
          ("以斯帖记", "return.html#est", "👸", "#ff7eb6", "483–473", "隐藏的神，护理的手", "宴 · 谋 · 眠 · 翻 · 节")]
 def body():
     o = []
-    o.append('''<section class="hero reveal"><div class="kick">OLD TESTAMENT HISTORICAL BOOKS · CONTINENTAL REFORMED · GROKstudy 20261114-v3</div>
+    o.append('''<section class="hero reveal"><div class="kick">OLD TESTAMENT HISTORICAL BOOKS · CONTINENTAL REFORMED · GROKstudy 20261129-v4</div>
 <h1>📜 旧约历史书深读<br><small style="font-size:.5em;opacity:.85">约书亚记 → 以斯帖记 · 欧陆改革宗正统视角</small></h1>
 <p class="lead">十二卷书、一千年历史、一条主线：<b class="k">守约的神</b>把祂的百姓带进应许之地，赐他们君王与圣殿，又因他们背约而把他们赶出，最后带领余民归回——一切都在等候那位<b class="k">真约书亚、真大卫、真圣殿</b>：<b class="xr">耶稣基督</b>。</p>
 <div class="chips"><span class="chip">📖 先整体后细节</span><span class="chip">🔗 圣约神学</span><span class="chip">🗺️ 11 幅地图 · 多源实时瓦片 · 三级目录</span><span class="chip">📜 三项联合信条逐字引用</span><span class="chip">✨ 三大信经背诵版</span><span class="chip">🧠 口诀 · 卡片 · 测验</span></div></section>''')
@@ -35,14 +35,14 @@ def body():
 <span><span class="pn">人物</span>＝橙色虚线</span>
 <span><b class="th">总纲</b>＝金条左边线</span>
 </div>
-<p class="mut" style="font-size:.9em">顶栏「🖍 标记」可随时打开本图例。本页目录为三级（1 / 1.1 / 1.1.1），可折叠，并可左右拖动加宽；长标题默认单行省略，加宽后自动换行。地图三种视图：概念示意图（离线）· 真实地形图（离线）· 实时多源瓦片（点击后加载，失败自动切换）。史地文化已拆为四页，以免滚动卡顿。</p>""")
+<p class="mut" style="font-size:.9em">顶栏「🖍 标记」可随时打开本图例。点按正文中的经文出处，可弹出和合本修订版（2010）经文。本页目录为三级，可折叠、可加宽；当前所在部分的细目会移到目录顶部，其余部分收至一级。右下角图标栏可切换主题与翻页。详细来源与地图方法见页底「来源与说明」。</p>""")
     o.append(H2("books", "📚", "十二卷历史书一览", "var(--red)"))
     o.append(H3("books-grid", "📚", "十二卷一览卡片"))
     o.append('<div class="grid" style="--min:250px">' + "".join(
         f'<a class="card bk reveal" href="{u}" style="--c:{c};text-decoration:none;color:inherit;position:relative"><span class="no">{i+1}</span><div class="ic">{e}</div><h4>{n}</h4><p><span class="d">主前 {d}</span></p><p>{t}</p><p style="opacity:.8;font-size:.9em">🧠 {m}</p></a>'
         for i, (n, u, e, c, d, t, m) in enumerate(BOOKS)) + '</div>')
     o.append(H3("books-mnem", "🧠", "总口诀"))
-    o.append(mnem("书士得 · 撒上下 · 王上下 · 代上下 · 拉尼斯", "十二卷历史书顺序（中文和合本）"))
+    o.append(mnem("书士得 · 撒上下 · 王上下 · 代上下 · 拉尼斯", "十二卷历史书顺序（中文圣经卷次）"))
     o.append(mnem("进 — 乱 — 王 — 分 — 亡 — 回", "约书亚记进迦南 · 士师记乱 · 撒母耳记立王 · 列王纪分裂与灭亡 · 以斯拉—以斯帖归回"))
     o.append(H2("arc", "🌈", "一千年的故事线", "var(--purple)"))
     o.append(H3("arc-film", "🎬", "六幕短片"))

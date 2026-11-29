@@ -161,7 +161,7 @@ def film(fid, title, scenes, hint=""):
             f'<button type="button" class="ib" data-a="n" aria-label="下一幕">▶</button>'
             f'<button type="button" class="ib" data-a="play">▶ 播放短片</button></div>'
             f'<div class="stage">{"".join(st)}</div>'
-            f'<p class="film-hint">{hint or "本短片为教学示意，由本站原创 SVG/CSS 动画绘制，不含任何版权影像。"}</p></div>')
+            f'<p class="film-hint">{hint or "教学示意短片。"}</p></div>')
 def _art(fid, i):
     """每幕一张原创小动画。"""
     arts = {

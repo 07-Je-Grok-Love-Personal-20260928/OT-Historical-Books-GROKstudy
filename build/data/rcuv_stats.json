@@ -1,0 +1,197 @@
+{
+ "version": "20261129-v4",
+ "source": "bible.fhl.net API version=rcuv (和合本修订版 2010), cached in /workspace/rcuv_raw; T2S applied",
+ "total_wrapped": 775,
+ "pages": [
+  {
+   "slug": "index",
+   "needed": 4,
+   "embedded": 4,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 4,
+   "bytes": 586,
+   "wrapped": 4,
+   "unparsed": []
+  },
+  {
+   "slug": "bible",
+   "needed": 51,
+   "embedded": 51,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 22,
+   "bytes": 9993,
+   "wrapped": 56,
+   "unparsed": []
+  },
+  {
+   "slug": "history",
+   "needed": 8,
+   "embedded": 8,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 13,
+   "bytes": 4657,
+   "wrapped": 25,
+   "unparsed": []
+  },
+  {
+   "slug": "history-geo",
+   "needed": 10,
+   "embedded": 10,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 8,
+   "bytes": 3688,
+   "wrapped": 23,
+   "unparsed": []
+  },
+  {
+   "slug": "history-world",
+   "needed": 2,
+   "embedded": 2,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 4,
+   "bytes": 554,
+   "wrapped": 4,
+   "unparsed": []
+  },
+  {
+   "slug": "history-culture",
+   "needed": 71,
+   "embedded": 71,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 14,
+   "bytes": 12580,
+   "wrapped": 31,
+   "unparsed": []
+  },
+  {
+   "slug": "joshua",
+   "needed": 69,
+   "embedded": 69,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 16,
+   "bytes": 13621,
+   "wrapped": 79,
+   "unparsed": []
+  },
+  {
+   "slug": "judges",
+   "needed": 58,
+   "embedded": 58,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 13,
+   "bytes": 10693,
+   "wrapped": 66,
+   "unparsed": []
+  },
+  {
+   "slug": "samuel",
+   "needed": 75,
+   "embedded": 75,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 16,
+   "bytes": 15939,
+   "wrapped": 109,
+   "unparsed": []
+  },
+  {
+   "slug": "kings",
+   "needed": 106,
+   "embedded": 106,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 14,
+   "bytes": 22513,
+   "wrapped": 100,
+   "unparsed": []
+  },
+  {
+   "slug": "chronicles",
+   "needed": 56,
+   "embedded": 56,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 12,
+   "bytes": 16202,
+   "wrapped": 78,
+   "unparsed": []
+  },
+  {
+   "slug": "return",
+   "needed": 89,
+   "embedded": 89,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 23,
+   "bytes": 16565,
+   "wrapped": 106,
+   "unparsed": []
+  },
+  {
+   "slug": "confessions",
+   "needed": 12,
+   "embedded": 12,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 15,
+   "bytes": 3612,
+   "wrapped": 37,
+   "unparsed": []
+  },
+  {
+   "slug": "creeds",
+   "needed": 7,
+   "embedded": 7,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 4,
+   "bytes": 1442,
+   "wrapped": 8,
+   "unparsed": []
+  },
+  {
+   "slug": "compare",
+   "needed": 8,
+   "embedded": 8,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 5,
+   "bytes": 1364,
+   "wrapped": 9,
+   "unparsed": []
+  },
+  {
+   "slug": "memory",
+   "needed": 31,
+   "embedded": 31,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 12,
+   "bytes": 6672,
+   "wrapped": 39,
+   "unparsed": []
+  },
+  {
+   "slug": "sources",
+   "needed": 1,
+   "embedded": 1,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 1,
+   "bytes": 194,
+   "wrapped": 1,
+   "unparsed": []
+  }
+ ],
+ "missing": [],
+ "omitted_in_rcuv": [],
+ "unparsed": []
+}

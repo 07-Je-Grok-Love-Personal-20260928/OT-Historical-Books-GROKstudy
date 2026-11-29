@@ -199,7 +199,12 @@ def build(outdir, ver):
 def _base_of(sp):
     lo0, lo1, la0, la1 = sp["bbox"]
     return "ane" if (lo1-lo0) > 8 or (la1-la0) > 6 else "levant"
+_NOTES_ON = False
+def reset_notes():
+    global _NOTES_ON; _NOTES_ON = False
+MAP_SRC = """<p>地图方法：概念示意图按真实经纬度投影，配情景装饰与动画路线，完全离线。真实地形图使用公有领域 Natural Earth 数据，由本站预绘为静态 SVG，无瓦片、无 CDN；地点为通行历史地理认定（部分为“约”），路线为示意方向。实时图层提供多种无需密钥的瓦片源（OpenStreetMap、OSM 德/法、HOT、CyclOSM、CARTO、Esri 卫星/地形/街道/自然/晕渲/浅灰/国家地理、OpenTopoMap 等），失败或超时自动切换，全部失败则保留离线矢量底图。Leaflet 自托管，仅在点击后加载，以免滚动卡顿。</p>"""
 def html(k, built, ver):
+
     import json, scenes
     sp, w, h, hs = built[k]
     t = H.escape(sp["title"])
@@ -210,6 +215,10 @@ def html(k, built, ver):
     routes = [dict(a=a, b=b, k=c, bend=(rest[0] if rest else .18)) for a,b,c,*rest in sp.get("routes",())]
     data = json.dumps(dict(id=k, title=sp["title"], base=_base_of(sp), places=places, routes=routes, bbox=sp["bbox"]), ensure_ascii=False)
     cap = H.escape(sp.get("rcap",""))
+    global _NOTES_ON
+    if not _NOTES_ON:
+        import lib as _lib
+        _lib.add_note(MAP_SRC); _NOTES_ON = True
     return (f'<figure class="mapbox reveal" id="map-{k}" data-map="{k}">'
             f'<div class="mb-h"><div class="mb-t">🗺️ {t}</div>'
             f'<div class="mtabs" role="tablist" aria-label="地图视图">'
@@ -218,12 +227,12 @@ def html(k, built, ver):
             f'<button type="button" role="tab" aria-selected="false" data-v="l">📡 实时地图 · 多源瓦片</button>'
             f'<button type="button" class="mplay">▶ 按地点播放</button></div></div>'
             f'<div class="mview mv-c on"><div class="cmap">{concept}</div>'
-            f'<p class="map-note">概念图按真实经纬度投影，配情景装饰与动画路线；完全离线，不依赖网络。</p></div>'
-            f'<div class="mview mv-g"><div class="gmap-inner"><div class="gm-bar"><span>Natural Earth 地形底图</span><span class="gm-z"><button type="button" data-z="-1" aria-label="缩小">－</button><button type="button" data-z="0" aria-label="复位">⟲</button><button type="button" data-z="1" aria-label="放大">＋</button></span></div>'
+            f'<p class="map-note">点按列表或编号查看各地；箭头为示意方向。</p></div>'
+            f'<div class="mview mv-g"><div class="gmap-inner"><div class="gm-bar"><span>离线地形底图</span><span class="gm-z"><button type="button" data-z="-1" aria-label="缩小">－</button><button type="button" data-z="0" aria-label="复位">⟲</button><button type="button" data-z="1" aria-label="放大">＋</button></span></div>'
             f'<div class="gm-view"><div class="gm-in" style="aspect-ratio:{w}/{h}"><img src="assets/maps/{k}.svg?v={ver}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{t}">{hsb}</div></div></div>'
-            f'<p class="map-note">公有领域地形（Natural Earth），本站预绘为静态 SVG，无瓦片、无 CDN；地点为通行历史地理认定（部分为“约”）。{cap}</p></div>'
+            f'<p class="map-note">{cap}</p></div>'
             f'<div class="mview mv-l"><div class="lmap" data-idle role="application" aria-label="{t} 交互地图"><div class="map-arm"><button type="button" class="ib" data-arm>📡 加载实时地图（多源瓦片，失败自动切换）</button><p>概念示意图与离线地形图已可离线使用。实时瓦片只在点击后加载，以免滚动时卡顿。</p></div></div>'
-            f'<p class="map-note">16 种无需密钥的瓦片源（OpenStreetMap、OSM 德/法、HOT、CyclOSM、CARTO 浅/深/Voyager、Esri 卫星/地形/街道/自然/晕渲/浅灰/国家地理、OpenTopoMap）。失败或超时自动切换；全部失败则保留离线矢量底图。Leaflet 自托管，仅在点击后加载。</p></div>'
+            f'<p class="map-note">点按后加载瓦片；失败自动切换，全部失败则保留离线底图。</p></div>'
             f'<div class="minfo">点按编号或下方列表，查看该地在历史书中的意义。</div>'
             f'<ol class="gm-leg">{li}</ol>'
             f'<script type="application/json" class="mdata">{data}</script></figure>')

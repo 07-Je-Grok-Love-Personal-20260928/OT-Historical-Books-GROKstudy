@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from lib import *
+import viz
 import lib
 def treaty():
     steps = [
@@ -65,4 +66,6 @@ def body():
     o.append(H3("arch-limit", "⚖️", "外证的位置：证实，不是根基"))
     o.append(KEY('<p>考古<b class="k">不是信心的根基</b>，圣经本身才是（BC 5）；但考古帮助我们看见：历史书写的是<b class="k">真实时间、真实地点里真实发生的事</b>。救恩是在历史中成就的——正如使徒信经说基督「在本丢·彼拉多手下受难」。</p>'))
     o.append(cq("BC", 5, part="我们接受这些书卷，且只接受它们为圣经正典，用以规范、证实我们的信仰，作我们信仰的根基。"))
+    o.append(H2('daily','🏺','当时日常生活与文化区域特征','var(--orange)'))
+    o.append(viz.daily_life())
     return "".join(o)

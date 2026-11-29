@@ -62,4 +62,5 @@ SM = dict(id="sam", name="撒母耳记上下 · 从士师到君王：大卫之�
 def body():
     hero = '''<section class="hero reveal"><div class="kick">BOOKS 4–5 · 1–2 SAMUEL</div><h1>👑 撒母耳记上下</h1><p class="lead">从<b class="h">“以迦博——荣耀离开了”</b>到<b class="k">“你的国位必坚定，直到永远”</b>：神为自己找到一位合祂心意的王，并应许一位更大的王。</p>
 <div class="chips"><span class="chip">📅 约主前1105–970</span><span class="chip">👑 扫罗 → 大卫</span><span class="chip">📜 大卫之约 撒下7</span><span class="chip">✝️ 大卫的子孙</span></div></section>'''
-    return hero + book(SM) + reading(list(range(59,67))) + '<p><a class="btn" href="https://ccifellowship.org/sermons/text/101" target="_blank" rel="noopener">📖 CCI 讲章：大卫向神发怨言是因为他信靠神</a></p>'
+    add_note('<p><a class="btn" href="https://ccifellowship.org/sermons/text/101" target="_blank" rel="noopener">📖 CCI 讲章：大卫向神发怨言是因为他信靠神</a></p>')
+    return hero + book(SM) + reading(list(range(59,67)))

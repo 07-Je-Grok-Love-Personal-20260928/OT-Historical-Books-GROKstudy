@@ -2,7 +2,7 @@
 import json, re, os, html as H, math
 import bible
 CCI = os.environ.get("CCI_DIR", "/workspace/cci")
-VER = "20261114-v3"
+VER = "20261129-v4"
 _h = json.load(open(f"{CCI}/heidelberg.json")); _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json")); CREEDS = json.load(open(f"{CCI}/creeds.json"))
 HCQ = {q["q"]: dict(q, ld=ld["number"], url=ld.get("url")) for ld in _h["lordsdays"] for q in ld["questions"]}
 BCA = {a["number"]: a for a in _b["articles"]}
@@ -32,12 +32,18 @@ def cq(doc, n, h=None, part=None, note=""):
     USED.append(dict(key=key, doc=doc, n=n, h=h, label=lab, url=url, parts=(part if isinstance(part, list) else [part]) if part else None, q=q))
     qq = f'<div class="cq-q">{H.escape(q)}</div>' if q else ""
     return (f'<blockquote class="cq reveal" data-k="{key}"><div class="cq-h">📜 {H.escape(lab)} <span class="badge">CCI 逐字</span></div>{qq}'
-            f'<div class="cq-t">{H.escape(body)}</div><cite>出处：<a href="{url}" target="_blank" rel="noopener">{url.replace("https://","")}</a>（脚注编号省略）{note}</cite></blockquote>')
+            f'<div class="cq-t">{H.escape(body)}</div><cite>出处：<a href="{url}" target="_blank" rel="noopener">{url.replace("https://","")}</a>{note}</cite></blockquote>')
 VUSED = []
+import rcuv, viz
 def V(ref, note=""):
-    t = bible.verses(ref); VUSED.append(ref)
-    return f'<blockquote class="vs reveal"><div>{H.escape(t)}</div><cite>📖 {ref}（和合本）{note}</cite></blockquote>'
-def vt(ref): VUSED.append(ref); return bible.verses(ref)
+    t = rcuv.verses(ref); VUSED.append(ref)
+    return f'<blockquote class="vs reveal"><div>{H.escape(t)}</div><cite>📖 {ref}（和合本修订版）{note}</cite></blockquote>'
+def vt(ref): VUSED.append(ref); return rcuv.verses(ref)
+PAGE_NOTES = []
+def add_note(html):
+    PAGE_NOTES.append(html)
+def take_notes():
+    n = PAGE_NOTES[:]; PAGE_NOTES.clear(); return n
 # ---------- components ----------
 def H2(id, ic, t, c="var(--blue)"): return f'<h2 id="{id}" style="--c:{c}">{ic} {t}</h2>'
 def H3(id, ic, t): return f'<h3 id="{id}">{ic} {t}</h3>'
@@ -152,6 +158,7 @@ def book(d):
     o.append(WHY(d["why"], "❓ 写作处境与目的"))
     o.append(H4(p + "-what", "🗂️", "结构大纲"))
     o.append(flow(d["outline"]))
+    o.append(viz.chap_strip(p, d.get("name","")))
     o.append(H4(p + "-story", "📖", "故事线"))
     o.append(story(d["story"], c))
     o.append(H4(p + "-time", "⏳", "时间线"))
@@ -180,7 +187,10 @@ def book(d):
     o.append(APP("<ol>" + "".join(f"<li>{a}</li>" for a in d["apply"]) + "</ol>", "🌱 今日应用（先信神所作，再行神所命）"))
     o.append(H4(p + "-quiz", "✅", "小测验"))
     o.append(quiz(d["quiz"], p + "-q"))
-    return "".join(o)
+    BK = {"jos":"JOS","jdg":"JDG","rut":"RUT","sam":"1SA","kgs":"1KI","chr":"1CH","ezr":"EZR","neh":"NEH","est":"EST"}
+    bk = BK.get(p)
+    inner = "".join(o)
+    return (f'<div data-bk="{bk}">' + inner + '</div>') if bk else inner
 MAP = None
 def _story_idx():
     import re as _re
@@ -195,4 +205,5 @@ def reading(nums, title="CCI《圣经故事》第二册 · 延伸阅读"):
     global _SI
     if _SI is None: _SI = _story_idx()
     li = "".join(f'<li><a href="{_SI[n][1]}" target="_blank" rel="noopener">{_SI[n][0]}</a></li>' for n in nums if n in _SI)
-    return co("bg", "📚 " + title, f'<p>以下篇章取自 ccifellowship.org 的《圣经故事》（改革宗立场的家庭读本），适合家庭敬拜时配合本页使用：</p><ul class="rd">{li}</ul>')
+    add_note(co("bg", "📚 " + title, f'<p>以下篇章取自 ccifellowship.org 的《圣经故事》（改革宗立场的家庭读本），适合家庭敬拜时配合本页使用：</p><ul class="rd">{li}</ul>'))
+    return ""

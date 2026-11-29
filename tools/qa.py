@@ -7,7 +7,7 @@ BASE = sys.argv[1] if len(sys.argv)>1 else "file://"+D
 PAGES = [f[:-5] for f in sorted(os.listdir(D)) if f.endswith(".html")]
 WS = [360, 390, 430, 768, 1024, 1440, 1920]
 JS = """()=>{const vw=document.documentElement.clientWidth;const o=[];
-document.querySelectorAll('body *').forEach(e=>{if(e.closest('.tw,.scrollx,svg,.toc,.toc-resizer,.toc-scroll,.nav,nav,pre,.mapwrap,.gm-view,.lmap,.leaflet-container,.era,.profile,.mind,.hscroll,.clouds,.cmap,.film-art,.subnav'))return;const r=e.getBoundingClientRect();
+document.querySelectorAll('body *').forEach(e=>{if(e.closest('.tw,.scrollx,svg,.toc,.toc-resizer,.toc-scroll,.nav,nav,pre,.mapwrap,.gm-view,.lmap,.leaflet-container,.era,.profile,.mind,.hscroll,.clouds,.cmap,.film-art,.subnav,.dock,.vpop,.kch-row,.covf-row,.typo'))return;const r=e.getBoundingClientRect();
 if(r.width&&(r.right>vw+2||r.left<-2)){const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.visibility!=='hidden'&&cs.display!=='none')o.push(e.tagName+'.'+(e.className||'').toString().slice(0,40)+' '+Math.round(r.left)+'-'+Math.round(r.right))}});
 const ids=new Set([...document.querySelectorAll('[id]')].map(e=>e.id));
 const miss=[...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(h=>h&&!ids.has(h));
@@ -46,8 +46,50 @@ with sync_playwright() as p:
                   const rec=document.querySelector('[data-recite]'); if(rec){rec.click();rec.click();}
                 }""")
             page.wait_for_timeout(150)
-            r=page.evaluate(JS); r["errs"]=errs
-            fail = r["sw"]>r["vw"]+2 or r["over"] or errs or r["miss"]
+            chip_err=[]
+            page.evaluate("document.querySelectorAll('.blk,.reveal').forEach(e=>{e.style.contentVisibility='visible';e.classList.add('in')})")
+            ch=page.locator("main .vr[data-r]").locator("visible=true")
+            cn_all=page.locator("main .vr[data-r]").count()
+            cn=ch.count()
+            try:
+                if cn:
+                    def open_n(i):
+                        el=ch.nth(i)
+                        el.scroll_into_view_if_needed(timeout=2000)
+                        page.wait_for_timeout(40)
+                        el.click(timeout=2000)
+                        page.wait_for_selector(".vpop.in", timeout=3000)
+                    open_n(0)
+                    body=page.locator(".vpop .vpbd").inner_text()
+                    if not body.strip() or "无法载入" in body: chip_err.append("empty/missing popover: "+body[:80])
+                    ch.nth(0).click(timeout=2000)
+                    page.wait_for_timeout(60)
+                    if page.locator(".vpop.in").count():
+                        page.keyboard.press("Escape"); page.wait_for_timeout(40)
+                    mid=min(cn-1, max(0, cn//2))
+                    if mid!=0:
+                        open_n(mid)
+                        page.keyboard.press("Escape"); page.wait_for_timeout(40)
+                    last=cn-1
+                    if last not in (0, mid):
+                        open_n(last)
+                    else:
+                        open_n(0)
+                    page.keyboard.press("Escape")
+                    page.wait_for_timeout(40)
+                    if page.locator(".vpop.in").count():
+                        chip_err.append("Esc did not close")
+            except Exception as e:
+                chip_err.append(str(e)[:200])
+            cn=cn_all
+            # dock themes
+            try:
+                for th in page.locator(".dock-th").all()[:4]:
+                    th.click(); page.wait_for_timeout(40)
+            except Exception as e:
+                chip_err.append("dock "+str(e)[:120])
+            r=page.evaluate(JS); r["errs"]=errs; r["chips"]=cn; r["chip_err"]=chip_err
+            fail = r["sw"]>r["vw"]+2 or r["over"] or errs or r["miss"] or chip_err
             bad += bool(fail); out[f"{pg_}@{w}"]=r
             print(("❌" if fail else "✅"), pg_, w, "" if not fail else r)
             page.close()

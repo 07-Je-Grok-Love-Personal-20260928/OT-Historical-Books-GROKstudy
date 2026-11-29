@@ -48,17 +48,38 @@ def wrap_blk(body):
         out.append(f'<section class="blk" data-i="{i}">{ch}</section>')
     return "".join(out)
 
-def page(slug, title, body, desc=""):
+
+COMMON_NOTES = '<p>本站为学习辅助，不是教会宪章或官方译本。三大普世信经与三项联合信条的正文引文，逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（脚注编号在引文中省略，以便对照正文）。经文出处与正文引段均使用<strong>中文和合本修订版（RCUV，2010）</strong>，预打包于本页本地 JSON，可离线弹出；若某节无法取得修订版正文，本站会在构建报告中列出，不会默默改用旧和合本。地图为示意图，地点为学界常用定位，边界属示意。年代在有争议处标明早期出埃及说（出埃及约主前 1446，进入迦南约 1406）或其他看法。威斯敏斯特准则若出现，皆为本站摘要，非逐字官方译文，除非已从权威出处核对。讲解、图示与预表对照为本站欧陆改革宗学习概述，不是原文译本。</p><p>延伸与对照：<a href="https://ccifellowship.org" target="_blank" rel="noopener">洛杉矶国际教会 ccifellowship.org</a> · <a href="https://www.ccreformed.org/" target="_blank" rel="noopener">洛杉矶改革宗·恩约教会</a> · <a href="https://www.reformedbeginner.net/" target="_blank" rel="noopener">改革宗初学者</a> · <a href="https://canrc.org" target="_blank" rel="noopener">CanRC</a> · <a href="https://www.urcna.org" target="_blank" rel="noopener">URCNA</a>。完整书目与版本史见 <a href="sources.html">来源页</a>。</p>'
+
+def notes_block(extra=None):
+    bits = []
+    if extra:
+        if isinstance(extra, (list, tuple)):
+            bits.extend(x for x in extra if x)
+        else:
+            bits.append(extra)
+    bits.append(COMMON_NOTES)
+    inner = "".join(bits)
+    return (f'<details class="notes more" id="src-notes"><summary>来源与说明</summary>'
+            f'<div class="notes-body">{inner}</div></details>')
+
+THEMES = (("night","🌃 夜色"),("dim","🌑 暗幕"),("light","☀️ 日光"),("dawn","🌅 羊皮"),("ocean","🌊 深海"))
+
+def page(slug, title, body, desc="", extra_notes=None):
     nav = "".join(f'<a href="{s}.html"{" class=on" if s == slug else ""}>{t}</a>' for s, t in PAGES)
     i = [s for s, _ in PAGES].index(slug)
     pv = PAGES[i - 1] if i > 0 else None; nx = PAGES[i + 1] if i + 1 < len(PAGES) else None
     pager = '<nav class="pager">' + (f'<a href="{pv[0]}.html"><small>← 上一页</small>{pv[1]}</a>' if pv else "<span></span>") + (f'<a href="{nx[0]}.html"><small>下一页 →</small>{nx[1]}</a>' if nx else "") + "</nav>"
-    body = wrap_blk(body)
+    notes = notes_block(extra_notes)
+    body = wrap_blk(body + notes)
     tc = toc(body)
-    return f'''<!doctype html><html lang="zh-Hans" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    ths = "".join(f'<button class="dock-th" type="button" data-theme="{k}" aria-label="{H.escape(lab)}" title="{H.escape(lab)}">{lab.split()[0]}</button>' for k,lab in THEMES)
+    prev_h = (pv[0] + ".html") if pv else "index.html"
+    next_h = (nx[0] + ".html") if nx else "index.html"
+    return f"""<!doctype html><html lang="zh-Hans" data-theme="night" data-page="{slug}" data-ver="{VER}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{H.escape(title)} · {TITLE}</title><meta name="description" content="{H.escape(desc or title)}"><meta name="theme-color" content="#0b1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📜%3C/text%3E%3C/svg%3E">
-<script>(function(h){{h.classList.add('js');try{{var t=localStorage.getItem('otb.theme');if(t)h.setAttribute('data-theme',t);if(localStorage.getItem('otb.toc')==='off')h.classList.add('toc-off');var w=+localStorage.getItem('otb.tocw');if(w>=200&&w<=720)h.style.setProperty('--tocw',w+'px')}}catch(e){{}}}})(document.documentElement)</script>
+<script>(function(h){{h.classList.add('js');try{{var t=localStorage.getItem('otb.theme');if(t==='paper')t='dawn';if(t)h.setAttribute('data-theme',t);if(localStorage.getItem('otb.toc')==='off')h.classList.add('toc-off');var w=+localStorage.getItem('otb.tocw');if(w>=200&&w<=720)h.style.setProperty('--tocw',w+'px')}}catch(e){{}}}})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/site.css?v={VER}"></head><body>
 <div class="clouds" aria-hidden="true"><i style="--c:rgba(90,169,255,.55);--s:420px;--x:-8%;--y:-6%;--t:32s"></i><i style="--c:rgba(242,193,78,.4);--s:360px;--x:72%;--y:8%;--t:26s"></i><i style="--c:rgba(169,139,255,.45);--s:480px;--x:40%;--y:70%;--t:38s"></i></div>
 <div class="prog" aria-hidden="true"></div>
@@ -75,19 +96,28 @@ def page(slug, title, body, desc=""):
 <span><span class="d">年代</span></span>
 <span><span class="pl">地名</span></span>
 <span><span class="pn">人物</span></span>
-<span><span class="vr">经文</span></span>
+<span><span class="vr">经文出处（点按弹出修订版）</span></span>
+<span><span class="qa-q">问</span> / <span class="qa-a">答</span>＝海德堡要理问答标记</span>
 </div></div></div>
-<button class="ib" id="thBtn" aria-label="切换深色/羊皮纸主题" type="button">🌓</button></header>
+</header>
 <div class="wrap"><aside class="toc" id="tocPanel" aria-label="本页目录">
 <div class="toc-scroll">
 <div class="toc-head"><h5>本页目录 · {H.escape(title)}</h5>
 <input id="tocQ" type="search" placeholder="🔍 筛选目录…" aria-label="筛选目录">
 <div class="tools"><button class="ib" type="button" id="tocAll">⇅ 全部展开/收起</button></div></div>
-<ol class="toc-l1">{tc}</ol>
+<ol class="toc-l1" id="tocRoot">{tc}</ol>
 </div>
 <div class="toc-resizer" id="tocResize" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0"></div>
 </aside><div class="scrim" id="tocScrim"></div>
 <main id="main">{body}{pager}</main></div>
-<footer>📜 {TITLE} · 版本 {VER} · GROKstudy｜三大普世信经与三项联合信条引文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（脚注编号省略）；经文为和合本。其余讲解为本站学习概述。<a href="sources.html">来源与核对 →</a></footer>
-<div class="fab"><button class="ib" id="toTop" aria-label="回到顶部" type="button">⬆</button></div>
-<script src="assets/site.js?v={VER}" defer></script></body></html>'''
+<footer>📜 {TITLE} · 版本 {VER} · GROKstudy｜信条引文取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>｜经文为和合本修订版（2010）。<a href="#src-notes">本页来源与说明</a> · <a href="sources.html">来源总页</a></footer>
+<nav class="dock" aria-label="快捷导航与主题">
+<a class="dock-i" href="index.html" title="首页" aria-label="首页">🏠</a>
+<a class="dock-i" href="{prev_h}" title="上一页" aria-label="上一页">◀</a>
+<a class="dock-i" href="{next_h}" title="下一页" aria-label="下一页">▶</a>
+<button class="dock-i" id="toTop" type="button" title="回到顶部" aria-label="回到顶部">⬆</button>
+<span class="dock-sep" aria-hidden="true"></span>
+{ths}
+</nav>
+<script src="assets/verse.js?v={VER}" defer></script>
+<script src="assets/site.js?v={VER}" defer></script></body></html>"""
