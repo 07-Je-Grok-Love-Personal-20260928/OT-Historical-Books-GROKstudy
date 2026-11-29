@@ -18,7 +18,10 @@ def profile():
     for x, t, c in zones:
         o.append(f'<text x="{x}" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="{c}">{t}</text><line x1="{x}" y1="38" x2="{x}" y2="70" stroke="{c}" stroke-width="2"/>')
     o.append('<text x="580" y="415" text-anchor="middle" font-size="12" class="tx">西 ← 约 110 km（示意剖面，垂直比例夸大）→ 东</text></svg>')
-    return '<div class="profile reveal"><div class="in">' + "".join(o) + '</div></div>'
+    svg="".join(o)
+    write_svg("assets/maps/canaan-profile.svg", svg)
+    from lib import VER
+    return f'<div class="profile reveal"><div class="in"><img src="assets/maps/canaan-profile.svg?v={VER}" width="1160" height="430" loading="lazy" decoding="async" alt="迦南东西向地形剖面示意"></div></div>'
 
 def belts():
     # animated west-to-east five belts (schematic, not a map projection)
@@ -41,8 +44,14 @@ def belts():
         o.append('</g>')
         if i < len(cols)-1:
             o.append(f'<text x="{x+140}" y="155" font-size="20" fill="#8c97b2">→</text>')
-    o.append('</svg><p class="map-note">颜色与下一幅真实地图、剖面图一致，便于记忆：绿—橙—金—青—紫。</p></div>')
-    return "".join(o)
+    o.append('</svg>')
+    inner="".join(o)
+    # extract svg only
+    svg=inner[inner.find("<svg"):]
+    write_svg("assets/maps/canaan-belts.svg", svg)
+    from lib import VER
+    return (f'<div class="zones-film reveal"><img src="assets/maps/canaan-belts.svg?v={VER}" width="1100" height="280" loading="lazy" decoding="async" alt="五条纵带从西到东的示意">'
+            f'<p class="map-note">颜色与下一幅真实地图、剖面图一致，便于记忆：绿—橙—金—青—紫。</p></div>')
 
 def body():
     o = []

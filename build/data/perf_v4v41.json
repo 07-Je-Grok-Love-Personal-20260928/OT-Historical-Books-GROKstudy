@@ -1,0 +1,1226 @@
+{
+ "v4@1440@index@x1": {
+  "frames": 241,
+  "fps": 60.00697176433209,
+  "long": 1,
+  "worst": 33,
+  "h": 5288,
+  "max": 3923,
+  "ok": true
+ },
+ "v4@1440@bible@x1": {
+  "frames": 238,
+  "fps": 59.489589321863136,
+  "long": 3,
+  "worst": 33,
+  "h": 11204,
+  "max": 7300,
+  "ok": true
+ },
+ "v4@1440@history@x1": {
+  "frames": 241,
+  "fps": 60.15976035943844,
+  "long": 0,
+  "worst": 17,
+  "h": 4238,
+  "max": 3557,
+  "ok": true
+ },
+ "v4@1440@history-geo@x1": {
+  "frames": 240,
+  "fps": 59.81159348054742,
+  "long": 2,
+  "worst": 33,
+  "h": 9370,
+  "max": 6637,
+  "ok": true
+ },
+ "v4@1440@history-world@x1": {
+  "frames": 240,
+  "fps": 59.93407252022776,
+  "long": 1,
+  "worst": 33,
+  "h": 4276,
+  "max": 3376,
+  "ok": true
+ },
+ "v4@1440@history-culture@x1": {
+  "frames": 240,
+  "fps": 59.88173357619816,
+  "long": 1,
+  "worst": 33,
+  "h": 7408,
+  "max": 5987,
+  "ok": true
+ },
+ "v4@1440@joshua@x1": {
+  "frames": 239,
+  "fps": 59.59505286254627,
+  "long": 3,
+  "worst": 33,
+  "h": 13164,
+  "max": 9936,
+  "ok": true
+ },
+ "v4@1440@judges@x1": {
+  "frames": 234,
+  "fps": 58.2625799865602,
+  "long": 5,
+  "worst": 67,
+  "h": 16571,
+  "max": 14231,
+  "ok": true
+ },
+ "v4@1440@samuel@x1": {
+  "frames": 234,
+  "fps": 58.29305963828409,
+  "long": 7,
+  "worst": 50,
+  "h": 13480,
+  "max": 9784,
+  "ok": true
+ },
+ "v4@1440@kings@x1": {
+  "frames": 241,
+  "fps": 60.024906600237934,
+  "long": 1,
+  "worst": 33,
+  "h": 13933,
+  "max": 11651,
+  "ok": true
+ },
+ "v4@1440@chronicles@x1": {
+  "frames": 239,
+  "fps": 59.723124593938294,
+  "long": 2,
+  "worst": 33,
+  "h": 9333,
+  "max": 8353,
+  "ok": true
+ },
+ "v4@1440@return@x1": {
+  "frames": 239,
+  "fps": 59.74103884417894,
+  "long": 3,
+  "worst": 33,
+  "h": 16605,
+  "max": 10313,
+  "ok": true
+ },
+ "v4@1440@confessions@x1": {
+  "frames": 241,
+  "fps": 60.128240313365424,
+  "long": 1,
+  "worst": 33,
+  "h": 10760,
+  "max": 10727,
+  "ok": true
+ },
+ "v4@1440@creeds@x1": {
+  "frames": 241,
+  "fps": 60.15075126043708,
+  "long": 0,
+  "worst": 17,
+  "h": 8467,
+  "max": 4581,
+  "ok": true
+ },
+ "v4@1440@compare@x1": {
+  "frames": 240,
+  "fps": 59.845896815688455,
+  "long": 2,
+  "worst": 33,
+  "h": 10499,
+  "max": 9096,
+  "ok": true
+ },
+ "v4@1440@memory@x1": {
+  "frames": 241,
+  "fps": 60.20033472384722,
+  "long": 0,
+  "worst": 17,
+  "h": 9068,
+  "max": 4508,
+  "ok": true
+ },
+ "v4@1440@sources@x1": {
+  "frames": 241,
+  "fps": 60.20785450186552,
+  "long": 0,
+  "worst": 17,
+  "h": 4746,
+  "max": 3742,
+  "ok": true
+ },
+ "v4@390@index@x1": {
+  "frames": 241,
+  "fps": 60.17928933503134,
+  "long": 0,
+  "worst": 17,
+  "h": 9328,
+  "max": 5299,
+  "ok": true
+ },
+ "v4@390@bible@x1": {
+  "frames": 241,
+  "fps": 60.179289335020144,
+  "long": 0,
+  "worst": 17,
+  "h": 15893,
+  "max": 8989,
+  "ok": true
+ },
+ "v4@390@history@x1": {
+  "frames": 241,
+  "fps": 60.17327906920358,
+  "long": 0,
+  "worst": 17,
+  "h": 6797,
+  "max": 3746,
+  "ok": true
+ },
+ "v4@390@history-geo@x1": {
+  "frames": 241,
+  "fps": 60.11324237357771,
+  "long": 0,
+  "worst": 17,
+  "h": 8910,
+  "max": 5888,
+  "ok": true
+ },
+ "v4@390@history-world@x1": {
+  "frames": 240,
+  "fps": 59.9086393250349,
+  "long": 1,
+  "worst": 33,
+  "h": 6065,
+  "max": 2973,
+  "ok": true
+ },
+ "v4@390@history-culture@x1": {
+  "frames": 241,
+  "fps": 60.16877215759285,
+  "long": 0,
+  "worst": 17,
+  "h": 10244,
+  "max": 5138,
+  "ok": true
+ },
+ "v4@390@joshua@x1": {
+  "frames": 238,
+  "fps": 59.27623222335133,
+  "long": 4,
+  "worst": 33,
+  "h": 20248,
+  "max": 17303,
+  "ok": true
+ },
+ "v4@390@judges@x1": {
+  "frames": 241,
+  "fps": 60.203342409643746,
+  "long": 0,
+  "worst": 17,
+  "h": 26515,
+  "max": 16653,
+  "ok": true
+ },
+ "v4@390@samuel@x1": {
+  "frames": 241,
+  "fps": 60.16276399221689,
+  "long": 0,
+  "worst": 17,
+  "h": 20809,
+  "max": 17417,
+  "ok": true
+ },
+ "v4@390@kings@x1": {
+  "frames": 241,
+  "fps": 60.161262138362716,
+  "long": 0,
+  "worst": 17,
+  "h": 22151,
+  "max": 19977,
+  "ok": true
+ },
+ "v4@390@chronicles@x1": {
+  "frames": 243,
+  "fps": 60.4989294428011,
+  "long": 0,
+  "worst": 17,
+  "h": 16118,
+  "max": 14982,
+  "ok": true
+ },
+ "v4@390@return@x1": {
+  "frames": 241,
+  "fps": 60.08776303980372,
+  "long": 0,
+  "worst": 17,
+  "h": 16735,
+  "max": 6623,
+  "ok": true
+ },
+ "v4@390@confessions@x1": {
+  "frames": 241,
+  "fps": 60.074282723046274,
+  "long": 0,
+  "worst": 17,
+  "h": 17790,
+  "max": 5804,
+  "ok": true
+ },
+ "v4@390@creeds@x1": {
+  "frames": 241,
+  "fps": 60.206350395968535,
+  "long": 0,
+  "worst": 17,
+  "h": 10921,
+  "max": 5540,
+  "ok": true
+ },
+ "v4@390@compare@x1": {
+  "frames": 241,
+  "fps": 60.18830698534002,
+  "long": 0,
+  "worst": 17,
+  "h": 13702,
+  "max": 10558,
+  "ok": true
+ },
+ "v4@390@memory@x1": {
+  "frames": 241,
+  "fps": 60.11474183088611,
+  "long": 0,
+  "worst": 17,
+  "h": 13514,
+  "max": 5875,
+  "ok": true
+ },
+ "v4@390@sources@x1": {
+  "frames": 241,
+  "fps": 60.21537615869192,
+  "long": 0,
+  "worst": 17,
+  "h": 7350,
+  "max": 5392,
+  "ok": true
+ },
+ "v4@1440@index@x4": {
+  "frames": 232,
+  "fps": 57.92325169152491,
+  "long": 6,
+  "worst": 50,
+  "h": 5288,
+  "max": 3923,
+  "ok": true
+ },
+ "v4@1440@bible@x4": {
+  "frames": 212,
+  "fps": 52.82962446111292,
+  "long": 17,
+  "worst": 117,
+  "h": 11204,
+  "max": 7300,
+  "ok": true
+ },
+ "v4@1440@history@x4": {
+  "frames": 240,
+  "fps": 59.8399281920695,
+  "long": 2,
+  "worst": 33,
+  "h": 4238,
+  "max": 3557,
+  "ok": true
+ },
+ "v4@1440@history-geo@x4": {
+  "frames": 239,
+  "fps": 59.73805238951097,
+  "long": 3,
+  "worst": 33,
+  "h": 9370,
+  "max": 6637,
+  "ok": true
+ },
+ "v4@1440@history-world@x4": {
+  "frames": 240,
+  "fps": 59.983504536258124,
+  "long": 2,
+  "worst": 33,
+  "h": 4276,
+  "max": 3376,
+  "ok": true
+ },
+ "v4@1440@history-culture@x4": {
+  "frames": 240,
+  "fps": 59.93407252023333,
+  "long": 1,
+  "worst": 33,
+  "h": 7408,
+  "max": 5987,
+  "ok": true
+ },
+ "v4@1440@joshua@x4": {
+  "frames": 227,
+  "fps": 56.679151061178814,
+  "long": 10,
+  "worst": 83,
+  "h": 13164,
+  "max": 9936,
+  "ok": true
+ },
+ "v4@1440@judges@x4": {
+  "frames": 236,
+  "fps": 58.86607966876999,
+  "long": 6,
+  "worst": 33,
+  "h": 16571,
+  "max": 14231,
+  "ok": true
+ },
+ "v4@1440@samuel@x4": {
+  "frames": 203,
+  "fps": 50.559139249352526,
+  "long": 25,
+  "worst": 100,
+  "h": 13480,
+  "max": 9784,
+  "ok": true
+ },
+ "v4@1440@kings@x4": {
+  "frames": 236,
+  "fps": 58.8118022328494,
+  "long": 5,
+  "worst": 50,
+  "h": 13933,
+  "max": 11651,
+  "ok": true
+ },
+ "v4@1440@chronicles@x4": {
+  "frames": 238,
+  "fps": 59.36346403273577,
+  "long": 4,
+  "worst": 33,
+  "h": 9333,
+  "max": 8353,
+  "ok": true
+ },
+ "v4@1440@return@x4": {
+  "frames": 226,
+  "fps": 56.481643465868345,
+  "long": 6,
+  "worst": 183,
+  "h": 16605,
+  "max": 10313,
+  "ok": true
+ },
+ "v4@1440@confessions@x4": {
+  "frames": 239,
+  "fps": 59.55792568965089,
+  "long": 2,
+  "worst": 33,
+  "h": 10760,
+  "max": 10727,
+  "ok": true
+ },
+ "v4@1440@creeds@x4": {
+  "frames": 232,
+  "fps": 57.90590290778026,
+  "long": 9,
+  "worst": 50,
+  "h": 8467,
+  "max": 4581,
+  "ok": true
+ },
+ "v4@1440@compare@x4": {
+  "frames": 220,
+  "fps": 54.91351121980835,
+  "long": 12,
+  "worst": 83,
+  "h": 10499,
+  "max": 9096,
+  "ok": true
+ },
+ "v4@1440@memory@x4": {
+  "frames": 233,
+  "fps": 58.1918081918082,
+  "long": 6,
+  "worst": 67,
+  "h": 9068,
+  "max": 4508,
+  "ok": true
+ },
+ "v4@1440@sources@x4": {
+  "frames": 236,
+  "fps": 58.92487078974307,
+  "long": 3,
+  "worst": 50,
+  "h": 4746,
+  "max": 3742,
+  "ok": true
+ },
+ "v4@390@index@x4": {
+  "frames": 241,
+  "fps": 60.00996015937926,
+  "long": 1,
+  "worst": 33,
+  "h": 9328,
+  "max": 5299,
+  "ok": true
+ },
+ "v4@390@bible@x4": {
+  "frames": 238,
+  "fps": 59.49999999998338,
+  "long": 1,
+  "worst": 67,
+  "h": 15893,
+  "max": 8989,
+  "ok": true
+ },
+ "v4@390@history@x4": {
+  "frames": 241,
+  "fps": 60.02789678191252,
+  "long": 1,
+  "worst": 33,
+  "h": 6797,
+  "max": 3746,
+  "ok": true
+ },
+ "v4@390@history-geo@x4": {
+  "frames": 238,
+  "fps": 59.41384991763603,
+  "long": 1,
+  "worst": 67,
+  "h": 8910,
+  "max": 5888,
+  "ok": true
+ },
+ "v4@390@history-world@x4": {
+  "frames": 237,
+  "fps": 59.14944594189877,
+  "long": 3,
+  "worst": 50,
+  "h": 6065,
+  "max": 2973,
+  "ok": true
+ },
+ "v4@390@history-culture@x4": {
+  "frames": 240,
+  "fps": 59.77732944780692,
+  "long": 2,
+  "worst": 33,
+  "h": 10244,
+  "max": 5138,
+  "ok": true
+ },
+ "v4@390@joshua@x4": {
+  "frames": 241,
+  "fps": 60.01444331003048,
+  "long": 2,
+  "worst": 50,
+  "h": 20248,
+  "max": 17303,
+  "ok": true
+ },
+ "v4@390@judges@x4": {
+  "frames": 232,
+  "fps": 57.848148609899006,
+  "long": 7,
+  "worst": 50,
+  "h": 26515,
+  "max": 16653,
+  "ok": true
+ },
+ "v4@390@samuel@x4": {
+  "frames": 235,
+  "fps": 58.72650939623605,
+  "long": 4,
+  "worst": 67,
+  "h": 20809,
+  "max": 17417,
+  "ok": true
+ },
+ "v4@390@kings@x4": {
+  "frames": 227,
+  "fps": 56.74716264187318,
+  "long": 8,
+  "worst": 100,
+  "h": 22151,
+  "max": 19977,
+  "ok": true
+ },
+ "v4@390@chronicles@x4": {
+  "frames": 242,
+  "fps": 60.311526479767586,
+  "long": 0,
+  "worst": 17,
+  "h": 16118,
+  "max": 14982,
+  "ok": true
+ },
+ "v4@390@return@x4": {
+  "frames": 224,
+  "fps": 55.87288917712205,
+  "long": 9,
+  "worst": 150,
+  "h": 16735,
+  "max": 6623,
+  "ok": true
+ },
+ "v4@390@confessions@x4": {
+  "frames": 238,
+  "fps": 59.4094006639819,
+  "long": 1,
+  "worst": 67,
+  "h": 17790,
+  "max": 5804,
+  "ok": true
+ },
+ "v4@390@creeds@x4": {
+  "frames": 240,
+  "fps": 59.91312596735848,
+  "long": 1,
+  "worst": 33,
+  "h": 10921,
+  "max": 5540,
+  "ok": true
+ },
+ "v4@390@compare@x4": {
+  "frames": 240,
+  "fps": 59.835452505592905,
+  "long": 1,
+  "worst": 33,
+  "h": 13702,
+  "max": 10558,
+  "ok": true
+ },
+ "v4@390@memory@x4": {
+  "frames": 239,
+  "fps": 59.63520223569629,
+  "long": 2,
+  "worst": 33,
+  "h": 13514,
+  "max": 5875,
+  "ok": true
+ },
+ "v4@390@sources@x4": {
+  "frames": 240,
+  "fps": 59.78477481065935,
+  "long": 1,
+  "worst": 50,
+  "h": 7350,
+  "max": 5392,
+  "ok": true
+ },
+ "v41@1440@index@x1": {
+  "frames": 241,
+  "fps": 60.22139483746342,
+  "long": 0,
+  "worst": 17,
+  "h": 5437,
+  "max": 7626,
+  "ok": true
+ },
+ "v41@1440@bible@x1": {
+  "frames": 240,
+  "fps": 59.810102923224335,
+  "long": 1,
+  "worst": 33,
+  "h": 11176,
+  "max": 13494,
+  "ok": true
+ },
+ "v41@1440@history@x1": {
+  "frames": 241,
+  "fps": 60.231930420868125,
+  "long": 0,
+  "worst": 17,
+  "h": 4312,
+  "max": 3417,
+  "ok": true
+ },
+ "v41@1440@history-geo@x1": {
+  "frames": 241,
+  "fps": 60.092257823225225,
+  "long": 0,
+  "worst": 17,
+  "h": 9518,
+  "max": 8132,
+  "ok": true
+ },
+ "v41@1440@history-world@x1": {
+  "frames": 242,
+  "fps": 60.4576796242574,
+  "long": 0,
+  "worst": 17,
+  "h": 4366,
+  "max": 3518,
+  "ok": true
+ },
+ "v41@1440@history-culture@x1": {
+  "frames": 241,
+  "fps": 60.206350395951716,
+  "long": 0,
+  "worst": 17,
+  "h": 7519,
+  "max": 10526,
+  "ok": true
+ },
+ "v41@1440@joshua@x1": {
+  "frames": 241,
+  "fps": 60.24999999998317,
+  "long": 0,
+  "worst": 17,
+  "h": 10104,
+  "max": 5424,
+  "ok": true
+ },
+ "v41@1440@judges@x1": {
+  "frames": 241,
+  "fps": 60.173279069186776,
+  "long": 0,
+  "worst": 17,
+  "h": 14898,
+  "max": 9469,
+  "ok": true
+ },
+ "v41@1440@samuel@x1": {
+  "frames": 241,
+  "fps": 60.216880715612014,
+  "long": 0,
+  "worst": 17,
+  "h": 10964,
+  "max": 6206,
+  "ok": true
+ },
+ "v41@1440@kings@x1": {
+  "frames": 242,
+  "fps": 60.25146271627851,
+  "long": 0,
+  "worst": 17,
+  "h": 11103,
+  "max": 6828,
+  "ok": true
+ },
+ "v41@1440@chronicles@x1": {
+  "frames": 241,
+  "fps": 60.14925000625073,
+  "long": 0,
+  "worst": 17,
+  "h": 9777,
+  "max": 6031,
+  "ok": true
+ },
+ "v41@1440@return@x1": {
+  "frames": 241,
+  "fps": 60.141744859247744,
+  "long": 0,
+  "worst": 17,
+  "h": 20576,
+  "max": 13393,
+  "ok": true
+ },
+ "v41@1440@confessions@x1": {
+  "frames": 242,
+  "fps": 60.27697519177919,
+  "long": 0,
+  "worst": 17,
+  "h": 11019,
+  "max": 12532,
+  "ok": true
+ },
+ "v41@1440@creeds@x1": {
+  "frames": 241,
+  "fps": 60.168772157576065,
+  "long": 0,
+  "worst": 17,
+  "h": 8639,
+  "max": 7717,
+  "ok": true
+ },
+ "v41@1440@compare@x1": {
+  "frames": 241,
+  "fps": 60.09225782320291,
+  "long": 0,
+  "worst": 17,
+  "h": 10786,
+  "max": 14916,
+  "ok": true
+ },
+ "v41@1440@memory@x1": {
+  "frames": 241,
+  "fps": 60.07727782624395,
+  "long": 0,
+  "worst": 17,
+  "h": 9624,
+  "max": 6186,
+  "ok": true
+ },
+ "v41@1440@sources@x1": {
+  "frames": 241,
+  "fps": 60.18379782241215,
+  "long": 0,
+  "worst": 17,
+  "h": 4980,
+  "max": 4905,
+  "ok": true
+ },
+ "v41@390@index@x1": {
+  "frames": 241,
+  "fps": 60.144746693286756,
+  "long": 0,
+  "worst": 17,
+  "h": 10059,
+  "max": 9637,
+  "ok": true
+ },
+ "v41@390@bible@x1": {
+  "frames": 241,
+  "fps": 60.233435805159196,
+  "long": 0,
+  "worst": 17,
+  "h": 18718,
+  "max": 15548,
+  "ok": true
+ },
+ "v41@390@history@x1": {
+  "frames": 241,
+  "fps": 60.09525471909274,
+  "long": 0,
+  "worst": 17,
+  "h": 6857,
+  "max": 5318,
+  "ok": true
+ },
+ "v41@390@history-geo@x1": {
+  "frames": 241,
+  "fps": 60.152252589541995,
+  "long": 0,
+  "worst": 17,
+  "h": 9062,
+  "max": 8592,
+  "ok": true
+ },
+ "v41@390@history-world@x1": {
+  "frames": 239,
+  "fps": 59.727602149205175,
+  "long": 1,
+  "worst": 50,
+  "h": 6173,
+  "max": 4806,
+  "ok": true
+ },
+ "v41@390@history-culture@x1": {
+  "frames": 241,
+  "fps": 60.048836398077626,
+  "long": 0,
+  "worst": 17,
+  "h": 11952,
+  "max": 10582,
+  "ok": true
+ },
+ "v41@390@joshua@x1": {
+  "frames": 241,
+  "fps": 60.17027438644357,
+  "long": 0,
+  "worst": 17,
+  "h": 11716,
+  "max": 4870,
+  "ok": true
+ },
+ "v41@390@judges@x1": {
+  "frames": 241,
+  "fps": 60.05182896441185,
+  "long": 0,
+  "worst": 17,
+  "h": 20615,
+  "max": 9420,
+  "ok": true
+ },
+ "v41@390@samuel@x1": {
+  "frames": 242,
+  "fps": 60.25596334843883,
+  "long": 0,
+  "worst": 17,
+  "h": 12509,
+  "max": 5607,
+  "ok": true
+ },
+ "v41@390@kings@x1": {
+  "frames": 241,
+  "fps": 60.035373539601515,
+  "long": 0,
+  "worst": 17,
+  "h": 14449,
+  "max": 6351,
+  "ok": true
+ },
+ "v41@390@chronicles@x1": {
+  "frames": 241,
+  "fps": 60.092257823214055,
+  "long": 0,
+  "worst": 17,
+  "h": 11058,
+  "max": 5589,
+  "ok": true
+ },
+ "v41@390@return@x1": {
+  "frames": 242,
+  "fps": 60.45314880968938,
+  "long": 0,
+  "worst": 17,
+  "h": 25828,
+  "max": 17347,
+  "ok": true
+ },
+ "v41@390@confessions@x1": {
+  "frames": 241,
+  "fps": 60.15976035946641,
+  "long": 0,
+  "worst": 17,
+  "h": 17649,
+  "max": 14388,
+  "ok": true
+ },
+ "v41@390@creeds@x1": {
+  "frames": 241,
+  "fps": 60.143245738813604,
+  "long": 0,
+  "worst": 17,
+  "h": 11028,
+  "max": 9680,
+  "ok": true
+ },
+ "v41@390@compare@x1": {
+  "frames": 241,
+  "fps": 60.063802213122536,
+  "long": 0,
+  "worst": 17,
+  "h": 14646,
+  "max": 16112,
+  "ok": true
+ },
+ "v41@390@memory@x1": {
+  "frames": 241,
+  "fps": 60.05931168540443,
+  "long": 0,
+  "worst": 17,
+  "h": 14037,
+  "max": 7704,
+  "ok": true
+ },
+ "v41@390@sources@x1": {
+  "frames": 241,
+  "fps": 60.02640165383945,
+  "long": 0,
+  "worst": 17,
+  "h": 7579,
+  "max": 6492,
+  "ok": true
+ },
+ "v41@1440@index@x4": {
+  "frames": 234,
+  "fps": 58.4693036156127,
+  "long": 4,
+  "worst": 67,
+  "h": 5437,
+  "max": 7626,
+  "ok": true
+ },
+ "v41@1440@bible@x4": {
+  "frames": 237,
+  "fps": 59.11256329037192,
+  "long": 4,
+  "worst": 33,
+  "h": 11176,
+  "max": 13494,
+  "ok": true
+ },
+ "v41@1440@history@x4": {
+  "frames": 241,
+  "fps": 60.15675702659197,
+  "long": 0,
+  "worst": 17,
+  "h": 4312,
+  "max": 3417,
+  "ok": true
+ },
+ "v41@1440@history-geo@x4": {
+  "frames": 238,
+  "fps": 59.38271912969672,
+  "long": 3,
+  "worst": 33,
+  "h": 9518,
+  "max": 8132,
+  "ok": true
+ },
+ "v41@1440@history-world@x4": {
+  "frames": 238,
+  "fps": 59.4079177275113,
+  "long": 2,
+  "worst": 50,
+  "h": 4366,
+  "max": 3518,
+  "ok": true
+ },
+ "v41@1440@history-culture@x4": {
+  "frames": 241,
+  "fps": 60.24096385541046,
+  "long": 0,
+  "worst": 17,
+  "h": 7519,
+  "max": 10526,
+  "ok": true
+ },
+ "v41@1440@joshua@x4": {
+  "frames": 238,
+  "fps": 59.4836419984615,
+  "long": 3,
+  "worst": 33,
+  "h": 10104,
+  "max": 5424,
+  "ok": true
+ },
+ "v41@1440@judges@x4": {
+  "frames": 236,
+  "fps": 58.95578316261705,
+  "long": 3,
+  "worst": 50,
+  "h": 14898,
+  "max": 9469,
+  "ok": true
+ },
+ "v41@1440@samuel@x4": {
+  "frames": 235,
+  "fps": 58.673724158610206,
+  "long": 2,
+  "worst": 100,
+  "h": 10964,
+  "max": 6206,
+  "ok": true
+ },
+ "v41@1440@kings@x4": {
+  "frames": 236,
+  "fps": 58.9926259217488,
+  "long": 2,
+  "worst": 67,
+  "h": 11103,
+  "max": 6828,
+  "ok": true
+ },
+ "v41@1440@chronicles@x4": {
+  "frames": 241,
+  "fps": 60.24246969127737,
+  "long": 0,
+  "worst": 17,
+  "h": 9777,
+  "max": 6031,
+  "ok": true
+ },
+ "v41@1440@return@x4": {
+  "frames": 239,
+  "fps": 59.65455271566049,
+  "long": 2,
+  "worst": 33,
+  "h": 20576,
+  "max": 13393,
+  "ok": true
+ },
+ "v41@1440@confessions@x4": {
+  "frames": 241,
+  "fps": 60.11774096987746,
+  "long": 0,
+  "worst": 17,
+  "h": 11019,
+  "max": 12532,
+  "ok": true
+ },
+ "v41@1440@creeds@x4": {
+  "frames": 242,
+  "fps": 60.2739726027565,
+  "long": 0,
+  "worst": 17,
+  "h": 8639,
+  "max": 7717,
+  "ok": true
+ },
+ "v41@1440@compare@x4": {
+  "frames": 241,
+  "fps": 60.182294918217,
+  "long": 0,
+  "worst": 17,
+  "h": 10786,
+  "max": 14916,
+  "ok": true
+ },
+ "v41@1440@memory@x4": {
+  "frames": 240,
+  "fps": 59.96851652882236,
+  "long": 1,
+  "worst": 33,
+  "h": 9624,
+  "max": 6186,
+  "ok": true
+ },
+ "v41@1440@sources@x4": {
+  "frames": 242,
+  "fps": 60.2934947803716,
+  "long": 0,
+  "worst": 17,
+  "h": 4980,
+  "max": 4905,
+  "ok": true
+ },
+ "v41@390@index@x4": {
+  "frames": 241,
+  "fps": 60.16426592108487,
+  "long": 0,
+  "worst": 17,
+  "h": 10059,
+  "max": 9637,
+  "ok": true
+ },
+ "v41@390@bible@x4": {
+  "frames": 239,
+  "fps": 59.59951123414489,
+  "long": 3,
+  "worst": 33,
+  "h": 18718,
+  "max": 15548,
+  "ok": true
+ },
+ "v41@390@history@x4": {
+  "frames": 241,
+  "fps": 60.16576792489954,
+  "long": 0,
+  "worst": 17,
+  "h": 6857,
+  "max": 5318,
+  "ok": true
+ },
+ "v41@390@history-geo@x4": {
+  "frames": 239,
+  "fps": 59.58316713203032,
+  "long": 2,
+  "worst": 33,
+  "h": 9062,
+  "max": 8592,
+  "ok": true
+ },
+ "v41@390@history-world@x4": {
+  "frames": 238,
+  "fps": 59.44352864777354,
+  "long": 2,
+  "worst": 50,
+  "h": 6173,
+  "max": 4806,
+  "ok": true
+ },
+ "v41@390@history-culture@x4": {
+  "frames": 240,
+  "fps": 59.8787455403032,
+  "long": 1,
+  "worst": 33,
+  "h": 11952,
+  "max": 10582,
+  "ok": true
+ },
+ "v41@390@joshua@x4": {
+  "frames": 239,
+  "fps": 59.72013993004055,
+  "long": 2,
+  "worst": 33,
+  "h": 11716,
+  "max": 4870,
+  "ok": true
+ },
+ "v41@390@judges@x4": {
+  "frames": 237,
+  "fps": 59.168643115721395,
+  "long": 4,
+  "worst": 33,
+  "h": 20615,
+  "max": 9420,
+  "ok": true
+ },
+ "v41@390@samuel@x4": {
+  "frames": 240,
+  "fps": 59.87874554029763,
+  "long": 1,
+  "worst": 33,
+  "h": 12509,
+  "max": 5607,
+  "ok": true
+ },
+ "v41@390@kings@x4": {
+  "frames": 239,
+  "fps": 59.25521892202318,
+  "long": 3,
+  "worst": 50,
+  "h": 14449,
+  "max": 6351,
+  "ok": true
+ },
+ "v41@390@chronicles@x4": {
+  "frames": 240,
+  "fps": 59.8847219103115,
+  "long": 1,
+  "worst": 33,
+  "h": 11058,
+  "max": 5589,
+  "ok": true
+ },
+ "v41@390@return@x4": {
+  "frames": 233,
+  "fps": 58.22088955522239,
+  "long": 7,
+  "worst": 67,
+  "h": 25828,
+  "max": 17347,
+  "ok": true
+ },
+ "v41@390@confessions@x4": {
+  "frames": 242,
+  "fps": 60.41391017798513,
+  "long": 0,
+  "worst": 17,
+  "h": 17649,
+  "max": 14388,
+  "ok": true
+ },
+ "v41@390@creeds@x4": {
+  "frames": 242,
+  "fps": 60.298001694329606,
+  "long": 0,
+  "worst": 17,
+  "h": 11028,
+  "max": 9680,
+  "ok": true
+ },
+ "v41@390@compare@x4": {
+  "frames": 240,
+  "fps": 59.91462166413976,
+  "long": 1,
+  "worst": 33,
+  "h": 14646,
+  "max": 16112,
+  "ok": true
+ },
+ "v41@390@memory@x4": {
+  "frames": 240,
+  "fps": 59.9041533546326,
+  "long": 1,
+  "worst": 33,
+  "h": 14037,
+  "max": 7704,
+  "ok": true
+ },
+ "v41@390@sources@x4": {
+  "frames": 242,
+  "fps": 60.26046465298754,
+  "long": 0,
+  "worst": 17,
+  "h": 7579,
+  "max": 6492,
+  "ok": true
+ }
+}

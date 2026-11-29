@@ -76,7 +76,7 @@ main{min-width:0;padding:18px clamp(14px,3vw,46px) 80px}
 .scrim{display:none}
 @media (max-width:1099px){
   .wrap{grid-template-columns:minmax(0,1fr)!important}
-  .toc{position:fixed;left:0;top:var(--top);bottom:0;height:auto;width:var(--tocw);max-width:92vw;min-width:220px;z-index:45;transform:translateX(-104%);transition:transform .25s ease;visibility:visible!important;padding:0!important;background:var(--bg2);box-shadow:none;overflow:visible}
+  .toc,aside.toc{position:fixed;left:0;top:var(--top);bottom:0;height:auto;width:var(--tocw);max-width:92vw;min-width:220px;z-index:45;transform:translateX(-104%);transition:transform .25s ease;visibility:visible!important;padding:0!important;background:var(--bg2);box-shadow:none;overflow:visible}
   html.toc-open .toc{transform:none;background:var(--bg2)}
   html.toc-open .scrim{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(0,0,0,.35);z-index:44}
   html.toc-off .toc{visibility:visible!important;padding:0!important}
@@ -222,6 +222,7 @@ table.cmp td{min-width:150px}
 :root{--geo-sea:#16344f;--geo-sea2:#0c2236;--geo-land:#e4c88a;--geo-land2:#c9a45e;--geo-coast:#8a6a3a;--geo-river:#5eb0e6}
 html[data-theme=paper]{--geo-sea:#b9d4ea;--geo-sea2:#8ebbd9;--geo-land:#f7edd4;--geo-land2:#ead8a8;--geo-coast:#8a6a3a;--geo-river:#2b6a9a}
 .blk{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.blk[data-i="0"],.blk[data-i="1"]{content-visibility:visible}
 .clouds{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .clouds i{position:absolute;border-radius:50%;filter:none;will-change:transform;opacity:.28;
   background:radial-gradient(circle,var(--c) 0%,transparent 70%);
@@ -413,16 +414,19 @@ main{padding-bottom:96px}
 .notes-body p{margin:.5em 0}
 .notes-body a{word-break:break-word}
 
-/* Q/A badges — CSS only, do not alter quoted text */
-.cq-q{position:relative;padding-left:2.6em}
-.cq-q::before{content:"问";position:absolute;left:0;top:.15em;font-size:11px;font-weight:800;letter-spacing:.04em;
-  background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-radius:6px;padding:1px 6px;line-height:1.5}
-.cq:has(.cq-q) .cq-t{position:relative;padding-left:2.6em}
-.cq:has(.cq-q) .cq-t::before{content:"答";position:absolute;left:0;top:.15em;font-size:11px;font-weight:800;letter-spacing:.04em;
-  background:linear-gradient(135deg,var(--teal),var(--green));color:#072018;border-radius:6px;padding:1px 6px;line-height:1.5}
-.qa-q,.qa-a{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px}
-.qa-q{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff}
-.qa-a{background:linear-gradient(135deg,var(--teal),var(--green));color:#072018}
+/* Q/A badges — CSS ::before only; never put Q/A text inside .cq-q/.cq-t */
+.cq-q{position:relative;padding-left:2.15em;min-height:1.5em}
+.cq-q::before{content:"Q";position:absolute;left:0;top:.12em;display:inline-flex;align-items:center;justify-content:center;
+  width:1.35em;height:1.35em;padding:0;box-sizing:border-box;font:800 11px/1 var(--sans);letter-spacing:0;
+  background:var(--blue);color:#fff;border-radius:6px;pointer-events:none}
+.cq:has(.cq-q) .cq-t{position:relative;padding-left:2.15em;min-height:1.5em}
+.cq:has(.cq-q) .cq-t::before{content:"A";position:absolute;left:0;top:.12em;display:inline-flex;align-items:center;justify-content:center;
+  width:1.35em;height:1.35em;padding:0;box-sizing:border-box;font:800 11px/1 var(--sans);letter-spacing:0;
+  background:var(--teal);color:#072018;border-radius:6px;pointer-events:none}
+.qa-q,.qa-a{display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;padding:0;box-sizing:border-box;
+  font:800 11px/1 var(--sans);border-radius:6px;margin-right:6px;vertical-align:middle}
+.qa-q{background:var(--blue);color:#fff}
+.qa-a{background:var(--teal);color:#072018}
 
 /* scripture chips + popover (glass card; overlay only, not on scrolling content) */
 .vr{--rfc:var(--blue);cursor:pointer;color:var(--rfc);font-weight:600;border-bottom:1.5px dotted color-mix(in srgb,var(--rfc) 70%,transparent);
@@ -497,5 +501,17 @@ html[data-theme=light] .vpa,html[data-theme=dawn] .vpa,html[data-theme=paper] .v
 .sync-t td,.sync-t th{font-size:14.5px}
 
 /* slightly livelier palette accents */
-h2{background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--blue)) 22%,transparent),color-mix(in srgb,var(--pink) 8%,transparent) 55%,transparent)}
-.card{background:linear-gradient(160deg,color-mix(in srgb,var(--c,var(--blue)) 10%,var(--glass)),var(--glass))}
+/* v4.1: cheaper paint on scrolling surfaces; lazy sections; static concept maps */
+h2{background:color-mix(in srgb,var(--c,var(--blue)) 16%,transparent)}
+.card{background:var(--glass);content-visibility:auto;contain-intrinsic-size:auto 180px}
+.hero{background:color-mix(in srgb,var(--blue) 14%,var(--bg2))}
+.hero::after{animation:none;opacity:.45}
+.clouds i{animation:none}
+@media (max-width:900px){.clouds{display:none}}
+.blk.is-lazy{content-visibility:visible;contain-intrinsic-size:auto 1100px}
+.lazy-ph{height:min(80vh,1100px);margin:14px 0;border-radius:16px;background:color-mix(in srgb,var(--line) 40%,transparent);border:1px dashed var(--line)}
+.lazy-ids{display:none!important}
+.cmap.cmap-static{position:relative}
+.cmap.cmap-static img,.profile img,.zones-film img,.film-art img{width:100%;height:auto;display:block}
+.cmap-play{position:absolute;right:10px;bottom:10px;z-index:2}
+.story,.tl,.notes{content-visibility:auto;contain-intrinsic-size:auto 480px}

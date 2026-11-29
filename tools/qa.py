@@ -23,6 +23,8 @@ with sync_playwright() as p:
             page.on("pageerror", lambda e: errs.append(str(e)))
             page.goto(url(pg_), wait_until="domcontentloaded", timeout=30000)
             page.wait_for_timeout(200)
+            page.evaluate("window.hydrateAll&&window.hydrateAll()")
+            page.wait_for_timeout(50)
             page.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
             # interactions (repeat twice)
             for _ in range(2):
@@ -107,6 +109,7 @@ with sync_playwright() as p:
     page=b.new_page(viewport={"width":1440,"height":900})
     page.route(re.compile(r"tile\.openstreetmap|basemaps\.cartocdn|arcgisonline|opentopomap|tile-cyclosm|openstreetmap\.fr|openstreetmap\.de"), lambda route: route.abort())
     page.goto(url("history-geo"), wait_until="domcontentloaded")
+    page.evaluate("window.hydrateAll&&window.hydrateAll()")
     page.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
     # open first live map tab
     page.wait_for_timeout(400)

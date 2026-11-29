@@ -2,7 +2,7 @@
 import json, re, os, html as H, math
 import bible
 CCI = os.environ.get("CCI_DIR", "/workspace/cci")
-VER = "20261129-v4"
+VER = "20261129-v4.1"
 _h = json.load(open(f"{CCI}/heidelberg.json")); _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json")); CREEDS = json.load(open(f"{CCI}/creeds.json"))
 HCQ = {q["q"]: dict(q, ld=ld["number"], url=ld.get("url")) for ld in _h["lordsdays"] for q in ld["questions"]}
 BCA = {a["number"]: a for a in _b["articles"]}
@@ -12,6 +12,18 @@ def clean(t):
     t = re.sub(r"\^\d+", "", t)
     t = "\n".join(l for l in t.split("\n") if not l.strip().startswith("- "))
     return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+def write_svg(rel, svg):
+    """Write an SVG file under docs/. Ensures xmlns so it can be used as <img>."""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
+    path = os.path.join(root, rel.replace("\\","/"))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    s = svg.strip()
+    if "xmlns=" not in s[:280]:
+        s = re.sub(r"<svg\b", '<svg xmlns="http://www.w3.org/2000/svg"', s, count=1)
+    open(path, "w", encoding="utf-8").write(s)
+    return rel
+
 USED = []
 def src(doc, n, h=None):
     if doc == "HC":
@@ -190,7 +202,7 @@ def book(d):
     BK = {"jos":"JOS","jdg":"JDG","rut":"RUT","sam":"1SA","kgs":"1KI","chr":"1CH","ezr":"EZR","neh":"NEH","est":"EST"}
     bk = BK.get(p)
     inner = "".join(o)
-    return (f'<div data-bk="{bk}">' + inner + '</div>') if bk else inner
+    return (f'<!--BKOPEN:{bk}-->' + inner + f'<!--BKCLOSE:{bk}-->') if bk else inner
 MAP = None
 def _story_idx():
     import re as _re

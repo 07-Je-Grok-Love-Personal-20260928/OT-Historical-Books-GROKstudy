@@ -1,7 +1,7 @@
 {
- "version": "20261129-v4",
+ "version": "20261129-v4.1",
  "source": "bible.fhl.net API version=rcuv (和合本修订版 2010), cached in /workspace/rcuv_raw; T2S applied",
- "total_wrapped": 775,
+ "total_wrapped": 949,
  "pages": [
   {
    "slug": "index",
@@ -71,35 +71,35 @@
   },
   {
    "slug": "joshua",
-   "needed": 69,
-   "embedded": 69,
+   "needed": 78,
+   "embedded": 78,
    "missing": [],
    "omitted_in_rcuv": [],
    "books": 16,
-   "bytes": 13621,
-   "wrapped": 79,
+   "bytes": 15430,
+   "wrapped": 105,
    "unparsed": []
   },
   {
    "slug": "judges",
-   "needed": 58,
-   "embedded": 58,
+   "needed": 163,
+   "embedded": 163,
    "missing": [],
    "omitted_in_rcuv": [],
    "books": 13,
-   "bytes": 10693,
-   "wrapped": 66,
+   "bytes": 26579,
+   "wrapped": 113,
    "unparsed": []
   },
   {
    "slug": "samuel",
-   "needed": 75,
-   "embedded": 75,
+   "needed": 83,
+   "embedded": 83,
    "missing": [],
    "omitted_in_rcuv": [],
    "books": 16,
-   "bytes": 15939,
-   "wrapped": 109,
+   "bytes": 17337,
+   "wrapped": 123,
    "unparsed": []
   },
   {
@@ -110,29 +110,29 @@
    "omitted_in_rcuv": [],
    "books": 14,
    "bytes": 22513,
-   "wrapped": 100,
+   "wrapped": 102,
    "unparsed": []
   },
   {
    "slug": "chronicles",
-   "needed": 56,
-   "embedded": 56,
+   "needed": 92,
+   "embedded": 92,
    "missing": [],
    "omitted_in_rcuv": [],
    "books": 12,
-   "bytes": 16202,
-   "wrapped": 78,
+   "bytes": 19901,
+   "wrapped": 88,
    "unparsed": []
   },
   {
    "slug": "return",
-   "needed": 89,
-   "embedded": 89,
+   "needed": 211,
+   "embedded": 211,
    "missing": [],
    "omitted_in_rcuv": [],
    "books": 23,
-   "bytes": 16565,
-   "wrapped": 106,
+   "bytes": 34858,
+   "wrapped": 181,
    "unparsed": []
   },
   {

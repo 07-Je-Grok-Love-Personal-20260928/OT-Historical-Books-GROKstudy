@@ -40,12 +40,48 @@ def toc(body):
                 f'<a href="#{H.escape(node["id"])}" title="{title}">{title}</a>{btn}</div>{sub}</li>')
     return "".join(li(n, [i + 1], 1) for i, n in enumerate(tree))
 
-def wrap_blk(body):
-    parts = re.split(r'(?=<h2\b)', body, flags=re.I)
+def wrap_blk(body, eager=2):
+    parts = re.split(r'(?=<h[23]\b)', body, flags=re.I)
+    kept = [ch for ch in parts if ch.strip()]
     out = []
-    for i, ch in enumerate(parts):
-        if not ch.strip(): continue
-        out.append(f'<section class="blk" data-i="{i}">{ch}</section>')
+    bk = None
+    for i, ch in enumerate(kept):
+        raw = ch
+        lead = []
+        while True:
+            m = re.match(r'\s*<!--BK(OPEN|CLOSE):(\w+)-->', ch)
+            if not m: break
+            lead.append((m.group(1), m.group(2)))
+            ch = ch[m.end():]
+        trail = []
+        while True:
+            m = re.search(r'<!--BK(OPEN|CLOSE):(\w+)-->\s*$', ch)
+            if not m: break
+            trail.insert(0, (m.group(1), m.group(2)))
+            ch = ch[:m.start()]
+        ch = re.sub(r'<!--BK(?:OPEN|CLOSE):\w+-->', '', ch)
+        cur = bk
+        for kind, val in lead:
+            cur = val if kind == 'OPEN' else None
+        this_bk = cur
+        after = cur
+        for kind, val in trail:
+            after = val if kind == 'OPEN' else None
+        bk = after
+        attr = f' data-bk="{this_bk}"' if this_bk else ''
+        if not ch.strip():
+            continue
+        if i < eager:
+            out.append(f'<section class="blk" data-i="{i}"{attr}>{ch}</section>')
+            continue
+        ids = re.findall(r'\sid="([^"]+)"', ch)
+        stubs = "".join(f'<i class="lazy-id" id="{H.escape(x)}"></i>' for x in ids)
+        out.append(
+            f'<section class="blk is-lazy" data-i="{i}"{attr}>'
+            f'<div class="lazy-ids" hidden>{stubs}</div>'
+            f'<template class="lazy-body">{ch}</template>'
+            f'<div class="lazy-ph" aria-hidden="true"></div></section>'
+        )
     return "".join(out)
 
 
@@ -97,7 +133,7 @@ def page(slug, title, body, desc="", extra_notes=None):
 <span><span class="pl">地名</span></span>
 <span><span class="pn">人物</span></span>
 <span><span class="vr">经文出处（点按弹出修订版）</span></span>
-<span><span class="qa-q">问</span> / <span class="qa-a">答</span>＝海德堡要理问答标记</span>
+<span><span class="qa-q">Q</span> / <span class="qa-a">A</span>＝海德堡要理问答标记</span>
 </div></div></div>
 </header>
 <div class="wrap"><aside class="toc" id="tocPanel" aria-label="本页目录">

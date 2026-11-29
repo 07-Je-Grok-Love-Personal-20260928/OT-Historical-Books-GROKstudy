@@ -194,6 +194,11 @@ def build(outdir, ver):
         # 动态：路线虚线流动（SVG 内 CSS；尊重减少动态）
         # 静态 <img> 中的 SVG 动画无法在滚出视口时暂停，故不写入动画样式
         open(os.path.join(outdir, k + ".svg"), "w").write(svg)
+        import scenes as _scenes, re as _re
+        csvg = _scenes.concept(sp, 1040)
+        if "xmlns=" not in csvg[:280]:
+            csvg = _re.sub(r"<svg\b", '<svg xmlns="http://www.w3.org/2000/svg"', csvg, count=1)
+        open(os.path.join(outdir, k + "-c.svg"), "w", encoding="utf-8").write(csvg)
         out[k] = (sp, w, h, hs)
     return out
 def _base_of(sp):
@@ -205,10 +210,12 @@ def reset_notes():
 MAP_SRC = """<p>地图方法：概念示意图按真实经纬度投影，配情景装饰与动画路线，完全离线。真实地形图使用公有领域 Natural Earth 数据，由本站预绘为静态 SVG，无瓦片、无 CDN；地点为通行历史地理认定（部分为“约”），路线为示意方向。实时图层提供多种无需密钥的瓦片源（OpenStreetMap、OSM 德/法、HOT、CyclOSM、CARTO、Esri 卫星/地形/街道/自然/晕渲/浅灰/国家地理、OpenTopoMap 等），失败或超时自动切换，全部失败则保留离线矢量底图。Leaflet 自托管，仅在点击后加载，以免滚动卡顿。</p>"""
 def html(k, built, ver):
 
-    import json, scenes
+    import json, scenes, re
     sp, w, h, hs = built[k]
     t = H.escape(sp["title"])
     concept = scenes.concept(sp, 1040)
+    vm=re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', concept)
+    cw, ch = (vm.group(1), vm.group(2)) if vm else ("1040","700")
     hsb = "".join(f'<button class="hs" style="left:{x:.2f}%;top:{y:.2f}%" data-i="{i}" aria-label="{i+1} {H.escape(m["n"])}"></button>' for i, (m, (x, y)) in enumerate(hs))
     li = "".join(f'<li data-i="{i}" tabindex="0" style="--c:{PAL[m.get("c","blue")]};--t:{ink(PAL[m.get("c","blue")])}"><b>{i+1}</b><span><strong>{H.escape(m["n"])}</strong> <i>{H.escape(m["en"])}</i> · <em>{H.escape(m["y"])}</em>：{H.escape(m["t"])}</span></li>' for i, m in enumerate(sp["markers"]))
     places = [dict(k=m["k"], n=m["n"], i=str(i+1), lat=m["ll"][1], lng=m["ll"][0], w=m["y"], d=m["t"], c=PAL[m.get("c","blue")], en=m.get("en","")) for i,m in enumerate(sp["markers"])]
@@ -226,7 +233,7 @@ def html(k, built, ver):
             f'<button type="button" role="tab" aria-selected="false" data-v="g">🗺️ 真实地形图（离线）</button>'
             f'<button type="button" role="tab" aria-selected="false" data-v="l">📡 实时地图 · 多源瓦片</button>'
             f'<button type="button" class="mplay">▶ 按地点播放</button></div></div>'
-            f'<div class="mview mv-c on"><div class="cmap">{concept}</div>'
+            f'<div class="mview mv-c on"><div class="cmap cmap-static" data-src="assets/maps/{k}-c.svg?v={ver}"><img src="assets/maps/{k}-c.svg?v={ver}" width="{cw}" height="{ch}" loading="lazy" decoding="async" alt="{t}（概念示意图）"><button type="button" class="ib cmap-play">▶ 播放路线动画</button></div>'
             f'<p class="map-note">点按列表或编号查看各地；箭头为示意方向。</p></div>'
             f'<div class="mview mv-g"><div class="gmap-inner"><div class="gm-bar"><span>离线地形底图</span><span class="gm-z"><button type="button" data-z="-1" aria-label="缩小">－</button><button type="button" data-z="0" aria-label="复位">⟲</button><button type="button" data-z="1" aria-label="放大">＋</button></span></div>'
             f'<div class="gm-view"><div class="gm-in" style="aspect-ratio:{w}/{h}"><img src="assets/maps/{k}.svg?v={ver}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{t}">{hsb}</div></div></div>'

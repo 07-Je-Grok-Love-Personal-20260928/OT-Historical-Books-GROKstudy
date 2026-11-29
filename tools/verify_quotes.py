@@ -13,7 +13,9 @@ def src_text(k):
     lab, url, q, t = lib.src(doc, n, int(h) if h else None); return t, q
 rep = dict(cq=0, crq=0, creed=0, verse=0, fail=[])
 for f in sorted(glob.glob(os.path.join(R, "docs", "*.html"))):
-    s = BeautifulSoup(open(f, encoding="utf-8").read(), "html.parser"); pg = os.path.basename(f)
+    raw = open(f, encoding="utf-8").read()
+    raw = raw.replace('<template class="lazy-body">','').replace('</template>','')
+    s = BeautifulSoup(raw, "html.parser"); pg = os.path.basename(f)
     for b in s.select("blockquote.cq"):
         k = b["data-k"]; t, q = src_text(k); body = b.select_one(".cq-t").get_text()
         parts = [p for p in body.split("……") if p]

@@ -102,14 +102,21 @@ function focusBranch(a){
   var sc=d.querySelector('.toc-scroll');
   if(sc){var top=l1.offsetTop-8;if(Math.abs(sc.scrollTop-top)>8)sc.scrollTop=top}
 }
+var spyIO=null,revealIO=null,cur=null;
 if('IntersectionObserver' in window){
- var cur=null,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var a=links[e.target.id];if(a&&a!==cur){if(cur)cur.classList.remove('on');a.classList.add('on');cur=a;focusBranch(a)}}})},{rootMargin:'-70px 0px -70% 0px'});
- d.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(function(x){io.observe(x)});
+ spyIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var a=links[e.target.id];if(a&&a!==cur){if(cur)cur.classList.remove('on');a.classList.add('on');cur=a;focusBranch(a)}}})},{rootMargin:'-70px 0px -70% 0px'});
+ d.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(function(x){spyIO.observe(x)});
  if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  d.querySelectorAll('.reveal').forEach(function(x){ro.observe(x)});
+  revealIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');revealIO.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  d.querySelectorAll('.reveal').forEach(function(x){revealIO.observe(x)});
  } else d.querySelectorAll('.reveal').forEach(function(x){x.classList.add('in')});
 } else d.querySelectorAll('.reveal').forEach(function(x){x.classList.add('in')});
+window.__otbSpy=function(root){
+  if(!root)return;
+  if(spyIO)root.querySelectorAll('h2[id],h3[id],h4[id]').forEach(function(x){spyIO.observe(x)});
+  if(revealIO)root.querySelectorAll('.reveal').forEach(function(x){revealIO.observe(x)});
+  else root.querySelectorAll('.reveal').forEach(function(x){x.classList.add('in')});
+};
 // story stepper
 d.querySelectorAll('.story').forEach(function(st){var ss=st.querySelectorAll('.st'),ds=st.querySelectorAll('.dot'),i=0,tm=null;
  function go(n){i=(n+ss.length)%ss.length;ss.forEach(function(x,j){x.classList.toggle('on',j===i)});ds.forEach(function(x,j){x.classList.toggle('on',j===i)})}
@@ -156,7 +163,17 @@ function settle(t){
   t.getBoundingClientRect();
   setTimeout(function(){d.querySelectorAll('.blk').forEach(function(c){c.style.contentVisibility='';});},600);
 }
+function resolveTarget(t){
+  if(!t)return t;
+  var id=t.id;
+  if(window.hydrateThrough){
+    var sec=t.closest&&t.closest('.blk.is-lazy');
+    window.hydrateThrough(sec||t);
+  }
+  return (id&&d.getElementById(id))||t;
+}
 function goTo(t,smooth){
+  t=resolveTarget(t);
   settle(t);
   var y=function(){return t.getBoundingClientRect().top+(h.scrollTop||scrollY)-topOff();};
   var user=false;['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){user=true},{once:true,passive:true})});
@@ -338,6 +355,7 @@ function armLive(box, data, show){
   if(btn)btn.addEventListener('click',start);
   box.__armLive=start;
 }
+window.initMapbox=initMapbox;
 /* cheap wiring now; Leaflet only after explicit click. Do not init during scroll. */
 d.querySelectorAll('.mapbox').forEach(function(box){
   var raw=box.querySelector('.mdata');
@@ -351,5 +369,113 @@ d.querySelectorAll('.mapbox').forEach(function(box){
 if('IntersectionObserver' in window){
   var playIO=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('inview',e.isIntersecting);if(e.target.classList.contains('cmap'))e.target.classList.toggle('play',e.isIntersecting)})},{rootMargin:'0px',threshold:0.08});
   d.querySelectorAll('.film,.era,.mind,.cmap,.zones-film').forEach(function(x){playIO.observe(x)});
+  window.__otbPlayIO=playIO;
 }
+})();
+
+/* ===== v4.1: lazy section hydrate, static concept-map inline-on-click ===== */
+(function(){
+var d=document, RM=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+function wireNew(root){
+  if(!root)return;
+  root.querySelectorAll('.story').forEach(function(st){
+    if(st.dataset.wired)return;st.dataset.wired='1';
+    var ss=st.querySelectorAll('.st'),ds=st.querySelectorAll('.dot'),i=0,tm=null;
+    function go(n){i=(n+ss.length)%ss.length;ss.forEach(function(x,j){x.classList.toggle('on',j===i)});ds.forEach(function(x,j){x.classList.toggle('on',j===i)})}
+    ds.forEach(function(b,j){b.addEventListener('click',function(){stop();go(j)})});
+    var pv=st.querySelector('[data-a=p]'),nx=st.querySelector('[data-a=n]'),pl=st.querySelector('[data-a=play]');
+    function stop(){if(tm){clearInterval(tm);tm=null;if(pl)pl.textContent='▶ 自动播放'}}
+    if(pv)pv.addEventListener('click',function(){stop();go(i-1)});
+    if(nx)nx.addEventListener('click',function(){stop();go(i+1)});
+    if(pl)pl.addEventListener('click',function(){if(tm){stop();return}pl.textContent='⏸ 暂停';tm=setInterval(function(){go(i+1)},4200)});
+    go(0);
+  });
+  root.querySelectorAll('.flip').forEach(function(f){
+    if(f.dataset.wired)return;f.dataset.wired='1';
+    f.setAttribute('tabindex','0');
+    function t(){f.classList.toggle('on')}
+    f.addEventListener('click',t);
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+  });
+  root.querySelectorAll('.quiz').forEach(function(q){
+    if(q.dataset.wired)return;q.dataset.wired='1';
+    var tot=q.querySelectorAll('.qq').length,ok=0,sc=q.querySelector('.score');
+    q.querySelectorAll('.qq').forEach(function(x){x.querySelectorAll('button.o').forEach(function(b){b.addEventListener('click',function(){
+      if(x.classList.contains('done'))return;x.classList.add('done');
+      if(b.hasAttribute('data-ok')){b.classList.add('ok');ok++}else{b.classList.add('no');var r=x.querySelector('[data-ok]');if(r)r.classList.add('ok')}
+      if(sc)sc.textContent='得分 '+ok+' / '+tot})})});
+    var rs=q.querySelector('[data-a=reset]');
+    if(rs)rs.addEventListener('click',function(){ok=0;q.querySelectorAll('.qq').forEach(function(x){x.classList.remove('done');x.querySelectorAll('.o').forEach(function(b){b.classList.remove('ok','no')})});if(sc)sc.textContent='得分 0 / '+tot});
+  });
+  root.querySelectorAll('.film').forEach(function(st){
+    if(st.dataset.wired)return;st.dataset.wired='1';
+    var ss=st.querySelectorAll('.st'),ds=st.querySelectorAll('.dot'),i=0,tm=null;
+    function go(n){i=(n+ss.length)%ss.length;ss.forEach(function(x,j){x.classList.toggle('on',j===i)});ds.forEach(function(x,j){x.classList.toggle('on',j===i)})}
+    ds.forEach(function(b,j){b.addEventListener('click',function(){stop();go(j)})});
+    var pv=st.querySelector('[data-a=p]'),nx=st.querySelector('[data-a=n]'),pl=st.querySelector('[data-a=play]');
+    function stop(){if(tm){clearInterval(tm);tm=null;if(pl)pl.textContent='▶ 播放短片'}}
+    if(pv)pv.addEventListener('click',function(){stop();go(i-1)});
+    if(nx)nx.addEventListener('click',function(){stop();go(i+1)});
+    if(pl)pl.addEventListener('click',function(){if(tm){stop();return}pl.textContent='⏸ 暂停';tm=setInterval(function(){go(i+1)},RM?2800:2200)});
+    go(0);
+  });
+  root.querySelectorAll('.mapbox').forEach(function(box){
+    if(box.dataset.ready)return;
+    box.dataset.ready='1';
+    if(typeof initMapbox==='function')initMapbox(box);
+  });
+  if(window.__otbPlayIO){
+    root.querySelectorAll('.film,.era,.mind,.cmap,.zones-film').forEach(function(x){window.__otbPlayIO.observe(x)});
+  }
+  if(window.__otbSpy)window.__otbSpy(root);
+}
+function hydrate(sec){
+  if(!sec||!sec.classList||!sec.classList.contains('is-lazy'))return;
+  var ids=sec.querySelector(':scope > .lazy-ids'); if(ids)ids.remove();
+  var t=sec.querySelector(':scope > template.lazy-body');
+  var ph=sec.querySelector(':scope > .lazy-ph');
+  if(t){sec.insertBefore(t.content, ph||null); t.remove()}
+  if(ph)ph.remove();
+  sec.classList.remove('is-lazy');
+  wireNew(sec);
+}
+function hydrateThrough(el){
+  d.querySelectorAll('.blk.is-lazy').forEach(function(s){
+    if(!el||s===el||s.contains(el)||(el.compareDocumentPosition&&(s.compareDocumentPosition(el)&4))) hydrate(s);
+  });
+}
+window.hydrate=hydrate;
+window.hydrateThrough=hydrateThrough;
+window.hydrateAll=function(){d.querySelectorAll('.blk.is-lazy').forEach(hydrate)};
+var q=[],busy=false;
+function sched(sec){
+  if(!sec||!sec.classList.contains('is-lazy'))return;
+  if(q.indexOf(sec)>=0)return;
+  q.push(sec);
+  if(!busy){busy=true;requestAnimationFrame(flush)}
+}
+function flush(){
+  var s=q.shift();
+  if(s)hydrate(s);
+  if(q.length)requestAnimationFrame(flush);
+  else busy=false;
+}
+if('IntersectionObserver' in window){
+  var hIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){hIO.unobserve(e.target);sched(e.target)}});
+  },{rootMargin:'1200px 0px 1200px 0px'});
+  d.querySelectorAll('.blk.is-lazy').forEach(function(s){hIO.observe(s)});
+}else window.hydrateAll();
+d.addEventListener('click',function(e){
+  var b=e.target.closest('.cmap-play'); if(!b)return;
+  e.preventDefault();
+  var box=b.closest('.cmap'); if(!box)return;
+  var src=box.getAttribute('data-src'); if(!src)return;
+  b.disabled=true; b.textContent='…';
+  fetch(src).then(function(r){return r.text()}).then(function(svg){
+    box.classList.remove('cmap-static');
+    box.classList.add('play','seen');
+    box.innerHTML=svg;
+  }).catch(function(){b.disabled=false;b.textContent='▶ 播放路线动画'});
+});
 })();

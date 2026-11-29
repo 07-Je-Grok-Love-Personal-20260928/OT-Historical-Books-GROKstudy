@@ -3,7 +3,7 @@
 import json, sys, os, time
 from playwright.sync_api import sync_playwright
 
-PAGES = ["index", "bible", "history", "history-geo", "history-world", "history-culture", "joshua", "kings"]
+PAGES = ["index","bible","history","history-geo","history-world","history-culture","joshua","judges","samuel","kings","chronicles","return","confessions","creeds","compare","memory","sources"]
 VIEWPORTS = [(1440, 900), (390, 844)]
 
 SCROLL_JS = """() => new Promise(resolve => {
@@ -41,7 +41,9 @@ def run(base, throttle, label):
                 url = f"{base}/{slug}.html"
                 try:
                     page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                    page.wait_for_timeout(300)
+                    page.wait_for_timeout(200)
+                    page.evaluate("window.hydrateAll&&window.hydrateAll()")
+                    page.wait_for_timeout(250)
                     page.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
                     r = page.evaluate(SCROLL_JS)
                     r["ok"] = True
@@ -56,17 +58,17 @@ def run(base, throttle, label):
     return out
 
 if __name__ == "__main__":
-    v4 = sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:8770"
-    v3 = sys.argv[2] if len(sys.argv)>2 else "http://127.0.0.1:8771"
+    v41 = sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:8770"
+    v4  = sys.argv[2] if len(sys.argv)>2 else "http://127.0.0.1:8772"
     allr = {}
-    print("=== v3 no throttle ===")
-    allr.update(run(v3, 1, "v3"))
     print("=== v4 no throttle ===")
     allr.update(run(v4, 1, "v4"))
-    print("=== v3 4x ===")
-    allr.update(run(v3, 4, "v3"))
+    print("=== v4.1 no throttle ===")
+    allr.update(run(v41, 1, "v41"))
     print("=== v4 4x ===")
     allr.update(run(v4, 4, "v4"))
-    path = "/tmp/perf-v3v4.json"
+    print("=== v4.1 4x ===")
+    allr.update(run(v41, 4, "v41"))
+    path = "/tmp/perf-v4v41.json"
     json.dump(allr, open(path,"w"), ensure_ascii=False, indent=1)
     print("wrote", path)

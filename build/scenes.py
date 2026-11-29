@@ -3,6 +3,22 @@
 import math, html as HH
 import rmap
 from rmap import PAL, ink, Placer, tw
+def _write_film(fid, i, svg):
+    import os, re
+    root=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "assets", "films")
+    os.makedirs(root, exist_ok=True)
+    s=svg.strip()
+    if "xmlns=" not in s[:280]:
+        s=re.sub(r"<svg\b", '<svg xmlns="http://www.w3.org/2000/svg"', s, count=1)
+    open(os.path.join(root, f"{fid}-{i}.svg"), "w", encoding="utf-8").write(s)
+    try:
+        from lib import VER
+        ver=VER
+    except Exception:
+        ver="1"
+    return f'<img src="assets/films/{fid}-{i}.svg?v={ver}" width="200" height="120" loading="lazy" decoding="async" alt="">'
+
+
 def _waves(W, H, n=5):
     o = ['<g class="waves" aria-hidden="true">']
     for i in range(n):
@@ -184,7 +200,8 @@ def _art(fid, i):
         ("arc",4): '<svg viewBox="0 0 200 120"><rect width="200" height="120" rx="12" fill="#3a1520"/><text x="100" y="58" text-anchor="middle" font-size="28" fill="#ff6b5b" font-weight="800">722 / 586</text><text x="16" y="108" fill="#ff6b5b" font-size="13">亡 — 被掳</text></svg>',
         ("arc",5): '<svg viewBox="0 0 200 120"><rect width="200" height="120" rx="12" fill="#14301a"/><text x="100" y="58" text-anchor="middle" font-size="22" fill="#3ccf8e" font-weight="800">上去吧！</text><text x="16" y="108" fill="#3ccf8e" font-size="13">回 — 余民归回，等候基督</text></svg>',
     }
-    return arts.get((fid,i), '<svg viewBox="0 0 200 120"><rect width="200" height="120" rx="12" fill="#1a2030"/></svg>')
+    svg = arts.get((fid,i), '<svg viewBox="0 0 200 120"><rect width="200" height="120" rx="12" fill="#1a2030"/></svg>')
+    return _write_film(fid, i, svg)
 def film_conquest():
     return film("conquest", "征服迦南 · 四幕短片", [
         ("🌊", "第一幕 · 过河", "祭司抬约柜脚一入水，约旦河在亚当城立起成垒。神走在百姓前面。", "var(--blue)"),
