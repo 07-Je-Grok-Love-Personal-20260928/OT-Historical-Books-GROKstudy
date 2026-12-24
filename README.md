@@ -1,21 +1,22 @@
-# 📜 旧约历史书深读 · OT-Historical-Books-20261129-v5-GROKstudy
+# 📜 旧约历史书深读 · OT-Historical-Books-20261223-v6-GROKstudy
 
 > **主题**：旧约历史书（约书亚记 → 以斯帖记）· 欧陆改革宗正统视角 · 圣经神学 × 圣约神学
-> **版本**：v5.0（20261129-v5） · **GROKstudy**
-> **标记时间**：2026-11-29 19:33:03（Asia/Taipei，UTC+8）
+> **版本**：v6.0（20261223-v6） · **GROKstudy**
+> **标记时间**：2026-12-23 19:50:00（America/Los_Angeles，UTC-8）
 
-## 🔗 在线访问（v5.0）
+## 🔗 在线访问（v6.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/OT-Historical-Books-GROKstudy/ |
-| Surge | https://ot-historical-books-20261129-v5-grokstudy.surge.sh |
-| Netlify | https://ot-historical-books-20261129-v5-grokstudy.netlify.app |
+| Surge | https://ot-historical-books-20261223-v6-grokstudy.surge.sh |
+| Netlify | https://ot-historical-books-20261223-v6-grokstudy.netlify.app |
 | 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy |
-| Release v5.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v5.0-20261129 |
+| Release v6.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v6.0-20261223 |
 
 先前版本仍可访问（未覆盖）：
 
+- v5.0：[Surge](https://ot-historical-books-20261129-v5-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261129-v5-grokstudy.netlify.app) · [Release v5.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v5.0-20261129)
 - v4.1：[Surge](https://ot-historical-books-20261129-v4-1-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261129-v4-1-grokstudy.netlify.app) · [Release v4.1](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v4.1-20261129)
 - v4：[GitHub Pages 当时快照随主分支更新](https://07-je-grok-love-personal-20260928.github.io/OT-Historical-Books-GROKstudy/) · [Surge](https://ot-historical-books-20261129-v4-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261129-v4-grokstudy.netlify.app) · [Release v4.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v4.0-20261129)
 - v3：[Surge](https://ot-historical-books-20261114-v3-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261114-v3-grokstudy.netlify.app) · [Release v3.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v3.0-20261114)
@@ -43,7 +44,7 @@
 | 📚 信条对照 | 十一主题 × 三项联合信条（逐字） |
 | ✨ 三大信经 | 使徒、尼西亚、亚他那修信经全文背诵版 |
 | ⚖️ 信经对比 | 十二维度、韦恩图、异端、为何需要三份信经 |
-| 🧠 速记自测 | 口诀、16 张翻卡、32 题、30 天计划 |
+| 🧠 速记自测 | 口诀、16 张翻卡、32 题、35 天（五周）计划 |
 | 🔖 来源 | 来源、核对方法、版本记录 |
 
 **目录**：每页三级目录（1 / 1.1 / 1.1.1），每一级可折叠，状态记在 localStorage；打开后可用右侧手柄左右拖动加宽或收窄。滚动时，当前所在一级的细目移到目录顶部并展开，其余一级收至标题。手机上目录是可加宽的抽屉。
@@ -125,3 +126,10 @@ python3 ../tools/perf_v4.py http://127.0.0.1:8770 http://127.0.0.1:8772
 | v3.0 | 2026-11-14 | 三级可拖宽目录、史地分页、点击加载实时地图、更多瓦片与五带图。tag `v3.0-20261114` |
 | v2.0 | 2026-11-14 | 地图三视图与多源瓦片、短片动画、标记系统、滚动性能优化。tag `v2.0-20261114` |
 | v1.0 | 2026-10-23 | 首次发布。tag `v1.0-20261023` |
+
+## 📝 版本记录
+
+### v6.0（20261223-v6）
+- **内容深度（高/中）**：修正路得记 1:16 引文（「你的百姓就是我的百姓；你的上帝就是我的上帝」）并核对全站引文与「神/上帝」译名说明；扩充史地总览 12 卷总表（卷/年代/地点/宗主/关键圣约/指向基督）并交叉链接至各卷；新增大卫家谱图（亚伯拉罕→波阿斯/路得→大卫→所罗巴伯→基督）、四卷文学结构图（约书亚四段、士师向下螺旋、路得交错对称、以斯帖大逆转）、希伯来语 12 词核心术语表、每卷 4 道小组讨论题与 Q/A 解答指引；修正速记页「30 天」与「五周表」不一致。
+- **可视化升级（高/中）**：移动端宽表自动转为卡片布局（无挤压截断）；新增 12 卷×同期先知×帝国总时间轴；新增路得记、历代志（圣殿与犹大）、尼希米记（周边形势+城墙与十大城门平面图）地图；修正以斯拉记误标「以斯帖记的世界」地图标题；整本圣经思维导图手机端转为竖向分组卡片；新增所罗门圣殿与第二圣殿结构对照图；速记翻卡手机端改为双列。
+- **页面显示体验（高/中）**：底部工具栏下滑自动淡出缩小且预留安全区底部空间；移动端目录抽屉开启时自动隐藏工具栏且一级/移动端标题完整换行不截断；移除整本圣经页不一致的旧图例与单卷页重复英雄/H2标题；记忆图一屏标签加大且消除「俄以珊…」截断；触控热区加大至 36–38px；整章/跨章经文弹窗新增 RCUV 2010 开篇经文节选与清晰「整章导览」标识。

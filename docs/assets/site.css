@@ -572,7 +572,9 @@ h2{background:color-mix(in srgb,var(--c,var(--blue)) 16%,transparent)}
 /* ===== v6.0: dock auto-hide, TOC wrap, mobile card tables, tap targets, mind-mob, 2-col flips, chapter popover, new diagrams ===== */
 /* 1. Dock auto-hide & safe-area bottom clearance */
 .dock{transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
-html.dock-hide .dock,html.toc-open .dock{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
+html.dock-hide .dock{opacity:.26;transform:translateY(8px) scale(.92)}
+html.dock-hide .dock:hover,html.dock-hide .dock:focus-within{opacity:1;transform:none}
+html.toc-open .dock{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
 main{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .toc-scroll{padding:14px 16px calc(108px + env(safe-area-inset-bottom,0px)) 14px}
@@ -609,10 +611,10 @@ footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   table.mcard thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   table.mcard tbody{display:grid;gap:8px}
   table.mcard tr{display:block;padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line)}
-  table.mcard td{display:grid;grid-template-columns:minmax(4.8em,auto) minmax(0,1fr);gap:8px;align-items:baseline;padding:5px 0;border:0;border-bottom:1px dashed color-mix(in srgb,var(--line) 75%,transparent);min-width:0!important;text-align:left}
+  table.mcard td{display:block;position:relative;padding:6px 0 6px 6.6em;border:0;border-bottom:1px dashed color-mix(in srgb,var(--line) 75%,transparent);min-width:0!important;text-align:left;line-height:1.55}
   table.mcard td:last-child{border-bottom:0;padding-bottom:0}
-  table.mcard td::before{content:attr(data-th);font-weight:700;color:var(--mut);font-size:12.5px;line-height:1.4}
-  table.mcard td:first-child{display:block;padding:0 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line);font-weight:800;color:var(--hd);font-size:15px}
+  table.mcard td::before{content:attr(data-th);position:absolute;left:0;top:7px;width:6.1em;font-weight:700;color:var(--mut);font-size:12px;line-height:1.35;overflow-wrap:break-word}
+  table.mcard td:first-child{display:block;padding:0 0 6px 0;margin-bottom:4px;border-bottom:1px solid var(--line);font-weight:800;color:var(--hd);font-size:15px}
   table.mcard td:first-child::before{content:none}
 }
 
