@@ -572,8 +572,8 @@ h2{background:color-mix(in srgb,var(--c,var(--blue)) 16%,transparent)}
 /* ===== v6.0: dock auto-hide, TOC wrap, mobile card tables, tap targets, mind-mob, 2-col flips, chapter popover, new diagrams ===== */
 /* 1. Dock auto-hide & safe-area bottom clearance */
 .dock{transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
-html.dock-hide .dock{opacity:.26;transform:translateY(8px) scale(.92)}
-html.dock-hide .dock:hover,html.dock-hide .dock:focus-within{opacity:1;transform:none}
+html.dock-hide .dock{transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom,0px)));opacity:0;pointer-events:none;visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s linear .24s}
+html.dock-hide .dock:focus-within{transform:none;opacity:1;pointer-events:auto;visibility:visible;transition-delay:0s}
 html.toc-open .dock{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
 main{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
@@ -698,3 +698,15 @@ footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .tmp-card h4{margin:0 0 8px;color:var(--hd);font-size:1rem}
 .tmp-card svg{display:block;width:100%;height:auto;border-radius:10px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
 .tmp-card p{margin:8px 0 0;font-size:13.8px;line-height:1.55;color:var(--ink2)}
+
+/* ===== v6.1: phones — body is the scroll container, ending above the bottom dock zone, so the dock never overlaps content ===== */
+:root{--dockzone:calc(66px + env(safe-area-inset-bottom,0px))}
+@media (max-width:760px){
+  html{height:100%;overflow:hidden}
+  body{height:calc(100vh - var(--dockzone));height:calc(100dvh - var(--dockzone));min-height:0;overflow-y:auto;overflow-x:clip;
+       -webkit-overflow-scrolling:touch;scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 14px)}
+  main{padding-bottom:28px}
+  footer{padding-bottom:24px}
+  .toc-scroll{padding-bottom:28px}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){body{scroll-behavior:auto}}

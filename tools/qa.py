@@ -96,8 +96,9 @@ with sync_playwright() as p:
             except Exception as e:
                 chip_err.append(str(e)[:200])
             cn=cn_all
-            # dock themes
+            # dock themes (v6.1: the dock auto-hides fully off-screen while scrolling down, so scroll up a little first to bring it back)
             try:
+                page.evaluate("()=>{window.scrollBy({top:-300,left:0,behavior:'instant'})}"); page.wait_for_timeout(450)
                 for th in page.locator(".dock-th").all()[:4]:
                     th.click(); page.wait_for_timeout(40)
             except Exception as e:

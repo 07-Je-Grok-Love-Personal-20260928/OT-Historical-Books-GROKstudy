@@ -124,7 +124,7 @@ def page(slug, title, body, desc="", extra_notes=None):
 <title>{H.escape(title)} · {TITLE}</title><meta name="description" content="{H.escape(desc or title)}"><meta name="theme-color" content="#0b1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📜%3C/text%3E%3C/svg%3E">
 <script>(function(h){{h.classList.add('js');try{{var t=localStorage.getItem('otb.theme');if(t==='paper')t='dawn';if(t)h.setAttribute('data-theme',t);if(localStorage.getItem('otb.toc')==='off')h.classList.add('toc-off');var w=+localStorage.getItem('otb.tocw');if(w>=200&&w<=720)h.style.setProperty('--tocw',w+'px')}}catch(e){{}}}})(document.documentElement)</script>
-<link rel="stylesheet" href="assets/site.css?v={VER}"></head><body>
+<link rel="stylesheet" href="assets/site.css?v={VER}b"></head><body>
 <div class="clouds" aria-hidden="true"><i style="--c:rgba(90,169,255,.55);--s:420px;--x:-8%;--y:-6%;--t:32s"></i><i style="--c:rgba(242,193,78,.4);--s:360px;--x:72%;--y:8%;--t:26s"></i><i style="--c:rgba(169,139,255,.45);--s:480px;--x:40%;--y:70%;--t:38s"></i></div>
 <div class="prog" aria-hidden="true"></div>
 <header class="top"><button class="ib" id="tocBtn" aria-label="显示/隐藏目录" type="button">☰ <small>目录</small></button><a class="brand" href="index.html">📜 <span>{TITLE}</span></a><nav class="nav" aria-label="页面">{nav}</nav>
@@ -164,4 +164,4 @@ def page(slug, title, body, desc="", extra_notes=None):
 {ths}
 </nav>
 <script src="assets/verse.js?v={VER}" defer></script>
-<script src="assets/site.js?v={VER}" defer></script></body></html>"""
+<script src="assets/site.js?v={VER}b" defer></script></body></html>"""

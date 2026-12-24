@@ -1,3 +1,30 @@
+/* v6.1 phone scroll bridge: on phones (<=760px) <body> is the scroll container (it ends above the dock zone).
+   Forward body scroll events to window listeners and route window/root scroll APIs to body, so TOC jumps, progress, dock auto-hide keep working. */
+(function(){
+  var mq=window.matchMedia('(max-width:760px)');
+  function bs(){return mq.matches && !!document.body;}
+  window.__bodyScroll=bs;
+  function bind(){ if(!document.body) return;
+    document.body.addEventListener('scroll',function(){ if(bs()) window.dispatchEvent(new Event('scroll')); },{passive:true});
+    document.body.addEventListener('scrollend',function(){ if(bs()) window.dispatchEvent(new Event('scrollend')); });
+  }
+  if(document.body) bind(); else document.addEventListener('DOMContentLoaded',bind);
+  var nTo=window.scrollTo.bind(window), nBy=window.scrollBy.bind(window);
+  function norm(a){var o={}; if(a.top!=null)o.top=a.top; if(a.left!=null)o.left=a.left; if(a.behavior)o.behavior=a.behavior; return o;}
+  window.scrollTo=function(a,b){ if(bs()){ if(a&&typeof a==='object'){document.body.scrollTo(norm(a));} else {document.body.scrollTo(a||0,b||0);} return;} return nTo.apply(null,arguments); };
+  window.scroll=window.scrollTo;
+  window.scrollBy=function(a,b){ if(bs()){ if(a&&typeof a==='object'){document.body.scrollBy(norm(a));} else {document.body.scrollBy(a||0,b||0);} return;} return nBy.apply(null,arguments); };
+  try{
+    var wy=Object.getOwnPropertyDescriptor(window,'scrollY')||Object.getOwnPropertyDescriptor(Window.prototype,'scrollY');
+    if(wy&&wy.get){Object.defineProperty(window,'scrollY',{configurable:true,get:function(){return bs()?document.body.scrollTop:wy.get.call(window);}});}
+    var wp=Object.getOwnPropertyDescriptor(window,'pageYOffset')||Object.getOwnPropertyDescriptor(Window.prototype,'pageYOffset');
+    if(wp&&wp.get){Object.defineProperty(window,'pageYOffset',{configurable:true,get:function(){return bs()?document.body.scrollTop:wp.get.call(window);}});}
+    var ep=Object.getOwnPropertyDescriptor(Element.prototype,'scrollTop');
+    Object.defineProperty(document.documentElement,'scrollTop',{configurable:true,get:function(){return bs()?document.body.scrollTop:ep.get.call(this);},set:function(v){ if(bs()) document.body.scrollTop=v; else ep.set.call(this,v); }});
+    var sh=Object.getOwnPropertyDescriptor(Element.prototype,'scrollHeight');
+    Object.defineProperty(document.documentElement,'scrollHeight',{configurable:true,get:function(){return bs()?document.body.scrollHeight:sh.get.call(this);}});
+  }catch(e){}
+})();
 (function(){
 var d=document,h=d.documentElement,LS=window.localStorage;
 function g(k){try{return LS.getItem(k)}catch(e){return null}}function s(k,v){try{LS.setItem(k,v)}catch(e){}}
@@ -566,8 +593,11 @@ d.addEventListener('click',function(e){
     ticking=false;
     var y=window.scrollY||0;
     var nearTop=y<120;
-    var nearBot=(y+window.innerHeight)>(de.scrollHeight-100);
-    if(nearTop||nearBot||de.classList.contains('toc-open')){
+    var bs=window.__bodyScroll&&window.__bodyScroll();var sh=bs?document.body.scrollHeight:de.scrollHeight;var vh=bs?document.body.clientHeight:window.innerHeight;
+    var nearBot=(y+vh)>(sh-100);
+    /* keyboard focus inside the dock keeps it visible */
+    var kb=false; try{var ae=d.activeElement; kb=!!(ae&&ae.closest&&ae.closest('.dock')&&ae.matches(':focus-visible'));}catch(e){}
+    if(nearTop||nearBot||kb||de.classList.contains('toc-open')){
       de.classList.remove('dock-hide');
     }else if(y>lastY+24){
       de.classList.add('dock-hide');
