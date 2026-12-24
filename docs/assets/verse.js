@@ -17,9 +17,14 @@ function plain(t){return t.replace(/[{}]/g,'').replace(/\n/g,'')}
 var CAP=40;
 function body(r,d){
   if(!d)return{h:'<p class="vpx">⚠️ 经文数据暂时无法载入（可能离线）。请稍后再点，或点下方链接在线阅读。</p>',t:''};
-  if(!r.v1){var h='';for(var c=r.c1;c<=r.c2&&c<r.c1+4;c++){var hs=(d.h||{})[c]||[];h+='<div class="vph"><b>第 '+c+unit(r)+' · 段落标题</b>'+(hs.length?'<ol>'+hs.map(function(x){return'<li><i>'+x[0]+'</i><span>'+esc(x[1])+'</span>'+(x[2]?'<em>平行：'+esc(x[2])+'</em>':'')+'</li>'}).join('')+'</ol>':'<p class="vpx">（本章无段落标题）</p>')+'</div>'}
-    if(r.c2>=r.c1+4)h+='<p class="vpx">… 其余各章请点下方链接。</p>';
-    return{h:h+'<p class="vpx">整章经文较长：上面是和合本修订版的段落标题，点「读全章」阅读全文。</p>',t:''}}
+  if(!r.v1){
+    var ch=(d.v||{})[r.c1]||{},ov='',otx='',on=0;
+    for(var v=1;v<=5;v++){if(ch[v]!=null&&ch[v]!==''){ov+='<span class="vpv"><sup>'+v+'</sup>'+fmt(ch[v])+'</span> ';otx+=(otx?' ':'')+v+' '+plain(ch[v]);on++}}
+    var h='<div class="vp-chtag">📖 整章导览（'+(r.c2>r.c1?'第 '+r.c1+'–'+r.c2+unit(r)+' · 共 '+(r.c2-r.c1+1)+unit(r).trim():'第 '+r.c1+unit(r))+'）</div>';
+    if(on){h+='<div class="vp-open"><b>第 '+r.c1+unit(r)+' 开篇经文（1–'+on+'节 · RCUV 2010）</b><div class="vp-opentxt">'+ov+'…</div></div>'}
+    for(var c=r.c1;c<=r.c2&&c<r.c1+6;c++){var hs=(d.h||{})[c]||[];h+='<div class="vph"><b>第 '+c+unit(r)+' · 段落标题</b>'+(hs.length?'<ol>'+hs.map(function(x){return'<li><i>'+x[0]+'</i><span>'+esc(x[1])+'</span>'+(x[2]?'<em>平行：'+esc(x[2])+'</em>':'')+'</li>'}).join('')+'</ol>':'<p class="vpx">（本章无小标题分段）</p>')+'</div>'}
+    if(r.c2>=r.c1+6)h+='<p class="vpx">… 第 '+(r.c1+6)+'–'+r.c2+unit(r)+'请点下方「读全章」查看。</p>';
+    return{h:h+'<p class="vpx">整章范围经文较长，以上为开篇经文与和合本修订版（RCUV 2010）段落结构，点「读全章 ↗」阅读全文。</p>',t:otx?(title(r)+'（节选）：'+otx):''}}
   var o='',tx='',n=0,tot=0,notes=[];
   for(var c=r.c1;c<=r.c2;c++){var ch=(d.v||{})[c]||{},nn=(d.n||{})[c]||{},a=c===r.c1?r.v1:1,b=c===r.c2?r.v2:((d.m||{})[c]||176);
     for(var v=a;v<=b;v++){var t=ch[v];if(t===undefined){if(d.m&&d.m[c]&&v>d.m[c])continue;tot++;continue}tot++;if(n>=CAP)continue;n++;

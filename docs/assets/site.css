@@ -568,3 +568,131 @@ h2{background:color-mix(in srgb,var(--c,var(--blue)) 16%,transparent)}
 .js .mmap.reveal:not(.in){opacity:0;transform:translateY(8px)}
 .js .mmap.reveal.in{opacity:1;transform:none;transition:opacity .28s ease,transform .28s ease}
 .js .mmap.reveal.in .icm-t{opacity:1;transform:none}
+
+/* ===== v6.0: dock auto-hide, TOC wrap, mobile card tables, tap targets, mind-mob, 2-col flips, chapter popover, new diagrams ===== */
+/* 1. Dock auto-hide & safe-area bottom clearance */
+.dock{transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+html.dock-hide .dock,html.toc-open .dock{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
+main{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.toc-scroll{padding:14px 16px calc(108px + env(safe-area-inset-bottom,0px)) 14px}
+
+/* 2. TOC level-1 & mobile title wrapping (no ellipsis cut) */
+.toc .l1>.grp>a{white-space:normal;overflow:visible;text-overflow:unset;line-height:1.38}
+@media (max-width:1099px){
+  .toc a{white-space:normal;overflow:visible;text-overflow:unset;line-height:1.4}
+  .toc,aside.toc{z-index:85}
+}
+
+/* 3. Enlarge tap targets toward 40px without breaking layout */
+.dock-i,.dock-th{width:38px;height:38px;font-size:16.5px}
+@media (max-width:430px){.dock{right:6px;left:6px;justify-content:center;padding:4px 4px;gap:2px}.dock-i,.dock-th{width:36px;height:36px;font-size:15.5px}}
+.toc .tg{width:36px;height:36px;font-size:13px}
+.mmap-tab{min-height:36px;padding:6px 10px;display:inline-flex;align-items:center}
+.ib{min-height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center}
+.vpc,.vpk,.mmap-pop-x{width:36px;height:36px}
+.gm-z button{width:38px;height:38px}
+.vr{padding:2px 3px}
+
+/* 4. Memory map 1-screen labels slightly larger while preserving 1-screen fit */
+.icm-fit .icm-t small,a.icm-fit-t small{font-size:10.5px;line-height:1.16}
+.icm-fit .icm-t b,a.icm-fit-t b{font-size:10px}
+.icm-fit .icm-t,a.icm-fit-t{padding:3px 2px 3px}
+
+/* 5. Mobile card-per-row tables & scrollable table swipe hint + sticky col */
+.tw-hint{display:none;font-size:12px;color:var(--mut);text-align:center;padding:5px 8px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--blue) 8%,transparent)}
+@media (max-width:680px){
+  .tw.has-scroll .tw-hint{display:block}
+  .tw table.mscroll th:first-child,.tw table.mscroll td:first-child{position:sticky;left:0;z-index:2;background:var(--bg2);box-shadow:2px 0 6px rgba(0,0,0,.15)}
+  .tw:has(>table.mcard){overflow-x:visible;border:0;background:transparent}
+  table.mcard{min-width:0!important;width:100%;display:block;font-size:14.5px}
+  table.mcard thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  table.mcard tbody{display:grid;gap:8px}
+  table.mcard tr{display:block;padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line)}
+  table.mcard td{display:grid;grid-template-columns:minmax(4.8em,auto) minmax(0,1fr);gap:8px;align-items:baseline;padding:5px 0;border:0;border-bottom:1px dashed color-mix(in srgb,var(--line) 75%,transparent);min-width:0!important;text-align:left}
+  table.mcard td:last-child{border-bottom:0;padding-bottom:0}
+  table.mcard td::before{content:attr(data-th);font-weight:700;color:var(--mut);font-size:12.5px;line-height:1.4}
+  table.mcard td:first-child{display:block;padding:0 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line);font-weight:800;color:var(--hd);font-size:15px}
+  table.mcard td:first-child::before{content:none}
+}
+
+/* 6. Mind map mobile vertical grouped view */
+.mind-mob{display:none}
+@media (max-width:760px){
+  .mind{overflow-x:visible}
+  .mind-svg{display:none}
+  .mind-mob{display:block;padding:12px 10px}
+  .mind-mob-c{text-align:center;font-weight:900;font-size:1.05rem;padding:10px 14px;border-radius:999px;background:linear-gradient(135deg,#f2c14e,#ff9f43);color:#1b1406;margin:0 auto 12px;max-width:260px}
+  .mind-mob-g{display:grid;gap:8px}
+  .mind-mob-b{padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);border-left:4px solid var(--c,var(--gold))}
+  .mind-mob-b b{display:block;color:var(--c,var(--gold));font-size:.98rem;margin-bottom:4px}
+  .mind-mob-b ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.55;color:var(--ink2)}
+}
+
+/* 7. Memory flip cards 2 columns on phones */
+@media (max-width:640px){
+  .flips-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .flips-grid .flip,.flips-grid .flip .fi{min-height:152px}
+  .flips-grid .flip .ff{padding:10px 8px}
+  .flips-grid .flip .ff .big{font-size:1.85rem}
+  .flips-grid .flip .ff b{font-size:1rem}
+  .flips-grid .flip .fb{font-size:13.2px;line-height:1.55;padding:10px}
+}
+
+/* 8. Chapter-range popover opening verses & badge */
+.vp-chtag{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,transparent);border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);padding:2px 9px;border-radius:999px;margin-bottom:8px}
+.vp-open{margin:0 0 10px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--blue) 9%,transparent);border-left:3px solid var(--blue)}
+.vp-open>b{display:block;font-family:var(--sans);font-size:12px;color:var(--blue);margin-bottom:4px}
+.vp-opentxt{font-family:var(--serif);font-size:15.5px;line-height:1.8;color:var(--ink)}
+
+/* 9. Discussion questions (Q/A badges) */
+.discuss{display:grid;gap:10px;margin:12px 0}
+.dq-item{padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.dq-q{display:flex;align-items:flex-start;gap:8px;font-weight:700;color:var(--hd);line-height:1.6}
+.dq-qt{flex:1;min-width:0}
+.dq-a{margin-top:8px}
+.dq-a summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--teal);padding:4px 0;min-height:36px;display:inline-flex;align-items:center}
+.dq-ab{display:flex;align-items:flex-start;gap:8px;margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px solid var(--line);font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.dq-at{flex:1;min-width:0}
+
+/* 10. Literary structure diagrams, David genealogy, master timeline, temple diagrams, Hebrew glossary */
+.lit-struct,.genealogy,.master-tl,.temple-viz{margin:14px 0;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--glass)}
+.lit-h,.gen-h,.mtl-h,.tmp-h{font-weight:800;color:var(--hd);margin:0 0 10px;font-size:1.05em}
+.chiasm{display:grid;gap:6px}
+.chi-row{padding:8px 12px;border-radius:12px;background:var(--glass2);border-left:4px solid var(--c,var(--gold));margin-left:calc(var(--lv,0) * 14px);font-size:14.5px;line-height:1.55}
+.chi-row.center{background:color-mix(in srgb,var(--gold) 20%,var(--glass2));border-left-width:6px;font-weight:700}
+.chi-row b{color:var(--c,var(--gold));margin-right:6px}
+@media (max-width:480px){.chi-row{margin-left:calc(var(--lv,0) * 8px);font-size:13.8px;padding:7px 10px}}
+
+.cyc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.cyc-step{padding:10px;border-radius:14px;background:var(--glass2);border-top:3px solid var(--c,var(--orange));text-align:center}
+.cyc-step .ic{font-size:1.4rem;display:block;margin-bottom:3px}
+.cyc-step b{display:block;color:var(--c,var(--orange));font-size:14.5px}
+.cyc-step small{display:block;color:var(--ink2);font-size:13px;line-height:1.45;margin-top:3px}
+
+.four-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.four-box{padding:11px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);border-top:4px solid var(--c,var(--gold))}
+.four-box b{display:block;color:var(--c,var(--gold));font-size:14.5px;margin-bottom:3px}
+.four-box small{display:block;color:var(--ink2);font-size:13.5px;line-height:1.5}
+
+.gen-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.gen-node{padding:10px 11px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);border-left:4px solid var(--c,var(--gold))}
+.gen-node .gen-tag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--c,var(--gold));margin-bottom:2px}
+.gen-node b{display:block;font-size:15px;color:var(--hd)}
+.gen-node small{display:block;font-size:13px;color:var(--ink2);line-height:1.45;margin-top:3px}
+.gen-node.christ{background:color-mix(in srgb,var(--pink) 16%,var(--glass2));border-color:var(--pink)}
+
+.mtl-grid{display:grid;gap:8px}
+.mtl-row{display:grid;grid-template-columns:92px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);border-left:4px solid var(--c,var(--gold));align-items:start;font-size:14px}
+.mtl-yr{font-weight:900;color:var(--c,var(--gold));font-variant-numeric:tabular-nums}
+.mtl-col b{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+@media (max-width:720px){
+  .mtl-row{grid-template-columns:1fr;gap:5px;padding:10px}
+  .mtl-yr{font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:4px}
+}
+
+.tmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tmp-card{padding:12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line)}
+.tmp-card h4{margin:0 0 8px;color:var(--hd);font-size:1rem}
+.tmp-card svg{display:block;width:100%;height:auto;border-radius:10px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.tmp-card p{margin:8px 0 0;font-size:13.8px;line-height:1.55;color:var(--ink2)}

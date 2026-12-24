@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 from lib import *
+import viz_v6
 import lib, viz
 def body():
     o = []
     o.append('''<section class="hero reveal"><div class="kick">PART 1 · WHOLE-BIBLE VIEW</div><h1>📖 从整本圣经看旧约历史书</h1>
 <p class="lead">先跳出“故事集”的狭窄框架：十二卷历史书不是以色列的民族史，而是<b class="k">立约之神在历史中推进救赎</b>的记录——从<span class="pl">约旦河</span>到<span class="pl">巴比伦</span>，再回到<span class="pl">耶路撒冷</span>，一路指向那位真约书亚、真士师、真大卫、真圣殿：<b class="xr">耶稣基督</b>。</p>
 <div class="chips"><span class="chip">🔗 圣约神学</span><span class="chip">📈 圣经神学（救赎历史）</span><span class="chip">✝️ 基督中心</span><span class="chip">📜 三项联合信条</span></div></section>''')
-    o.append('<div class="legend"><b>🎨 标记图例：</b><span><b class="k">金底＝必记重点</b></span><span class="h">红波浪＝难点</span><span class="d">蓝＝年代</span><span class="pl">绿＝地名</span><span class="pn">橙＝人物</span><span class="vr">琥珀＝经文</span><span class="cv">青＝圣约</span><span class="xr">紫＝基督</span></div>')
     # 1 正典位置
     o.append(H2("canon", "📚", "一、历史书在正典中的位置", "var(--gold)"))
     o.append(H3("canon-list", "📜", "正典名单（比利时信条第四条）"))
@@ -102,4 +102,10 @@ def body():
     o.append(MEM('<p>十二卷书 = <b class="k">“进—乱—王—分—亡—回”</b>六个字：进（约书亚）· 乱（士师、路得）· 王（撒母耳）· 分（列王）· 亡（列王下、历代下）· 回（以斯拉、尼希米、以斯帖）。</p>'))
     o.append(H2('tfu-idx', '📜', '主题与三项联合信条索引', 'var(--gold)'))
     o.append(viz.theme_links())
+    o.append(H2("genealogy", "🌿", "六、大卫家谱：从亚伯拉罕到基督的圣约世系", "var(--pink)"))
+    o.append(H3("gen-flow", "🧬", "贯穿历史书的弥赛亚家谱"))
+    o.append(viz_v6.david_genealogy())
+    o.append(H2("hebrew", "🔤", "七、希伯来语核心术语表（12 个贯穿历史书的原词）", "var(--teal)"))
+    o.append(H3("heb-table", "📖", "原词 · 音译 · 神学含义 · 经文"))
+    o.append(viz_v6.hebrew_glossary())
     return "".join(o)

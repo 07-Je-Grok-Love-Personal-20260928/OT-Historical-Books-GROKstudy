@@ -98,7 +98,12 @@ def write_page(site, slug, refs, cap=CAP):
     need = {}; heads = set(); miss = []; omit = []; tot = 0
     for code, c1, v1, c2, v2 in refs:
         if v1 == 0:
-            for c in range(c1, c2+1): heads.add((code, c))
+            for c in range(c1, min(c2, c1 + 5) + 1): heads.add((code, c))
+            # Pack opening verses of c1 so chapter/range popovers show real RCUV scripture text
+            n_open = 5 if c1 == c2 else 3
+            max_v = vref.VC.get(code, {}).get(c1, 1)
+            for v in range(1, min(n_open, max_v) + 1):
+                need.setdefault(code, set()).add((c1, v))
             continue
         n = 0
         for c in range(c1, c2+1):

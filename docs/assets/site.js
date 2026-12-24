@@ -558,3 +558,25 @@ d.addEventListener('click',function(e){
     if(e.key==='Escape'){ d.querySelectorAll('.mmap-pop').forEach(function(p){p.hidden=true}); }
   });
 })();
+
+/* v6.0 dock auto-hide */
+(function(){
+  var de=document.documentElement, lastY=window.scrollY||0, ticking=false;
+  function upd(){
+    ticking=false;
+    var y=window.scrollY||0;
+    var nearTop=y<120;
+    var nearBot=(y+window.innerHeight)>(de.scrollHeight-100);
+    if(nearTop||nearBot||de.classList.contains('toc-open')){
+      de.classList.remove('dock-hide');
+    }else if(y>lastY+24){
+      de.classList.add('dock-hide');
+    }else if(y<lastY-18){
+      de.classList.remove('dock-hide');
+    }
+    lastY=y;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ticking=true; requestAnimationFrame(upd);}
+  }, {passive:true});
+})();

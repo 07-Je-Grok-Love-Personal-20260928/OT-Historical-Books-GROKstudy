@@ -2,7 +2,7 @@
 import json, re, os, html as H, math
 import bible
 CCI = os.environ.get("CCI_DIR", "/workspace/cci")
-VER = "20261129-v5"
+VER = "20261223-v6"
 _h = json.load(open(f"{CCI}/heidelberg.json")); _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json")); CREEDS = json.load(open(f"{CCI}/creeds.json"))
 HCQ = {q["q"]: dict(q, ld=ld["number"], url=ld.get("url")) for ld in _h["lordsdays"] for q in ld["questions"]}
 BCA = {a["number"]: a for a in _b["articles"]}
@@ -85,10 +85,25 @@ WHY = lambda b, t="❓ 为什么写": co("why", t, b)
 def grid(items, mn=260): return f'<div class="grid" style="--min:{mn}px">{"".join(items)}</div>'
 def card(t, b, ic="", c="var(--blue)", cls=""):
     return f'<div class="card top-c reveal {cls}" style="--c:{c}">{("<div class=ic>"+ic+"</div>") if ic else ""}<h4>{t}</h4>{b}</div>'
-def table(head, rows, cls=""):
+def _strip_tags(t): return re.sub(r"<[^>]+>", "", str(t)).strip()
+def table(head, rows, cls="", mob="card"):
     th = "".join(f"<th>{x}</th>" for x in head)
-    tr = "".join("<tr>" + "".join((f'<td class="{c[0]}">{c[1]}</td>' if isinstance(c, tuple) else f"<td>{c}</td>") for c in r) + "</tr>" for r in rows)
-    return f'<div class="tw reveal"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+    labs = [H.escape(_strip_tags(x)) for x in head]
+    trs = []
+    for r in rows:
+        tds = []
+        for j, c in enumerate(r):
+            lab = labs[j] if j < len(labs) else ""
+            if isinstance(c, tuple):
+                tds.append(f'<td class="{c[0]}" data-th="{lab}">{c[1]}</td>')
+            else:
+                tds.append(f'<td data-th="{lab}">{c}</td>')
+        trs.append("<tr>" + "".join(tds) + "</tr>")
+    mcls = ("mcard" if mob == "card" else "mscroll")
+    full_cls = (cls + " " + mcls).strip()
+    hint = '<div class="tw-hint" aria-hidden="true">← 左右滑动查看完整表格 →</div>' if mob == "scroll" else ""
+    wcls = "tw reveal has-scroll" if mob == "scroll" else "tw reveal"
+    return f'<div class="{wcls}">{hint}<table class="{full_cls}"><thead><tr>{th}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
 def flow(nodes):
     o = []
     for i, n in enumerate(nodes):
@@ -112,7 +127,8 @@ def quiz(qs, id="q"):
         o.append(f'<div class="qq"><p>{i+1}. {q}</p><div class="op">{b}</div><div class="ex">💡 {ex}</div></div>')
     return f'<div class="quiz reveal" id="{id}"><div class="tools"><span class="score">得分 0 / {len(qs)}</span><button class="ib" data-a="reset">↺ 重做</button></div>{"".join(o)}</div>'
 def flips(items):
-    return grid([f'<div class="flip reveal" style="--c:{c}"><div class="fi"><div class="ff"><div class="big">{e}</div><b>{t}</b><small>点击翻面</small></div><div class="fb">{b}</div></div></div>' for e, t, b, c in items], 250)
+    cards = "".join(f'<div class="flip reveal" style="--c:{c}"><div class="fi"><div class="ff"><div class="big">{e}</div><b>{t}</b><small>点击翻面</small></div><div class="fb">{b}</div></div></div>' for e, t, b, c in items)
+    return f'<div class="grid flips-grid" style="--min:250px">{cards}</div>'
 PALC = ["#f2c14e", "#5aa9ff", "#3ccf8e", "#a98bff", "#ff6b5b", "#2ed3c6", "#ff9f43", "#ff7eb6"]
 def mind(center, branches, W=1200, Hh=720):
     """径向思维导图（SVG）。branches: [(title, [leaf,...]), ...]"""
@@ -133,7 +149,13 @@ def mind(center, branches, W=1200, Hh=720):
         o.append(f'<g class="mb"><rect x="{bx - w/2:.0f}" y="{by - 20:.0f}" width="{w}" height="40" rx="20" fill="{c}" fill-opacity=".22" stroke="{c}"/><text x="{bx:.0f}" y="{by + 6:.0f}" text-anchor="middle" font-weight="800" font-size="16">{H.escape(bt)}</text></g></g>')
     w = max(200, 22 * len(center) + 40)
     o.append(f'<g class="mc"><rect x="{cx - w/2:.0f}" y="{cy - 30:.0f}" width="{w}" height="60" rx="30" fill="#f2c14e"/><text x="{cx:.0f}" y="{cy + 7:.0f}" text-anchor="middle" font-size="21">{H.escape(center)}</text></g></svg>')
-    return f'<div class="mind reveal">{"".join(o)}</div>'
+    mob = [f'<div class="mind-mob-c">{H.escape(center)}</div><div class="mind-mob-g">']
+    for i, (bt, leaves) in enumerate(branches):
+        c = PALC[i % len(PALC)]
+        lis = "".join(f'<li>{H.escape(lf)}</li>' for lf in leaves)
+        mob.append(f'<div class="mind-mob-b" style="--c:{c}"><b>{H.escape(bt)}</b><ul>{lis}</ul></div>')
+    mob.append('</div>')
+    return f'<div class="mind reveal"><div class="mind-svg">{"".join(o)}</div><div class="mind-mob">{"".join(mob)}</div></div>'
 def era(rows, y0=-1500, y1=-400, W=1200, title=""):
     """时间跨度条形图（主前年代，负数）。rows: [(label, start, end, color, note)]"""
     rh = 34; top = 30; Hh = top + rh * len(rows) + 40
@@ -154,53 +176,75 @@ def era(rows, y0=-1500, y1=-400, W=1200, title=""):
         o.append(f'<text x="{tx:.0f}" y="{y+21}" font-size="13" text-anchor="{anc}"{fill}>{H.escape(note)}</text>')
     o.append("</svg>")
     return f'<div class="era reveal"><div class="in">{"".join(o)}</div></div>'
+def discuss(items, title="小组讨论与思考题"):
+    """items: [(question, guidance_html), ...] — renders Q/A badges with collapsible answer guidance."""
+    rows = []
+    for i, (q, ans) in enumerate(items, 1):
+        rows.append(
+            f'<div class="dq-item reveal">'
+            f'<div class="dq-q"><span class="qa-b q">Q</span><span class="dq-qt"><b>{i}.</b> {q}</span></div>'
+            f'<details class="dq-a"><summary>展开解答指引</summary>'
+            f'<div class="dq-ab"><span class="qa-b a">A</span><div class="dq-at">{ans}</div></div>'
+            f'</details></div>'
+        )
+    return f'<div class="discuss" aria-label="{H.escape(title)}">{"".join(rows)}</div>'
+
 def book(d):
     p = d["id"]; c = d.get("color", "var(--gold)"); o = []
-    o.append(H2(p, d["icon"], d["name"], c))
+    single = bool(d.get("single"))
+    S1 = (lambda id, ic, t: H2(id, ic, t, c)) if single else H3
+    S2 = H3 if single else H4
+    if not single:
+        o.append(H2(p, d["icon"], d["name"], c))
     o.append(f'<p class="lead" style="font-size:1.08em">{d["lead"]}</p>')
     import iconmap as _imap
     _mm = _imap.for_book(p)
     if _mm: o.append(_mm)
-    o.append(H3(p + "-intro", "👁️", "导读与速览"))
-    o.append(H4(p + "-glance", "📌", "一眼速览：基本资料"))
+    o.append(S1(p + "-intro", "👁️", "导读与速览"))
+    o.append(S2(p + "-glance", "📌", "一眼速览：基本资料"))
     o.append(grid([f'<div class="card reveal" style="--c:{c}"><h4>📌 基本资料</h4>{kv(d["glance"])}</div>'], 320))
-    o.append(H4(p + "-keys", "🔑", "钥字 · 钥节"))
+    o.append(S2(p + "-keys", "🔑", "钥字 · 钥节"))
     o.append(f'<div class="card reveal" style="--c:{c}"><h4>🔑 钥字 · 钥节</h4><p>{d["keys"]}</p>{"".join(V(v) for v in d["kv"])}</div>')
-    o.append(H4(p + "-mnem", "🧠", "记忆钩"))
+    o.append(S2(p + "-mnem", "🧠", "记忆钩"))
     o.append(mnem(*d["mnem"]))
-    o.append(H3(p + "-text", "🧭", "文本与故事"))
-    o.append(H4(p + "-why", "❓", "为什么写：前因与目的"))
+    o.append(S1(p + "-text", "🧭", "文本与故事"))
+    o.append(S2(p + "-why", "❓", "为什么写：前因与目的"))
     o.append(WHY(d["why"], "❓ 写作处境与目的"))
-    o.append(H4(p + "-what", "🗂️", "结构大纲"))
+    o.append(S2(p + "-what", "🗂️", "结构大纲"))
     o.append(flow(d["outline"]))
+    if d.get("struct"): o.append(d["struct"])
     o.append(viz.chap_strip(p, d.get("name","")))
-    o.append(H4(p + "-story", "📖", "故事线"))
+    o.append(S2(p + "-story", "📖", "故事线"))
     o.append(story(d["story"], c))
-    o.append(H4(p + "-time", "⏳", "时间线"))
+    o.append(S2(p + "-time", "⏳", "时间线"))
     o.append(tl(d["timeline"], cols=True))
-    o.append(H3(p + "-world", "🗺️", "地理与历史"))
+    o.append(S1(p + "-world", "🗺️", "地理与历史"))
     if d.get("maps"):
-        o.append(H4(p + "-map", "🗺️", "地理位置（地图）"))
+        o.append(S2(p + "-map", "🗺️", "地理位置（地图）"))
         o.append(d.get("mapintro", ""))
         for m in d["maps"]: o.append(MAP(m))
-    o.append(H4(p + "-bg", "🏺", "真实历史背景与文化区域特征"))
+    o.append(S2(p + "-bg", "🏺", "真实历史背景与文化区域特征"))
     o.append(grid(d["bg"], 280))
     if d.get("extra"): o.append(d["extra"])
-    o.append(H3(p + "-theo", "🔗", "神学解读"))
-    o.append(H4(p + "-cov", "🔗", "圣经神学 · 圣约神学"))
+    if d.get("extra_viz"): o.append(d["extra_viz"])
+    o.append(S1(p + "-theo", "🔗", "神学解读"))
+    o.append(S2(p + "-cov", "🔗", "圣经神学 · 圣约神学"))
     o.append(d["cov"])
-    o.append(H4(p + "-xp", "✝️", "指向基督"))
+    o.append(S2(p + "-xp", "✝️", "指向基督"))
     o.append(d["christ"])
-    o.append(H4(p + "-hard", "⚠️", "难点剖析"))
+    o.append(S2(p + "-hard", "⚠️", "难点剖析"))
     o.append("".join(HARD(b, "⚠️ 难点：" + t) for t, b in d["hard"]))
-    o.append(H4(p + "-conf", "📜", "信条对照（三项联合信条 · 逐字）"))
+    o.append(S2(p + "-conf", "📜", "信条对照（三项联合信条 · 逐字）"))
     o.append(d["conf"])
-    o.append(H4(p + "-angles", "🔭", "多角度解读"))
+    o.append(S2(p + "-angles", "🔭", "多角度解读"))
     o.append(grid([card(t, f"<p>{b}</p>", ic, PALC[i % 8]) for i, (ic, t, b) in enumerate(d["angles"])], 250))
-    o.append(H3(p + "-live", "🌱", "应用与记诵"))
-    o.append(H4(p + "-apply", "🌱", "如何应用"))
+    o.append(S1(p + "-live", "🌱", "应用与记诵"))
+    o.append(S2(p + "-apply", "🌱", "如何应用"))
     o.append(APP("<ol>" + "".join(f"<li>{a}</li>" for a in d["apply"]) + "</ol>", "🌱 今日应用（先信神所作，再行神所命）"))
-    o.append(H4(p + "-quiz", "✅", "小测验"))
+    if d.get("discuss"):
+        o.append(S2(p + "-discuss", "💬", "讨论题与解答指引"))
+        o.append(discuss(d["discuss"]))
+    o.append(S2(p + "-quiz", "✅", "小测验"))
     o.append(quiz(d["quiz"], p + "-q"))
     BK = {"jos":"JOS","jdg":"JDG","rut":"RUT","sam":"1SA","kgs":"1KI","chr":"1CH","ezr":"EZR","neh":"NEH","est":"EST"}
     bk = BK.get(p)
