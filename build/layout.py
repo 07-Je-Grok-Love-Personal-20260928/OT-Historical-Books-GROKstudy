@@ -124,10 +124,11 @@ def page(slug, title, body, desc="", extra_notes=None):
 <title>{H.escape(title)} · {TITLE}</title><meta name="description" content="{H.escape(desc or title)}"><meta name="theme-color" content="#0b1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📜%3C/text%3E%3C/svg%3E">
 <script>(function(h){{h.classList.add('js');try{{var t=localStorage.getItem('otb.theme');if(t==='paper')t='dawn';if(t)h.setAttribute('data-theme',t);if(localStorage.getItem('otb.toc')==='off')h.classList.add('toc-off');var w=+localStorage.getItem('otb.tocw');if(w>=200&&w<=720)h.style.setProperty('--tocw',w+'px')}}catch(e){{}}}})(document.documentElement)</script>
-<link rel="stylesheet" href="assets/site.css?v={VER}b"></head><body>
+<link rel="stylesheet" href="assets/site.css?v={VER}"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon.svg"></head><body>
 <div class="clouds" aria-hidden="true"><i style="--c:rgba(90,169,255,.55);--s:420px;--x:-8%;--y:-6%;--t:32s"></i><i style="--c:rgba(242,193,78,.4);--s:360px;--x:72%;--y:8%;--t:26s"></i><i style="--c:rgba(169,139,255,.45);--s:480px;--x:40%;--y:70%;--t:38s"></i></div>
 <div class="prog" aria-hidden="true"></div>
-<header class="top"><button class="ib" id="tocBtn" aria-label="显示/隐藏目录" type="button">☰ <small>目录</small></button><a class="brand" href="index.html">📜 <span>{TITLE}</span></a><nav class="nav" aria-label="页面">{nav}</nav>
+<header class="top"><button class="ib" id="tocBtn" aria-label="显示/隐藏目录" type="button">☰ <small>目录</small></button><a class="brand" href="index.html">📜 <span>{TITLE}</span></a><div class="navwrap"><nav class="nav" aria-label="页面">{nav}</nav></div>
+<button class="ib top-search" id="searchBtn" type="button" aria-label="全站搜索" title="全站搜索（/ 或 Ctrl+K）" aria-haspopup="dialog">🔎<small class="ts-k">搜索</small></button>
 <div class="legpop"><button class="ib" id="legBtn" aria-expanded="false" aria-label="笔记标记图例" type="button">🖍 <span class="lab">标记</span></button>
 <div class="panel" role="note"><strong>笔记标记图例</strong>
 <div class="legend" style="margin:8px 0 0;padding:0;border:0;background:none">
@@ -148,13 +149,13 @@ def page(slug, title, body, desc="", extra_notes=None):
 <div class="toc-scroll">
 <div class="toc-head"><h5>本页目录 · {H.escape(title)}</h5>
 <input id="tocQ" type="search" placeholder="🔍 筛选目录…" aria-label="筛选目录">
-<div class="tools"><button class="ib" type="button" id="tocAll">⇅ 全部展开/收起</button></div></div>
+<div class="tools"><button class="ib" type="button" id="tocAll">⇅ 全部展开/收起</button><button class="ib" type="button" data-print title="打印本页或存为 PDF">🖨 打印 / PDF</button></div></div>
 <ol class="toc-l1" id="tocRoot">{tc}</ol>
 </div>
 <div class="toc-resizer" id="tocResize" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0"></div>
 </aside><div class="scrim" id="tocScrim"></div>
 <main id="main">{body}{pager}</main></div>
-<footer>📜 {TITLE} · 版本 {VER} · GROKstudy｜信条引文取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>｜经文为和合本修订版（2010）。<a href="#src-notes">本页来源与说明</a> · <a href="sources.html">来源总页</a></footer>
+<footer>📜 {TITLE} · 版本 {VER} · GROKstudy｜信条引文取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>｜经文为和合本修订版（2010）。<a href="#src-notes">本页来源与说明</a> · <a href="sources.html">来源总页</a> · <button type="button" class="flink" data-print>🖨 打印 / PDF</button><span class="offline-note" id="offlineNote" hidden> · 📴 当前离线，已缓存的页面仍可阅读</span></footer>
 <nav class="dock" aria-label="快捷导航与主题">
 <a class="dock-i" href="index.html" title="首页" aria-label="首页">🏠</a>
 <a class="dock-i" href="{prev_h}" title="上一页" aria-label="上一页">◀</a>
@@ -164,4 +165,4 @@ def page(slug, title, body, desc="", extra_notes=None):
 {ths}
 </nav>
 <script src="assets/verse.js?v={VER}" defer></script>
-<script src="assets/site.js?v={VER}b" defer></script></body></html>"""
+<script src="assets/site.js?v={VER}" defer></script></body></html>"""

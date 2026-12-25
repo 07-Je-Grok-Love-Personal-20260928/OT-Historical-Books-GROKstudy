@@ -610,3 +610,241 @@ d.addEventListener('click',function(e){
     if(!ticking){ticking=true; requestAnimationFrame(upd);}
   }, {passive:true});
 })();
+
+/* ===== v7: print hydration, full-site search, offline cache, mobile top-nav centering ===== */
+(function(){
+var d=document, h=d.documentElement;
+/* --- print: hydrate every lazy <template> section before printing --- */
+function hydrateForPrint(){
+  try{ if(window.hydrateAll) window.hydrateAll(); }catch(e){}
+  d.querySelectorAll('details').forEach(function(x){ if(!x.dataset.wasOpen){ x.dataset.wasOpen = x.open ? '1':'0'; } });
+  d.querySelectorAll('.reveal').forEach(function(x){ x.classList.add('in'); });
+  d.querySelectorAll('.mmap').forEach(function(m){
+    m.querySelectorAll('template.mmap-pane-src').forEach(function(src){
+      var key=src.getAttribute('data-pane');
+      if(m.querySelector('.mmap-pane[data-pane="'+key+'"]')) return;
+      var div=d.createElement('div'); div.className='mmap-pane'; div.setAttribute('data-pane',key); div.setAttribute('role','tabpanel');
+      var tab=m.querySelector('.mmap-tab[data-pane="'+key+'"]');
+      if(!(tab && tab.classList.contains('on'))) div.setAttribute('hidden','');
+      div.appendChild(src.content.cloneNode(true)); src.parentNode.insertBefore(div, src); src.remove();
+    });
+  });
+}
+window.addEventListener('beforeprint', hydrateForPrint);
+try{
+  var mq=window.matchMedia('print');
+  var onmq=function(e){ if(e.matches) hydrateForPrint(); };
+  if(mq.addEventListener) mq.addEventListener('change', onmq); else if(mq.addListener) mq.addListener(onmq);
+}catch(e){}
+d.addEventListener('click', function(e){
+  var b=e.target.closest && e.target.closest('[data-print]'); if(!b) return;
+  e.preventDefault(); hydrateForPrint();
+  var tocOpen=h.classList.contains('toc-open');
+  setTimeout(function(){ window.print(); }, 60);
+});
+
+/* --- mobile top nav: center active item + edge fade hints --- */
+(function(){
+  var wrap=d.querySelector('.navwrap'), nav=d.querySelector('.nav');
+  if(!wrap||!nav) return;
+  function fades(){
+    var max=nav.scrollWidth-nav.clientWidth;
+    wrap.classList.toggle('can-l', nav.scrollLeft>4);
+    wrap.classList.toggle('can-r', max>4 && nav.scrollLeft<max-4);
+  }
+  function center(smooth){
+    var on=nav.querySelector('a.on');
+    if(on && nav.scrollWidth>nav.clientWidth+2){
+      var left=on.offsetLeft - (nav.clientWidth-on.offsetWidth)/2;
+      left=Math.max(0, Math.min(left, nav.scrollWidth-nav.clientWidth));
+      try{ nav.scrollTo({left:left, behavior:smooth?'smooth':'auto'}); }catch(e){ nav.scrollLeft=left; }
+    }
+    fades();
+  }
+  nav.addEventListener('scroll', function(){ requestAnimationFrame(fades); }, {passive:true});
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(function(){ center(false); }, 120); });
+  if(window.ResizeObserver){ try{ new ResizeObserver(function(){ fades(); }).observe(nav); }catch(e){} }
+  center(false);
+  window.addEventListener('load', function(){ center(false); });
+  if(d.fonts && d.fonts.ready) d.fonts.ready.then(function(){ center(false); });
+})();
+
+/* --- offline indicator (quiet, footer only) --- */
+(function(){
+  var n=d.getElementById('offlineNote'); if(!n) return;
+  function upd(){ n.hidden = navigator.onLine !== false; }
+  window.addEventListener('online', upd); window.addEventListener('offline', upd); upd();
+})();
+
+/* --- service worker (relative path: works at root and under a sub-path) --- */
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(function(){});
+  });
+}
+})();
+
+/* ===== v7: full-site search ===== */
+(function(){
+var d=document, h=d.documentElement;
+var modal=null, input=null, list=null, status=null, idx=null, loading=null, active=-1, results=[], lastFocus=null, timer=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fold(s){
+  s=String(s||'').toLowerCase();
+  try{ s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,''); }catch(e){}
+  return s.replace(/[\u05b0-\u05c7]/g,'');
+}
+function load(){
+  if(idx) return Promise.resolve(idx);
+  if(!loading) loading=fetch('assets/data/search-index.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    idx=(j.items||[]).map(function(it){
+      it._h=fold(it.h); it._t=fold(it.t); it._r=fold(it.r); it._p=fold(it.pt); it._k=fold(it.k||'');
+      return it;
+    });
+    return idx;
+  }).catch(function(){ loading=null; return null; });
+  return loading;
+}
+function ensure(){
+  if(modal) return modal;
+  modal=d.createElement('div'); modal.className='smodal'; modal.id='searchModal'; modal.hidden=true;
+  modal.innerHTML='<div class="smodal-scrim" data-sclose></div><div class="smodal-box" role="dialog" aria-modal="true" aria-label="全站搜索">'
+   +'<div class="smodal-head"><span class="smodal-ic" aria-hidden="true">🔎</span><input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索全站：关键词、书卷、经文、希伯来词…" aria-label="搜索关键词" aria-controls="searchResults">'
+   +'<button type="button" class="smodal-x" data-sclose aria-label="关闭搜索">✕</button></div>'
+   +'<div class="smodal-status" id="searchStatus" aria-live="polite">输入关键词即可搜索 17 个页面 · 多个词用空格分开 · Esc 关闭</div>'
+   +'<ol class="smodal-list" id="searchResults" role="listbox"></ol></div>';
+  d.body.appendChild(modal);
+  input=modal.querySelector('#searchInput'); list=modal.querySelector('#searchResults'); status=modal.querySelector('#searchStatus');
+  modal.addEventListener('click', function(e){ if(e.target.closest('[data-sclose]')) close(); });
+  input.addEventListener('input', function(){ clearTimeout(timer); timer=setTimeout(run, 120); });
+  input.addEventListener('keydown', function(e){
+    if(e.key==='ArrowDown'){ e.preventDefault(); move(1); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); move(-1); }
+    else if(e.key==='Enter'){ var a=list.querySelectorAll('a.sres')[Math.max(0,active)]; if(a){ e.preventDefault(); a.click(); } }
+  });
+  list.addEventListener('click', function(e){
+    var a=e.target.closest('a.sres'); if(!a) return;
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return;
+    var href=a.getAttribute('href'); var hash=href.indexOf('#')>=0 ? href.slice(href.indexOf('#')+1) : '';
+    var page=href.split('#')[0];
+    var here=location.pathname.split('/').pop() || 'index.html';
+    if(!page || page===here){
+      e.preventDefault(); close();
+      if(hash){ var t=d.getElementById(decodeURIComponent(hash)); if(t){ history.pushState(null,'','#'+hash); jump(t); } }
+    } else {
+      close();
+    }
+  });
+  return modal;
+}
+function jump(t){
+  if(window.hydrateThrough){ var sec=t.closest && t.closest('.blk.is-lazy'); window.hydrateThrough(sec||t); t=d.getElementById(t.id)||t; }
+  var top=(parseInt(getComputedStyle(h).getPropertyValue('--top'))||58)+12;
+  var y=t.getBoundingClientRect().top + (h.scrollTop||window.scrollY) - top;
+  window.scrollTo({top:y, behavior:'smooth'});
+  setTimeout(function(){ var t2=t; var df=t2.getBoundingClientRect().top-top; if(Math.abs(df)>6) window.scrollTo({top:t2.getBoundingClientRect().top + (h.scrollTop||window.scrollY) - top, behavior:'instant'}); t2.classList.add('search-hit'); setTimeout(function(){ t2.classList.remove('search-hit'); }, 2200); }, 900);
+}
+function open(){
+  ensure(); lastFocus=d.activeElement;
+  modal.hidden=false; h.classList.add('search-open');
+  load().then(function(){ if(input.value.trim()) run(); });
+  setTimeout(function(){ input.focus(); input.select(); }, 30);
+}
+function close(){
+  if(!modal || modal.hidden) return;
+  modal.hidden=true; h.classList.remove('search-open');
+  if(lastFocus && lastFocus.focus) try{ lastFocus.focus({preventScroll:true}); }catch(e){}
+}
+function terms(q){
+  return fold(q).split(/\s+/).filter(Boolean);
+}
+function count(hay, t){ var n=0, i=0; while((i=hay.indexOf(t,i))>=0){ n++; i+=t.length; if(n>6) break; } return n; }
+function search(q){
+  var ts=terms(q); if(!ts.length || !idx) return [];
+  var out=[];
+  idx.forEach(function(it){
+    var score=0, ok=true;
+    ts.forEach(function(t){
+      var s=0;
+      if(it._h.indexOf(t)>=0) s+=12 + (it._h===t?6:0);
+      if(it._p.indexOf(t)>=0) s+=5;
+      if(it._r.indexOf(t)>=0) s+=6;
+      if(it._k.indexOf(t)>=0) s+=4;
+      var c=count(it._t,t); if(c) s+=Math.min(c,4)*2;
+      if(!s) ok=false;
+      score+=s;
+    });
+    if(ok) out.push({it:it, s:score});
+  });
+  out.sort(function(a,b){ return b.s-a.s; });
+  return out.slice(0,40);
+}
+/* highlight on original text by mapping folded positions approximately: highlight case-insensitive raw matches and folded latin */
+function mark(text, ts){
+  var src=String(text||'');
+  if(!ts.length) return esc(src);
+  var ranges=[];
+  ts.forEach(function(t){
+    if(!t) return;
+    /* direct case-insensitive */
+    var low=src.toLowerCase(), i=0;
+    while((i=low.indexOf(t,i))>=0){ ranges.push([i,i+t.length]); i+=t.length; }
+    /* diacritic-insensitive for latin terms */
+    if(/[a-z]/.test(t)){
+      for(var j=0;j<src.length;j++){
+        var seg=src.substr(j, t.length+3);
+        for(var L=t.length; L<=t.length+3 && j+L<=src.length; L++){
+          if(fold(src.substr(j,L))===t){ ranges.push([j,j+L]); break; }
+        }
+      }
+    }
+  });
+  if(!ranges.length) return esc(src);
+  ranges.sort(function(a,b){return a[0]-b[0]});
+  var merged=[]; ranges.forEach(function(r){ var m=merged[merged.length-1]; if(m && r[0]<=m[1]) m[1]=Math.max(m[1],r[1]); else merged.push([r[0],r[1]]); });
+  var o='', p=0;
+  merged.forEach(function(r){ o+=esc(src.slice(p,r[0]))+'<mark>'+esc(src.slice(r[0],r[1]))+'</mark>'; p=r[1]; });
+  return o+esc(src.slice(p));
+}
+function snippet(it, ts){
+  var t=it.t||'';
+  var ft=fold(t), pos=-1;
+  ts.forEach(function(x){ var i=ft.indexOf(x); if(i>=0 && (pos<0 || i<pos)) pos=i; });
+  if(pos>60){ t='…'+t.slice(Math.max(0,pos-40)); }
+  return t.slice(0,180);
+}
+function run(){
+  var q=input.value.trim();
+  active=-1;
+  if(!q){ list.innerHTML=''; status.textContent='输入关键词即可搜索 17 个页面 · 多个词用空格分开 · Esc 关闭'; return; }
+  if(!idx){ status.textContent='正在载入搜索索引…'; load().then(function(x){ if(x) run(); else status.textContent='搜索索引暂时无法载入（可能离线且尚未缓存）。'; }); return; }
+  results=search(q);
+  var ts=terms(q);
+  if(!results.length){ list.innerHTML=''; status.textContent='没有找到「'+q+'」。试试更短的词、书卷名或经文出处。'; return; }
+  status.textContent='找到 '+results.length+(results.length>=40?'+':'')+' 条结果';
+  list.innerHTML=results.map(function(r,i){
+    var it=r.it;
+    var href=it.p+'.html'+(it.id?'#'+encodeURIComponent(it.id):'');
+    var refs=it.r ? '<span class="sres-refs">'+mark(it.r.split(' ').slice(0,6).join(' · '), ts)+'</span>' : '';
+    return '<li role="option"><a class="sres" href="'+href+'"><span class="sres-page">'+esc(it.pt)+'</span><span class="sres-h">'+mark(it.h, ts)+'</span><span class="sres-t">'+mark(snippet(it, ts), ts)+'</span>'+refs+'</a></li>';
+  }).join('');
+}
+function move(dir){
+  var as=list.querySelectorAll('a.sres'); if(!as.length) return;
+  active=(active+dir+as.length)%as.length;
+  as.forEach(function(a,i){ a.classList.toggle('active', i===active); a.parentNode.setAttribute('aria-selected', i===active?'true':'false'); });
+  as[active].scrollIntoView({block:'nearest'});
+}
+d.addEventListener('click', function(e){
+  var b=e.target.closest && e.target.closest('#searchBtn, [data-search]');
+  if(b){ e.preventDefault(); open(); }
+});
+d.addEventListener('keydown', function(e){
+  var tag=(e.target && e.target.tagName)||'';
+  var typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable);
+  if((e.key==='k' || e.key==='K') && (e.ctrlKey || e.metaKey)){ e.preventDefault(); if(modal && !modal.hidden) close(); else open(); return; }
+  if(e.key==='/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); open(); return; }
+  if(e.key==='Escape' && modal && !modal.hidden){ e.preventDefault(); close(); }
+});
+window.otbSearch={open:open, close:close};
+})();

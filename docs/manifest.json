@@ -1,0 +1,14 @@
+{
+  "name": "旧约历史书 · 欧陆改革宗深读",
+  "short_name": "旧约历史书",
+  "description": "旧约历史书（约书亚记—以斯帖记）欧陆改革宗深读学习网站",
+  "lang": "zh-Hans",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,20 +1,22 @@
-# 📜 旧约历史书深读 · OT-Historical-Books-20261223-v6-GROKstudy
+# 📜 旧约历史书深读 · OT-Historical-Books-20261224-v7-GROKstudy
 
 > **主题**：旧约历史书（约书亚记 → 以斯帖记）· 欧陆改革宗正统视角 · 圣经神学 × 圣约神学
-> **版本**：v6.0（20261223-v6） · **GROKstudy**
-> **标记时间**：2026-12-23 19:50:00（America/Los_Angeles，UTC-8）
+> **版本**：v7.0（20261224-v7） · **GROKstudy**
+> **标记时间**：2026-12-24（America/Los_Angeles，UTC-8；以 Git tag / Release 时间为准）
 
-## 🔗 在线访问（v6.0）
+## 🔗 在线访问（v7.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/OT-Historical-Books-GROKstudy/ |
-| Surge | https://ot-historical-books-20261223-v6-grokstudy.surge.sh |
-| Netlify | https://ot-historical-books-20261223-v6-grokstudy.netlify.app |
+| Surge | https://ot-historical-books-20261224-v7-grokstudy.surge.sh |
+| Netlify | https://ot-historical-books-20261224-v7-grokstudy.netlify.app |
 | 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy |
-| Release v6.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v6.0-20261223 |
+| Release v7.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v7.0-20261224 |
 
 先前版本仍可访问（未覆盖）：
+
+- v6.0：[Surge](https://ot-historical-books-20261223-v6-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261223-v6-grokstudy.netlify.app) · [Release v6.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v6.0-20261223)
 
 - v5.0：[Surge](https://ot-historical-books-20261129-v5-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261129-v5-grokstudy.netlify.app) · [Release v5.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v5.0-20261129)
 - v4.1：[Surge](https://ot-historical-books-20261129-v4-1-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261129-v4-1-grokstudy.netlify.app) · [Release v4.1](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v4.1-20261129)
@@ -33,14 +35,14 @@
 | 📖 整本圣经 | 圣经神学与圣约神学、圣约主线图、预表指向基督 |
 | ⏳ 史地总览 | 定年方法、总年表、时间轴（轻量，无实时地图） |
 | ⛰️ 地理 | 五带动画与剖面、五带地图、陆桥与两条大道、犹大心脏、气候与巴力 |
-| 🌍 帝国列国 | 被掳归回短片、帝国地图、七大势力、宗主更迭 |
+| 🌍 帝国列国 | 被掳归回短片、帝国地图、七大势力、宗主更迭、列王对应（帝国君王 × 南北列王）、被掳时期的生活 |
 | 🎭 文化考古 | 文化圈地图、宗主条约六段、当时日常生活、十三件外证 |
 | ⚔️ 约书亚记 | 关键章节图、征服四幕短片、征服与分地地图 |
 | 🌾 士师 · 路得 | 循环图、士师总表、地图 |
 | 👑 撒母耳记 | 约柜旅程、扫罗与大卫、犹大心脏放大图 |
 | 🏛️ 列王纪 | 王与先知同步表、南北君王总表、分裂王国地图 |
 | 📜 历代志 | 与撒母耳记—列王纪对照、圣殿与大卫王朝 |
-| 🧱 拉 · 尼 · 斯 | 被掳归回短片、波斯帝国地图 |
+| 🧱 拉 · 尼 · 斯 | 被掳归回短片、波斯帝国地图、两约之间的四百年 |
 | 📚 信条对照 | 十一主题 × 三项联合信条（逐字） |
 | ✨ 三大信经 | 使徒、尼西亚、亚他那修信经全文背诵版 |
 | ⚖️ 信经对比 | 十二维度、韦恩图、异端、为何需要三份信经 |
@@ -50,6 +52,8 @@
 **目录**：每页三级目录（1 / 1.1 / 1.1.1），每一级可折叠，状态记在 localStorage；打开后可用右侧手柄左右拖动加宽或收窄。滚动时，当前所在一级的细目移到目录顶部并展开，其余一级收至标题。手机上目录是可加宽的抽屉。
 
 **经文弹出**：正文中的圣经出处均为可点击芯片，弹出**中文和合本修订版（RCUV，2010）**经文；再点、点外部或 Esc 关闭。经文预打包为各页本地 JSON，可离线使用。来源与转换说明集中在每页底部可折叠「来源与说明」。
+
+**v7 新功能**：顶部 🔎 全站搜索（`/` 或 Ctrl/Cmd+K 打开，Esc 关闭；支持中文、书卷、经文出处与希伯来转写词）；目录面板与页脚的「🖨 打印 / PDF」（打印前自动展开延迟加载章节，白底高对比，地图打印离线概念图）；Service Worker 离线缓存与应用清单（相对路径，兼容 GitHub Pages 子路径与 Surge / Netlify 根路径）；手机顶部导航自动把当前页标签滚到可见位置，并在左右边缘显示可滑动的渐隐提示。
 
 **主题与导航**：右下角单行图标栏提供首页、上/下一页、回到顶部，以及夜色、暗幕、日光、羊皮、深海五套主题。
 
@@ -128,6 +132,12 @@ python3 ../tools/perf_v4.py http://127.0.0.1:8770 http://127.0.0.1:8772
 | v1.0 | 2026-10-23 | 首次发布。tag `v1.0-20261023` |
 
 ## 📝 版本记录
+
+### v7.0（20261224-v7）
+- **内容广度与深度（低优先级）**：帝国列国页新增「列王对应：帝国君王 × 以色列／犹大列王」——14 行对照表（亚述、新巴比伦、波斯关键君王 × 北国以色列、南国犹大列王、同期先知、关键交锋年份、圣约历史意义、经文出处）与三条阅读线索；新增「被掳时期的生活：巴比伦七十年」——迦巴鲁河边与阿勒雅胡杜／尼普尔泥板、耶利米书 29 章求城平安的伦理、圣殿被毁后的聚集与读经传统、以西结与但以理的见证、安息日与洁净的身份维系、圣约神学中管教里的恩典保守与归回预备。归回页在三书之后、页底「来源与说明」之前新增「两约之间：从玛拉基到基督的四百年」，含紧凑时间轴、对照表、七十士译本／会堂／各党派背景，以加 4:4 收束。来源页补列 Canadian Reformed Theological Seminary、Westminster Theological Seminary 与改革宗神學院 CRTS（crts.edu）。
+- **显示与功能体验（低优先级）**：打印样式与打印入口；全站搜索（构建时生成 `docs/assets/data/search-index.json`，结果高亮，跳转时自动展开延迟加载章节）；离线缓存 Service Worker + manifest；手机顶部导航当前页自动居中与边缘渐隐提示。
+- **同步**：帝国列国记忆地图新增「列王对应」「被掳生活」两格，以斯帖记忆地图新增「两约之间」一格；两页三级目录同步。
+- 保留 v6 的全部约束：信条信经引文逐字核对、经文弹出 RCUV 2010、页底来源说明、Q / A 徽记、手机底部工具栏防遮挡。
 
 ### v6.0（20261223-v6）
 - **内容深度（高/中）**：修正路得记 1:16 引文（「你的百姓就是我的百姓；你的上帝就是我的上帝」）并核对全站引文与「神/上帝」译名说明；扩充史地总览 12 卷总表（卷/年代/地点/宗主/关键圣约/指向基督）并交叉链接至各卷；新增大卫家谱图（亚伯拉罕→波阿斯/路得→大卫→所罗巴伯→基督）、四卷文学结构图（约书亚四段、士师向下螺旋、路得交错对称、以斯帖大逆转）、希伯来语 12 词核心术语表、每卷 4 道小组讨论题与 Q/A 解答指引；修正速记页「30 天」与「五周表」不一致。

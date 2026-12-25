@@ -1,7 +1,7 @@
 {
- "version": "20261223-v6",
+ "version": "20261224-v7",
  "source": "bible.fhl.net API version=rcuv (和合本修订版 2010), cached in /workspace/rcuv_raw; T2S applied",
- "total_wrapped": 1177,
+ "total_wrapped": 1292,
  "pages": [
   {
    "slug": "index",
@@ -49,13 +49,13 @@
   },
   {
    "slug": "history-world",
-   "needed": 12,
-   "embedded": 12,
+   "needed": 266,
+   "embedded": 266,
    "missing": [],
    "omitted_in_rcuv": [],
-   "books": 4,
-   "bytes": 1805,
-   "wrapped": 4,
+   "books": 21,
+   "bytes": 43435,
+   "wrapped": 96,
    "unparsed": []
   },
   {
@@ -126,13 +126,13 @@
   },
   {
    "slug": "return",
-   "needed": 371,
-   "embedded": 371,
+   "needed": 400,
+   "embedded": 400,
    "missing": [],
    "omitted_in_rcuv": [],
-   "books": 29,
-   "bytes": 56911,
-   "wrapped": 246,
+   "books": 35,
+   "bytes": 61238,
+   "wrapped": 269,
    "unparsed": []
   },
   {

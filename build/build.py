@@ -78,3 +78,8 @@ if all_miss:
 if all_left:
     print("UNPARSED (sample):")
     for x in all_left[:40]: print(" ", x)
+
+if not only:
+    import search_index
+    n_idx, sz_idx = search_index.build(OUT, layout.PAGES, TITLES)
+    print("search index", n_idx, "entries", sz_idx, "bytes")

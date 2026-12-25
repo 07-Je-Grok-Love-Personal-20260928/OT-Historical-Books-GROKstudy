@@ -268,19 +268,19 @@
  {
   "page": "history-world",
   "id": "world",
-  "fitH": 336,
+  "fitH": 387,
   "fitOk": true,
   "modes": [
    {
     "key": "fit",
     "over": [],
-    "h": 336,
+    "h": 387,
     "tw": 370
    },
    {
     "key": "full",
     "over": [],
-    "h": 594,
+    "h": 668,
     "tw": 370
    },
    {
@@ -298,7 +298,7 @@
    {
     "key": "heat",
     "over": [],
-    "h": 434,
+    "h": 484,
     "tw": 370
    }
   ]
@@ -660,19 +660,19 @@
    {
     "key": "full",
     "over": [],
-    "h": 603,
+    "h": 677,
     "tw": 370
    },
    {
     "key": "parts",
     "over": [],
-    "h": 590,
+    "h": 699,
     "tw": 370
    },
    {
     "key": "story",
     "over": [],
-    "h": 638,
+    "h": 770,
     "tw": 370
    },
    {

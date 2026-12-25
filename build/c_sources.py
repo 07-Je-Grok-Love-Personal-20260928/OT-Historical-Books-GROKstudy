@@ -40,10 +40,14 @@ def body():
         ("PRCA", "https://prca.org", "📘", "改革宗信条与圣约神学", "var(--purple)"),
         ("OPC 正统长老会", "https://www.opc.org", "🌐", "威斯敏斯特标准（仅转述）", "var(--teal)"),
         ("改革宗入门 reformedbeginner", "https://www.reformedbeginner.net", "🌱", "中文改革宗入门资料", "var(--pink)"),
-        ("ccreformed", "https://www.ccreformed.org", "📗", "中文改革宗资源", "var(--gold)")]], 250))
+        ("ccreformed", "https://www.ccreformed.org", "📗", "中文改革宗资源", "var(--gold)"),
+        ("Canadian Reformed Theological Seminary", "https://canadianreformedseminary.ca", "🎓", "加拿大归正神学院（安大略省哈密尔顿）：欧陆改革宗神学教育", "var(--blue)"),
+        ("Westminster Theological Seminary", "https://www.wts.edu", "🎓", "威斯敏斯特神学院：改革宗神学教育（威斯敏斯特标准仅转述）", "var(--teal)"),
+        ("改革宗神學院 CRTS", "https://crts.edu", "🎓", "改革宗神學院（China Reformed Theological Seminary）：中文改革宗神学教育", "var(--purple)")]], 250))
     o.append(H2("src-ver", "🗂️", "版本记录", "var(--teal)"))
-    o.append(H3("src-ver-table", "🗂️", "v1 · v2 · v3 · v4 · v4.1 · v5"))
+    o.append(H3("src-ver-table", "🗂️", "v1 · v2 · v3 · v4 · v4.1 · v5 · v6 · v7"))
     o.append(table(["版本", "日期（台北时间）", "说明"], [
+        [("g", "v7.0（20261224-v7）"), "2026-12-24", "完成低优先级优化：帝国列国页新增「列王对应」与「被掳时期的生活」；归回页新增「两约之间」四百年；来源页补列三所改革宗神学院；新增打印样式与打印入口（打印前自动展开延迟加载章节）、全站搜索、离线缓存（Service Worker 与应用清单）、手机顶部导航自动定位当前页并显示左右滑动渐隐提示。"],
         [("g", "v6.0（20261223-v6）"), "2026-12-23", "修正路得记1:16引文并核对全站引文；史地总览扩充12卷总表与12卷×先知×帝国总时间轴；新增大卫家谱、四卷文学结构图、所罗门与第二圣殿图、尼希米城墙城门图、路得/历代志/尼希米地图、希伯来语12词术语表、每卷4道讨论题与解答指引；优化移动端卡片表格、底部工具栏自动收起与防遮挡、目录抽屉防遮挡与换行、整章经文开篇节选、思维导图竖排与双列翻卡。"],
         [("g", "v5.0（20261129-v5）"), "2026-11-29", "各内容页增加五种模式的图标记忆地图（一屏图块／完整标题／结构／圣约或叙事脉络／关键词谱）；图块标签完整不截断；点图块弹出提要并可跳转。保留经文弹出、页底说明、Q/A 徽记与引文逐字核对。"],
         [("m", "v4.1（20261129-v4.1）"), "2026-11-29", "滚动性能：概念图与短片改为懒加载静态 SVG 图片，点击后再注入动画；屏外章节用 template 延迟水合；减弱滚动区域的阴影与渐变。问答徽记改为 Q / A。"],
