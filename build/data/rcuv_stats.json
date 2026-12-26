@@ -1,28 +1,17 @@
 {
- "version": "20261224-v7",
+ "version": "20261226-v8",
  "source": "bible.fhl.net API version=rcuv (和合本修订版 2010), cached in /workspace/rcuv_raw; T2S applied",
- "total_wrapped": 1292,
+ "total_wrapped": 1393,
  "pages": [
   {
    "slug": "index",
-   "needed": 14,
-   "embedded": 14,
+   "needed": 287,
+   "embedded": 287,
    "missing": [],
    "omitted_in_rcuv": [],
-   "books": 5,
-   "bytes": 1901,
-   "wrapped": 5,
-   "unparsed": []
-  },
-  {
-   "slug": "bible",
-   "needed": 286,
-   "embedded": 286,
-   "missing": [],
-   "omitted_in_rcuv": [],
-   "books": 25,
-   "bytes": 44290,
-   "wrapped": 122,
+   "books": 26,
+   "bytes": 44401,
+   "wrapped": 123,
    "unparsed": []
   },
   {
@@ -136,6 +125,17 @@
    "unparsed": []
   },
   {
+   "slug": "offices",
+   "needed": 268,
+   "embedded": 268,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 29,
+   "bytes": 41560,
+   "wrapped": 100,
+   "unparsed": []
+  },
+  {
    "slug": "confessions",
    "needed": 70,
    "embedded": 70,
@@ -177,6 +177,17 @@
    "books": 12,
    "bytes": 13509,
    "wrapped": 39,
+   "unparsed": []
+  },
+  {
+   "slug": "guide",
+   "needed": 14,
+   "embedded": 14,
+   "missing": [],
+   "omitted_in_rcuv": [],
+   "books": 5,
+   "bytes": 1901,
+   "wrapped": 5,
    "unparsed": []
   },
   {

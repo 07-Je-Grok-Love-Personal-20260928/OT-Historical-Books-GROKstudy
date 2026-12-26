@@ -99,7 +99,7 @@ def render(spec):
         f'<div class="mmap-h"><b>🧩 {e(spec["title"])}</b>{_key(spec["legend"])}</div>'
         f"{_tabs(modes)}"
         f"{''.join(panes)}"
-        f'<p class="icm-n">{note}</p>'
+        ""
         f'<div class="mmap-pop" hidden><button type="button" class="mmap-pop-x" aria-label="关闭">×</button>'
         f'<div class="mmap-pop-ic" aria-hidden="true"></div><h4></h4><p></p>'
         f'<a class="mmap-pop-go" href="#">查看本节</a></div></div>'
@@ -170,7 +170,7 @@ def map_bible():
         T(12,"👑","君王职","君王职：牧养与公义", "三职",GREEN,"#offices","扫罗、大卫、希西家、约西亚的成功与失败，都在呼唤永远的王。"),
     ]
     return dict(
-        id="bible", title="图标记忆地图 · 整本圣经中的历史书",
+        id="index", title="图标记忆地图 · 圣经中的历史书",
         legend=[("诸约",TEAL),("骨架",GOLD),("金线",ORANGE),("三职",PURPLE)],
         parts_lab="主题结构", story_lab="圣约脉络",
         tiles=tiles,
@@ -842,9 +842,45 @@ def map_memory():
     )
 
 
+
+def map_offices():
+    tiles = [
+        T(1,"📣","先知职分","先知：圣约检察官，以圣言责王","三职",BLUE,"#off-prophet","王权必须服在神的话之下。"),
+        T(2,"🕯️","祭司职分","祭司：献祭代求，预表忠心祭司","三职",TEAL,"#off-priest","牛羊之血不能除罪，指向唯一大祭司。"),
+        T(3,"👑","君王职分","君王：大卫永约与列王的局限","三职",GOLD,"#off-king","扫罗与大卫都有限，指向永远君王。"),
+        T(4,"✝️","三职合一","耶稣基督：先知·祭司·君王合一","三职",PINK,"#off-tri","海德堡 31 问：唯一同时担任三职的受膏者。"),
+        T(5,"🌿","顺服蒙福","申28约福：得地、安息、丰盛","约福约咒",GREEN,"#cov-curse","约书亚记见证神的应许一句不落空。"),
+        T(6,"⚡","背约受咒","申28约咒：拜偶像招致战败饥荒","约福约咒",RED,"#cov-key","历史书以申命记之约评断每一代人。"),
+        T(7,"⛓️","被掳管教","被掳巴比伦：公义审判与余民留存","约福约咒",PURPLE,"#cov-stages","地享安息七十年，大卫的灯仍未熄灭。"),
+        T(8,"🕊️","基督代咒","基督代受律法咒诅，成就永约之福","约福约咒",PINK,"#cov-key","加3:13：公义与恩典在十字架上相遇。"),
+        T(9,"⛺","示罗会幕","示罗会幕与约柜：同在不可操纵","圣殿同在",TEAL,"#temple-line","约柜不是护身符，神是圣洁的主。"),
+        T(10,"🏛️","第一圣殿","所罗门建殿：荣耀充满与后期败坏","圣殿同在",GOLD,"#temple-arc","天和天上的天尚且不足神居住。"),
+        T(11,"🧱","第二圣殿","归回重建：先筑祭坛，荣耀指向基督","圣殿同在",ORANGE,"#temple-arc","该2:9：后来的荣耀必大过先前的。"),
+        T(12,"📜","认信印证","海德堡31问 · 比利时21与26条","认信印证",PURPLE,"#off-conf","欧陆改革宗三项联合信条逐字印证。"),
+    ]
+    return dict(
+        id="offices", title="图标记忆地图 · 三重职分与圣约主线",
+        legend=[("三职",PINK),("约福约咒",GOLD),("圣殿同在",TEAL),("认信印证",PURPLE)],
+        parts_lab="四大主轴", story_lab="救赎推进",
+        tiles=tiles,
+        parts=[
+            ("三重职分","先知·祭司·君王指向基督",PINK,[1,2,3,4]),
+            ("申命记圣约","约福、约咒、被掳与代受咒诅",GOLD,[5,6,7,8]),
+            ("同在与圣殿","会幕 → 第一圣殿 → 第二圣殿",TEAL,[9,10,11]),
+            ("认信印证","三项联合信条逐字印证",PURPLE,[12]),
+        ],
+        story=[
+            ("三职展开","历史书中的先知、祭司与君王",PINK,[1,2,3,4]),
+            ("约福约咒","申命记尺度衡量全书历史",GOLD,[5,6,7,8]),
+            ("居所迁移","从流动会幕到基督为真圣殿",TEAL,[9,10,11]),
+            ("信条扎根","海德堡与比利时信条印证",PURPLE,[12]),
+        ],
+    )
+
 PAGE_BUILDERS = {
-    "index": [map_index],
-    "bible": [map_bible],
+    "index": [map_bible],
+    "offices": [map_offices],
+    "guide": [map_index],
     "history": [map_history],
     "history-geo": [map_geo],
     "history-world": [map_world],

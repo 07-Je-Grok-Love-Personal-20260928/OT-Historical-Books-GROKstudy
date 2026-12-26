@@ -1,18 +1,6 @@
 {
  "confessions": [
   {
-   "key": "BC.7",
-   "doc": "BC",
-   "n": 7,
-   "h": null,
-   "label": "《比利时信条》第七条 论圣经的充分性",
-   "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/7",
-   "parts": [
-    "我们相信，圣经中包含了神全部的旨意；我们也相信它对人得救所必须信的一切真理作了充分的教导。"
-   ],
-   "q": ""
-  },
-  {
    "key": "BC.4",
    "doc": "BC",
    "n": 4,
@@ -414,6 +402,36 @@
    "parts": [
     "即使统治者的政令反对，甚至面临身体受罚或死亡时也当如此。"
    ],
+   "q": ""
+  },
+  {
+   "key": "HC.31",
+   "doc": "HC",
+   "n": 31,
+   "h": null,
+   "label": "《海德堡要理问答》第31问（主日12）",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section2/part1/lord-day-12",
+   "parts": null,
+   "q": "31．问：为什么称他为“基督”，即受膏者呢？"
+  },
+  {
+   "key": "BC.21",
+   "doc": "BC",
+   "n": 21,
+   "h": null,
+   "label": "《比利时信条》第二十一条 论我们大祭司基督的救赎",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/21",
+   "parts": null,
+   "q": ""
+  },
+  {
+   "key": "BC.26",
+   "doc": "BC",
+   "n": 26,
+   "h": null,
+   "label": "《比利时信条》第二十六条 论基督的代求",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/26",
+   "parts": null,
    "q": ""
   },
   {
@@ -1077,6 +1095,18 @@
    "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/9",
    "parts": [
     "因此，在这一教义上，我们甘愿接受《使徒信经》、《尼西亚信经》和《亚他拿修信经》，以及其他与它们不相悖，且受到教父们一致认可的信经。"
+   ],
+   "q": ""
+  },
+  {
+   "key": "BC.7",
+   "doc": "BC",
+   "n": 7,
+   "h": null,
+   "label": "《比利时信条》第七条 论圣经的充分性",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/7",
+   "parts": [
+    "我们相信，圣经中包含了神全部的旨意；我们也相信它对人得救所必须信的一切真理作了充分的教导。"
    ],
    "q": ""
   }

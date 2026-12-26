@@ -1,38 +1,38 @@
 [
  {
   "page": "bible",
-  "id": "bible",
-  "fitH": 348,
+  "id": "index",
+  "fitH": 290,
   "fitOk": true,
   "modes": [
    {
     "key": "fit",
     "over": [],
-    "h": 348,
+    "h": 290,
     "tw": 370
    },
    {
     "key": "full",
     "over": [],
-    "h": 660,
+    "h": 602,
     "tw": 370
    },
    {
     "key": "parts",
     "over": [],
-    "h": 566,
+    "h": 517,
     "tw": 370
    },
    {
     "key": "story",
     "over": [],
-    "h": 878,
+    "h": 829,
     "tw": 370
    },
    {
     "key": "heat",
     "over": [],
-    "h": 438,
+    "h": 379,
     "tw": 370
    }
   ]
@@ -40,221 +40,31 @@
  {
   "page": "chronicles",
   "id": "chronicles",
-  "fitH": 412,
+  "fitH": 353,
   "fitOk": true,
   "modes": [
    {
     "key": "fit",
     "over": [],
-    "h": 412,
+    "h": 353,
     "tw": 370
    },
    {
     "key": "full",
     "over": [],
-    "h": 792,
+    "h": 734,
     "tw": 370
    },
    {
     "key": "parts",
     "over": [],
-    "h": 674,
+    "h": 626,
     "tw": 370
    },
    {
     "key": "story",
     "over": [],
-    "h": 890,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 493,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "compare",
-  "id": "compare",
-  "fitH": 348,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 348,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 677,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 674,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 613,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 438,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "confessions",
-  "id": "confessions",
-  "fitH": 360,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 360,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 677,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 699,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 770,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 446,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "creeds",
-  "id": "creeds",
-  "fitH": 412,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 412,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 875,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 617,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 809,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 543,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "history-culture",
-  "id": "culture",
-  "fitH": 412,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 412,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 685,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 508,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 758,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 497,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "history-geo",
-  "id": "geo",
-  "fitH": 336,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 336,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 677,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 554,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 866,
+    "h": 841,
     "tw": 370
    },
    {
@@ -266,363 +76,135 @@
   ]
  },
  {
-  "page": "history-world",
-  "id": "world",
-  "fitH": 387,
+  "page": "compare",
+  "id": "compare",
+  "fitH": 290,
   "fitOk": true,
   "modes": [
    {
     "key": "fit",
     "over": [],
-    "h": 387,
+    "h": 290,
     "tw": 370
    },
    {
     "key": "full",
     "over": [],
-    "h": 668,
+    "h": 619,
     "tw": 370
    },
    {
     "key": "parts",
     "over": [],
-    "h": 554,
+    "h": 626,
     "tw": 370
    },
    {
     "key": "story",
     "over": [],
-    "h": 733,
+    "h": 565,
     "tw": 370
    },
    {
     "key": "heat",
     "over": [],
-    "h": 484,
+    "h": 379,
     "tw": 370
    }
   ]
  },
  {
-  "page": "history",
-  "id": "history",
-  "fitH": 348,
+  "page": "confessions",
+  "id": "confessions",
+  "fitH": 302,
   "fitOk": true,
   "modes": [
    {
     "key": "fit",
     "over": [],
-    "h": 348,
+    "h": 302,
     "tw": 370
    },
    {
     "key": "full",
     "over": [],
-    "h": 660,
+    "h": 619,
     "tw": 370
    },
    {
     "key": "parts",
     "over": [],
-    "h": 783,
+    "h": 650,
     "tw": 370
    },
    {
     "key": "story",
     "over": [],
-    "h": 745,
+    "h": 721,
     "tw": 370
    },
    {
     "key": "heat",
     "over": [],
-    "h": 438,
+    "h": 388,
     "tw": 370
    }
   ]
  },
  {
-  "page": "index",
+  "page": "creeds",
+  "id": "creeds",
+  "fitH": 353,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 353,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 817,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 568,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 760,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 485,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "guide",
   "id": "index",
-  "fitH": 360,
+  "fitH": 302,
   "fitOk": true,
   "modes": [
    {
     "key": "fit",
     "over": [],
-    "h": 360,
+    "h": 302,
     "tw": 370
    },
    {
     "key": "full",
     "over": [],
-    "h": 694,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 711,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 926,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 451,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "joshua",
-  "id": "joshua",
-  "fitH": 463,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 463,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 1122,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 789,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 860,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 636,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "judges",
-  "id": "judges",
-  "fitH": 399,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 399,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 792,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 617,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 929,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 489,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "judges",
-  "id": "ruth",
-  "fitH": 256,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 256,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 335,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 633,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 704,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 304,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "kings",
-  "id": "kings",
-  "fitH": 463,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 463,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 974,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 738,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 941,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 594,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "memory",
-  "id": "memory",
-  "fitH": 360,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 360,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 644,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 590,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 770,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 446,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "return",
-  "id": "ezra",
-  "fitH": 360,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 360,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 603,
-    "tw": 370
-   },
-   {
-    "key": "parts",
-    "over": [],
-    "h": 699,
-    "tw": 370
-   },
-   {
-    "key": "story",
-    "over": [],
-    "h": 770,
-    "tw": 370
-   },
-   {
-    "key": "heat",
-    "over": [],
-    "h": 446,
-    "tw": 370
-   }
-  ]
- },
- {
-  "page": "return",
-  "id": "neh",
-  "fitH": 336,
-  "fitOk": true,
-  "modes": [
-   {
-    "key": "fit",
-    "over": [],
-    "h": 336,
-    "tw": 370
-   },
-   {
-    "key": "full",
-    "over": [],
-    "h": 660,
+    "h": 635,
     "tw": 370
    },
    {
@@ -634,13 +216,507 @@
    {
     "key": "story",
     "over": [],
-    "h": 733,
+    "h": 878,
     "tw": 370
    },
    {
     "key": "heat",
     "over": [],
-    "h": 434,
+    "h": 392,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "history-culture",
+  "id": "culture",
+  "fitH": 353,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 353,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 626,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 460,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 709,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 438,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "history-geo",
+  "id": "geo",
+  "fitH": 278,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 278,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 619,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 505,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 817,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 375,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "history-world",
+  "id": "world",
+  "fitH": 329,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 329,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 610,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 505,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 685,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 426,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "history",
+  "id": "history",
+  "fitH": 290,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 290,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 602,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 735,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 697,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 379,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "index",
+  "id": "index",
+  "fitH": 290,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 290,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 602,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 517,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 829,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 379,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "joshua",
+  "id": "joshua",
+  "fitH": 404,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 404,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 1064,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 740,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 811,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 577,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "judges",
+  "id": "judges",
+  "fitH": 341,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 341,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 734,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 568,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 880,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 430,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "judges",
+  "id": "ruth",
+  "fitH": 197,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 197,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 276,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 585,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 656,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 245,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "kings",
+  "id": "kings",
+  "fitH": 404,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 404,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 915,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 689,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 893,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 535,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "memory",
+  "id": "memory",
+  "fitH": 302,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 302,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 585,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 542,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 721,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 388,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "offices",
+  "id": "offices",
+  "fitH": 278,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 278,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 619,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 614,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 685,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 375,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "return",
+  "id": "ezra",
+  "fitH": 302,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 302,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 544,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 650,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 721,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 388,
+    "tw": 370
+   }
+  ]
+ },
+ {
+  "page": "return",
+  "id": "neh",
+  "fitH": 278,
+  "fitOk": true,
+  "modes": [
+   {
+    "key": "fit",
+    "over": [],
+    "h": 278,
+    "tw": 370
+   },
+   {
+    "key": "full",
+    "over": [],
+    "h": 602,
+    "tw": 370
+   },
+   {
+    "key": "parts",
+    "over": [],
+    "h": 614,
+    "tw": 370
+   },
+   {
+    "key": "story",
+    "over": [],
+    "h": 685,
+    "tw": 370
+   },
+   {
+    "key": "heat",
+    "over": [],
+    "h": 375,
     "tw": 370
    }
   ]
@@ -648,37 +724,37 @@
  {
   "page": "return",
   "id": "est",
-  "fitH": 360,
+  "fitH": 302,
   "fitOk": true,
   "modes": [
    {
     "key": "fit",
     "over": [],
-    "h": 360,
+    "h": 302,
     "tw": 370
    },
    {
     "key": "full",
     "over": [],
-    "h": 677,
+    "h": 619,
     "tw": 370
    },
    {
     "key": "parts",
     "over": [],
-    "h": 699,
+    "h": 650,
     "tw": 370
    },
    {
     "key": "story",
     "over": [],
-    "h": 770,
+    "h": 721,
     "tw": 370
    },
    {
     "key": "heat",
     "over": [],
-    "h": 446,
+    "h": 388,
     "tw": 370
    }
   ]
@@ -686,37 +762,37 @@
  {
   "page": "samuel",
   "id": "samuel",
-  "fitH": 399,
+  "fitH": 341,
   "fitOk": true,
   "modes": [
    {
     "key": "fit",
     "over": [],
-    "h": 399,
+    "h": 341,
     "tw": 370
    },
    {
     "key": "full",
     "over": [],
-    "h": 809,
+    "h": 750,
     "tw": 370
    },
    {
     "key": "parts",
     "over": [],
-    "h": 892,
+    "h": 843,
     "tw": 370
    },
    {
     "key": "story",
     "over": [],
-    "h": 878,
+    "h": 829,
     "tw": 370
    },
    {
     "key": "heat",
     "over": [],
-    "h": 539,
+    "h": 480,
     "tw": 370
    }
   ]

@@ -653,7 +653,7 @@ d.addEventListener('click', function(e){
     wrap.classList.toggle('can-r', max>4 && nav.scrollLeft<max-4);
   }
   function center(smooth){
-    var on=nav.querySelector('a.on');
+    var on=nav.querySelector('.ng.on, a.on');
     if(on && nav.scrollWidth>nav.clientWidth+2){
       var left=on.offsetLeft - (nav.clientWidth-on.offsetWidth)/2;
       left=Math.max(0, Math.min(left, nav.scrollWidth-nav.clientWidth));
@@ -711,7 +711,7 @@ function ensure(){
   modal.innerHTML='<div class="smodal-scrim" data-sclose></div><div class="smodal-box" role="dialog" aria-modal="true" aria-label="全站搜索">'
    +'<div class="smodal-head"><span class="smodal-ic" aria-hidden="true">🔎</span><input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索全站：关键词、书卷、经文、希伯来词…" aria-label="搜索关键词" aria-controls="searchResults">'
    +'<button type="button" class="smodal-x" data-sclose aria-label="关闭搜索">✕</button></div>'
-   +'<div class="smodal-status" id="searchStatus" aria-live="polite">输入关键词即可搜索 17 个页面 · 多个词用空格分开 · Esc 关闭</div>'
+   +'<div class="smodal-status" id="searchStatus" aria-live="polite">输入关键词即可搜索 18 个页面 · 多个词用空格分开 · Esc 关闭</div>'
    +'<ol class="smodal-list" id="searchResults" role="listbox"></ol></div>';
   d.body.appendChild(modal);
   input=modal.querySelector('#searchInput'); list=modal.querySelector('#searchResults'); status=modal.querySelector('#searchStatus');
@@ -847,4 +847,89 @@ d.addEventListener('keydown', function(e){
   if(e.key==='Escape' && modal && !modal.hidden){ e.preventDefault(); close(); }
 });
 window.otbSearch={open:open, close:close};
+})();
+
+
+/* ===== v8: grouped nav dropdowns + reference-style TOC level controls ===== */
+(function(){
+  var d=document, h=d.documentElement;
+  // 1. Grouped top navigation dropdowns (fixed positioning, never clipped by horizontal nav scroll)
+  var groups=[].slice.call(d.querySelectorAll('.nav .ng'));
+  function closeAll(except){
+    groups.forEach(function(g){
+      if(g===except) return;
+      g.classList.remove('open');
+      var b=g.querySelector('.ngb'); if(b) b.setAttribute('aria-expanded','false');
+    });
+  }
+  function positionMenu(g){
+    var b=g.querySelector('.ngb'), m=g.querySelector('.ndd');
+    if(!b||!m) return;
+    var r=b.getBoundingClientRect();
+    var vw=d.documentElement.clientWidth;
+    m.style.top=(Math.round(r.bottom)+6)+'px';
+    var mw=Math.min(320, vw-16);
+    var left=Math.max(8, Math.min(r.left, vw-mw-8));
+    m.style.left=Math.round(left)+'px';
+  }
+  groups.forEach(function(g){
+    var b=g.querySelector('.ngb');
+    if(!b) return;
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var willOpen=!g.classList.contains('open');
+      closeAll(willOpen?g:null);
+      if(willOpen){
+        g.classList.add('open');
+        b.setAttribute('aria-expanded','true');
+        positionMenu(g);
+      } else {
+        g.classList.remove('open');
+        b.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+  d.addEventListener('click', function(e){
+    if(!e.target.closest || !e.target.closest('.ng')) closeAll(null);
+  });
+  d.addEventListener('keydown', function(e){
+    if(e.key==='Escape') closeAll(null);
+  });
+  window.addEventListener('resize', function(){ closeAll(null); }, {passive:true});
+  var navEl=d.querySelector('.nav');
+  if(navEl) navEl.addEventListener('scroll', function(){ closeAll(null); }, {passive:true});
+
+  // 2. TOC close button
+  var tocClose=d.getElementById('tocClose');
+  if(tocClose) tocClose.addEventListener('click', function(){
+    if(window.innerWidth<1100){
+      h.classList.remove('toc-open');
+    } else {
+      h.classList.add('toc-off');
+      try{ localStorage.setItem('otb.toc','off'); }catch(e){}
+    }
+  });
+
+  // 3. TOC level expand bar (1级 / 2级 / 3级 / 全部)
+  var lvBtns=[].slice.call(d.querySelectorAll('.toclv button[data-lv]'));
+  function setTocLevel(lv){
+    d.querySelectorAll('.toc li.has').forEach(function(li){
+      var isL1=li.classList.contains('l1');
+      var isL2=li.classList.contains('l2');
+      var closed=false;
+      if(lv===1) closed=true;
+      else if(lv===2) closed=!isL1;
+      else if(lv===3) closed=!(isL1||isL2);
+      else closed=false;
+      li.classList.toggle('closed', closed);
+      var tg=li.querySelector(':scope > .grp > .tg');
+      if(tg) tg.setAttribute('aria-expanded', closed?'false':'true');
+    });
+    lvBtns.forEach(function(b){ b.setAttribute('aria-pressed', (+b.getAttribute('data-lv'))===lv ? 'true':'false'); });
+  }
+  lvBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      setTocLevel(+b.getAttribute('data-lv'));
+    });
+  });
 })();

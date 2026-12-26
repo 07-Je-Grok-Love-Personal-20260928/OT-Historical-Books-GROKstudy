@@ -1,21 +1,22 @@
-# 📜 旧约历史书深读 · OT-Historical-Books-20261224-v7-GROKstudy
+# 📜 旧约历史书深读 · OT-Historical-Books-20261226-v8-GROKstudy
 
 > **主题**：旧约历史书（约书亚记 → 以斯帖记）· 欧陆改革宗正统视角 · 圣经神学 × 圣约神学
-> **版本**：v7.0（20261224-v7） · **GROKstudy**
-> **标记时间**：2026-12-24（America/Los_Angeles，UTC-8；以 Git tag / Release 时间为准）
+> **版本**：v8.0（20261226-v8） · **GROKstudy**
+> **标记时间**：2026-12-26（Asia/Shanghai，UTC+8；以 Git tag / Release 时间为准）
 
-## 🔗 在线访问（v7.0）
+## 🔗 在线访问（v8.0）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/OT-Historical-Books-GROKstudy/ |
-| Surge | https://ot-historical-books-20261224-v7-grokstudy.surge.sh |
-| Netlify | https://ot-historical-books-20261224-v7-grokstudy.netlify.app |
+| Surge | https://ot-historical-books-20261226-v8-grokstudy.surge.sh |
+| Netlify | https://ot-historical-books-20261226-v8-grokstudy.netlify.app |
 | 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy |
-| Release v7.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v7.0-20261224 |
+| Release v8.0 | https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v8.0-20261226 |
 
 先前版本仍可访问（未覆盖）：
 
+- v7.0：[Surge](https://ot-historical-books-20261224-v7-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261224-v7-grokstudy.netlify.app) · [Release v7.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v7.0-20261224)
 - v6.0：[Surge](https://ot-historical-books-20261223-v6-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261223-v6-grokstudy.netlify.app) · [Release v6.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v6.0-20261223)
 
 - v5.0：[Surge](https://ot-historical-books-20261129-v5-grokstudy.surge.sh) · [Netlify](https://ot-historical-books-20261129-v5-grokstudy.netlify.app) · [Release v5.0](https://github.com/07-Je-Grok-Love-Personal-20260928/OT-Historical-Books-GROKstudy/releases/tag/v5.0-20261129)
@@ -27,12 +28,13 @@
 
 说明：GitHub Pages 始终发布 `main` 上的 `/docs`（当前为最新版）。v1–v4 的 Surge / Netlify 独立站点与 GitHub Release 均保留。
 
-## 📚 内容（17 页）
+## 📚 内容（18 页 · 六组分级导航 ①–⑥）
 
 | 页面 | 内容 |
 |---|---|
-| 🏠 首页 | 使用说明、标记图例、十二卷一览、一千年六幕短片、总口诀、故事线 |
-| 📖 整本圣经 | 圣经神学与圣约神学、圣约主线图、预表指向基督 |
+| ① 1.1 📖 圣经（首页） | 救赎史主线、圣约神学框架、五条金线、三重职分与基督中心 |
+| ④ 4.1 ✝️ 三重职分与圣约 | 先知·祭司·君王汇聚图、申命记约福约咒闭环、会幕至圣殿与三项联合信条逐字印证 |
+| ⑥ 6.1 🧭 导览与指南 | 学习路线、十二卷一览、一千年六幕短片、总口诀与使用说明 |
 | ⏳ 史地总览 | 定年方法、总年表、时间轴（轻量，无实时地图） |
 | ⛰️ 地理 | 五带动画与剖面、五带地图、陆桥与两条大道、犹大心脏、气候与巴力 |
 | 🌍 帝国列国 | 被掳归回短片、帝国地图、七大势力、宗主更迭、列王对应（帝国君王 × 南北列王）、被掳时期的生活 |
@@ -132,6 +134,13 @@ python3 ../tools/perf_v4.py http://127.0.0.1:8770 http://127.0.0.1:8772
 | v1.0 | 2026-10-23 | 首次发布。tag `v1.0-20261023` |
 
 ## 📝 版本记录
+
+### v8.0（20261226-v8）
+- **结构与目录导航重构**：参考「整本圣经 欧陆改革宗研读」重构为顶栏 6 组分级导航（① 圣经 · ② 史地背景 · ③ 逐卷深读 · ④ 专题深研 · ⑤ 信经信条 · ⑥ 导览与资料，带 1.1–6.2 编号下拉菜单与面包屑）；左侧本页目录与正文标题（`一、` / `1.` / `1.1`）100% 同步编号，新增「1级 / 2级 / 3级 / 全部」一键展开栏与筛选、桌面拖拽调宽。
+- **首页与导览调整**：首页 `index.html` 重构为「圣经」（去「全本/整本」），原首页导览与使用说明迁至倒数第二项 `guide.html`（「导览与指南」），保留 `bible.html` 自动跳转，0 死链。
+- **正文清理与排版打磨**：全站移除记忆地图内嵌辅助说明、正文间图例与冗余说明盒，统一归入页底折叠「来源与说明」；首页与专题页新增三栏速览条；优化 5 套配色主题（夜色/暗幕/日光/羊皮/深海）对比度，核心文字与编号在全主题均达 ≥ 5.8:1。
+- **新增欧陆改革宗专题与可视化**：新增 `offices.html`「三重职分与圣约主线」（先知·祭司·君王汇聚 SVG 图、申命记约福约咒闭环 SVG 图、会幕→第一圣殿→第二圣殿→真圣殿对照、海德堡 31 问与比利时 21/26 条逐字印证，及 12 格五模式记忆地图）。
+- **核验**：信经信条逐字核对 0 处不符；可点击和合本修订版（2010）经文 1,393 处（0 缺失、0 未解析）；18 页 × 7 宽度共 126 项布局与 20 幅记忆地图检查 0 失败；电脑/手机滚动流畅度 61.1–61.2 fps。
 
 ### v7.0（20261224-v7）
 - **内容广度与深度（低优先级）**：帝国列国页新增「列王对应：帝国君王 × 以色列／犹大列王」——14 行对照表（亚述、新巴比伦、波斯关键君王 × 北国以色列、南国犹大列王、同期先知、关键交锋年份、圣约历史意义、经文出处）与三条阅读线索；新增「被掳时期的生活：巴比伦七十年」——迦巴鲁河边与阿勒雅胡杜／尼普尔泥板、耶利米书 29 章求城平安的伦理、圣殿被毁后的聚集与读经传统、以西结与但以理的见证、安息日与洁净的身份维系、圣约神学中管教里的恩典保守与归回预备。归回页在三书之后、页底「来源与说明」之前新增「两约之间：从玛拉基到基督的四百年」，含紧凑时间轴、对照表、七十士译本／会堂／各党派背景，以加 4:4 收束。来源页补列 Canadian Reformed Theological Seminary、Westminster Theological Seminary 与改革宗神學院 CRTS（crts.edu）。

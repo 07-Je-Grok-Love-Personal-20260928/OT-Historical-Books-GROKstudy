@@ -4,7 +4,7 @@ import os, sys, json, re
 from playwright.sync_api import sync_playwright
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(R, "docs")
 BASE = sys.argv[1] if len(sys.argv)>1 else "file://"+D
-PAGES = [f[:-5] for f in sorted(os.listdir(D)) if f.endswith(".html")]
+PAGES = [f[:-5] for f in sorted(os.listdir(D)) if f.endswith(".html") and f != "bible.html"]
 WS = [360, 390, 430, 768, 1024, 1440, 1920]
 JS = """()=>{const vw=document.documentElement.clientWidth;const o=[];
 document.querySelectorAll('body *').forEach(e=>{if(e.closest('.tw,.scrollx,svg,.toc,.toc-resizer,.toc-scroll,.nav,nav,pre,.mapwrap,.gm-view,.lmap,.leaflet-container,.era,.profile,.mind,.hscroll,.clouds,.cmap,.film-art,.subnav,.dock,.vpop,.kch-row,.covf-row,.typo'))return;const r=e.getBoundingClientRect();
